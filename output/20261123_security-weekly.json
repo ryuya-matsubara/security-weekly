@@ -1,0 +1,1438 @@
+{
+  "schema_version": "3.0.0",
+  "policy_version": "1.3.0",
+  "sources_version": "1.2.0",
+  "is_example": false,
+  "report_id": "security-weekly-2026-11-23",
+  "title": "セキュリティ週報：2026年11月23日〜29日",
+  "period": {
+    "start": "2026-11-23T00:00:00+09:00",
+    "end_exclusive": "2026-11-30T00:00:00+09:00",
+    "timezone": "Asia/Tokyo"
+  },
+  "generated_at": "2026-12-02T22:09:52.059Z",
+  "status": "partial",
+  "spec": {
+    "repository": "ryuya-matsubara/security-weekly",
+    "branch": "main",
+    "commit_sha": "78723681475460ed5396a0296ed509606b3f4a1f",
+    "files": [
+      {
+        "path": "spec/research-policy.md",
+        "blob_sha": "79b909b443492c6912f2644aa6cef7f798410cff"
+      },
+      {
+        "path": "spec/sources.json",
+        "blob_sha": "3701f7461cf83a372f24b83ed5e7dd2bf12170c2"
+      },
+      {
+        "path": "spec/report.schema.json",
+        "blob_sha": "7bd3a0a1ed3e2afcc498de2d988c3dca1c972bae"
+      },
+      {
+        "path": "spec/sample-report.json",
+        "blob_sha": "e78f37946aae0247a9a0456d548917bb5050a7c3"
+      }
+    ]
+  },
+  "summary": "GeoServer、Xen Orchestra、MiCollabの実悪用と対処を中心に11件を選定。1Password・大丸松坂屋の侵害、Cacti・vCenter・Juniperの脆弱性、Shirudo、AWSの認可方式、漏えい通知の論考を掲載。一部一覧が取得できず、全脆弱性の網羅を保証しない。",
+  "top_article_ids": [
+    "a001",
+    "a002",
+    "a003"
+  ],
+  "articles": [
+    {
+      "id": "a001",
+      "headline": "GeoServerの欠陥をつなぐ認証不要のコード実行、関連2件の実悪用を確認",
+      "category": "vulnerability",
+      "tags": [
+        "GeoServer",
+        "実悪用",
+        "認証回避"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "GeoServerは複数の欠陥を連鎖させる攻撃の詳細を公開した。関連する2件は実悪用が報告され、公的機関も更新を促している。修正は10月に提供済みのため、旧版を残している環境の確認が必要だ。",
+      "details": "GeoServerの原典は、パス情報漏えい、アクセス制限回避、ファイル読み出し、管理者セッション偽造、コード実行の5段階を説明する。管理者セッション偽造CVE-2026-129245はGeoServer公表のCVSS v4.0基本値9.2。カナダのCyber Centreは関連するCVE-2026-120705とCVE-2026-129243の実悪用情報と、11月27日のKEV追加を記載した。修正版は3.0.2、2.28.6、2.27.7。更新で既存のremember-me Cookieは無効化され、クラスタでは共有鍵の設定も必要になる。鍵変更だけでは、同時にファイルが読まれる条件で防御にならない。",
+      "implications": [
+        "公式の系統別修正版に更新し、クラスタの鍵管理と再ログインへの影響を確認する。",
+        "漏えいが疑われる場合は管理者パスワード変更を公式が推奨している。"
+      ],
+      "uncertainties": [
+        "公的機関が悪用確認を示した2件と、9.2評価のセッション偽造は別CVE。同じものとして混同しない。",
+        "侵害済みサーバーの総数は未確認。"
+      ],
+      "author": {
+        "name": "GeoServer Project",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "GeoServer Project",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "2026-11-23公開、11-27公的注意喚起更新の公表・重要更新を本文で確認。日単位のため公開時刻は補完しない。",
+      "update_note": "修正版は10月提供済み。期間内の新規事項は11月23日の詳細公表と27日の関連2件のKEV追加。",
+      "cve_ids": [
+        "CVE-2026-129244",
+        "CVE-2026-129243",
+        "CVE-2026-120705",
+        "CVE-2026-129245",
+        "CVE-2026-129242"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "GeoServer評価のCVSS v4.0基本値9.2に加え、欠陥の連鎖が認証不要の管理者取得・コード実行につながり、関連2件の実悪用を公的機関が示している。地図サーバーの制御権を奪われる影響と更新の緊急性から重要度が高いと判断した。",
+          "source_ids": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "GeoServer Security Update - November 2026",
+          "url": "https://geoserver.org/vulnerability/2026/11/23/cve-update.html",
+          "publisher": "GeoServer Project",
+          "author": "Jody Garnett",
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-02T22:06:19.079Z",
+          "read_status": "page_read",
+          "notes": "2026-11-23の本文日付を確認。公開時刻・タイムゾーンが確定しないため日時はnull。"
+        },
+        {
+          "id": "s2",
+          "title": "Predictable remember-me key allows administrator session forgery",
+          "url": "https://github.com/geoserver/geoserver/security/advisories/GHSA-hgm3-wq4h-8vvq",
+          "publisher": "GeoServer Project",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-02T22:06:19.079Z",
+          "read_status": "page_read",
+          "notes": "2026-11-23の本文日付を確認。公開時刻・タイムゾーンが確定しないため日時はnull。"
+        },
+        {
+          "id": "s3",
+          "title": "GeoServer security advisory AV26-1207 – Update 1",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/geoserver-security-advisory-av26-1207",
+          "publisher": "Canadian Centre for Cyber Security",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-02T22:06:19.079Z",
+          "read_status": "page_read",
+          "notes": "2026-11-25公開、11-27更新の本文日付を確認。公開時刻・タイムゾーンが確定しないため日時はnull。"
+        }
+      ]
+    },
+    {
+      "id": "a002",
+      "headline": "Xen Orchestraの認証回避が悪用、管理対象ホストの制御にも波及",
+      "category": "vulnerability",
+      "tags": [
+        "Xen Orchestra",
+        "仮想基盤",
+        "実悪用"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "VatesはXen Orchestraの認証回避が実際に悪用されていると警告した。管理者権限の取得から管理対象ホストの制御へ波及し得る。修正適用に加え、侵害の確認と認証情報の扱いにも注意が必要だ。",
+      "details": "CVE-2026-133469はトークンの型検証不足により、条件を満たす既存トークンの所有者として認証され得る問題。GitHub CNAのCVSS v3.1基本値は9.8。Vatesは管理者権限から管理対象プールでのコード実行やXCP-ngホストのroot権限取得につながると説明し、実悪用を明記した。製品の修正は6.9.2／6.10.1、xo-serverパッケージでは5.211.2／5.213.1と版体系が異なる。公式は管理ネットワークへの隔離、侵害時の秘密情報更新、侵害確定時の再インストールも推奨。公表IoCが見つからないだけでは無侵害の証拠にならない。",
+      "implications": [
+        "利用中の製品・パッケージの版体系を照合し、該当修正を適用する。",
+        "侵害時はバックアップ先等の秘密情報も含めて公式の復旧案内を確認する。"
+      ],
+      "uncertainties": [
+        "未期限切れトークンと存在する利用者など成功条件がある。常に任意管理者へ確実に認証されるとは限らない。",
+        "被害件数は未確認。IoCは観測済みの攻撃に限られる。"
+      ],
+      "author": {
+        "name": "Vates",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "Vates",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "2026-11-23のCVE公開、11-25の公式更新の公表・重要更新を本文で確認。日単位のため公開時刻は補完しない。",
+      "update_note": "元のVates告知は11月10日。期間内のCVE公開と11月25日の実悪用・検知・復旧案内の更新を続報として扱う。",
+      "cve_ids": [
+        "CVE-2026-133469"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "GitHub CNAのCVSS v3.1基本値9.8、Vatesの実悪用確認、管理基盤からホストのroot権限へ及ぶ影響を確認した。仮想基盤とバックアップ関連秘密情報に被害が広がり得るため、重要度が高いと判断した。",
+          "source_ids": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "VSA-2026-062: Empty-object login token",
+          "url": "https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/",
+          "publisher": "Vates",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-02T22:06:19.079Z",
+          "read_status": "page_read",
+          "notes": "2026-11-10公開、11-25更新の本文日付を確認。公開時刻・タイムゾーンが確定しないため日時はnull。"
+        },
+        {
+          "id": "s2",
+          "title": "Empty-object login token",
+          "url": "https://github.com/vatesfr/xen-orchestra/security/advisories/GHSA-2r3w-c2vx-fv5g",
+          "publisher": "Vates",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-02T22:06:19.079Z",
+          "read_status": "page_read",
+          "notes": "2026-11-20の本文日付を確認。公開時刻・タイムゾーンが確定しないため日時はnull。"
+        },
+        {
+          "id": "s3",
+          "title": "CVE-2026-133469 CNA record",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/133xxx/CVE-2026-133469.json",
+          "publisher": "CVE Program / GitHub CNA",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-02T22:06:19.079Z",
+          "read_status": "page_read",
+          "notes": "CVE公開2026-11-23T17:07:16.240Z。CVSS v3.1基本値9.8と両版体系を確認。現行記録は12月1日の追加更新を含む。"
+        }
+      ]
+    },
+    {
+      "id": "a003",
+      "headline": "MiCollabの複数欠陥が悪用済み一覧に、更新と既存侵害の調査を",
+      "category": "vulnerability",
+      "tags": [
+        "Mitel",
+        "MiCollab",
+        "実悪用"
+      ],
+      "content_type": "mixed",
+      "priority": "high",
+      "summary": "MiCollabの5件の脆弱性が11月25日にCISAの悪用済み一覧へ追加されたとカナダのCyber Centreが公表。認証不要のコマンド実行を含み、公開前の侵入を報告した調査もあるため、パッチ済みでも侵害確認が重要だ。",
+      "details": "対象はMiCollab 10.3（10.3.0.18）以前のAWVコンポーネント。CVE-2026-133323のMITRE/CNA公表値はCVSS v3.1基本値10.0。Cyber Centreは同CVEを含む5件のKEV追加を記録した。Accenture APEX Labsは、修正公開前からの攻撃と、MiCollabに保存されたLDAP接続資格情報を使うドメインへの移動を分析した。同社の対処案内は必要に応じ10.3.0.18へ更新した後、Mitel KB000129195のパッチを適用するというもの。同版への更新だけで修正済みとはいえない。KB本文は未確認のため、具体的手順は提供元に確認する必要がある。",
+      "implications": [
+        "提供元のMISA-2026-0012と対象パッチの適用条件を確認する。",
+        "Accentureは更新前の証拠保全、AWV公開制限、LDAP接続アカウントの調査を推奨している。"
+      ],
+      "uncertainties": [
+        "Mitelサイトの本文は可読部分が不十分で、KB000129195の本文・ファイルは未取得。修正案内はAccentureの原典分析で補足。",
+        "Accenture資料は月単位の日付のみ。期間内根拠は日付が確定した11月25日の公的更新に置く。",
+        "CNAの基本値10.0は公表値を転記し、独自計算していない。"
+      ],
+      "author": {
+        "name": "Canadian Centre for Cyber Security",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "Canadian Centre for Cyber Security",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "2026-11-25の公表・重要更新を本文で確認。日単位のため公開時刻は補完しない。",
+      "update_note": "告知・CVEの初公開は期間前。11月25日に5件が悪用済み一覧に追加された公的続報を採用。",
+      "cve_ids": [
+        "CVE-2026-133323",
+        "CVE-2026-133303",
+        "CVE-2026-133275",
+        "CVE-2026-133311",
+        "CVE-2026-133324"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "MITRE/CNA公表のCVSS v3.1基本値10.0だけでなく、5件の実悪用を示すKEV追加、公開前侵入とディレクトリ認証情報への波及を確認した。単なる更新では既存侵害を解消できない可能性と企業内への被害拡大から重要度が高いと判断した。",
+          "source_ids": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Mitel security advisory AV26-1184 – Update 1",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/mitel-security-advisory-av26-1184",
+          "publisher": "Canadian Centre for Cyber Security",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-02T22:06:19.079Z",
+          "read_status": "page_read",
+          "notes": "2026-11-25更新の本文日付を確認。公開時刻・タイムゾーンが確定しないため日時はnull。"
+        },
+        {
+          "id": "s2",
+          "title": "CVE-2026-133323 CNA record",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/133xxx/CVE-2026-133323.json",
+          "publisher": "CVE Program / MITRE CNA",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-02T22:06:19.079Z",
+          "read_status": "page_read",
+          "notes": "CNAのCVSS v3.1基本値10.0、対象、コマンド注入を確認。CISA ADPの実悪用評価は11月25日。"
+        },
+        {
+          "id": "s3",
+          "title": "When patch day comes too late: MiCollab flaws exploited before disclosure",
+          "url": "https://accenture.github.io/cyber-intelligence/micollab-exploitation/",
+          "publisher": "Accenture APEX Labs",
+          "author": null,
+          "role": "analysis",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-02T22:06:19.079Z",
+          "read_status": "page_read",
+          "notes": "研究者による原典の侵害分析。日付は月単位であり、対象期間判定の唯一の根拠にはしていない。"
+        }
+      ]
+    },
+    {
+      "id": "a004",
+      "headline": "1Passwordのバックエンド侵害、保管庫と流出したアカウント情報を区別",
+      "category": "incident",
+      "tags": [
+        "1Password",
+        "GitHub",
+        "情報漏えい"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "1Passwordは従業員のGitHubアカウントを足がかりとする侵害と、一部顧客の氏名・メールアドレス等の流出を公表した。同社は保管庫データへの影響を否定し、パスワード変更より不審な招待・復旧通知への注意を案内する。",
+      "details": "11月25日の公表によると、19日に調査を開始。攻撃者は従業員GitHubアカウント経由でソースコードとCI/CDに到達し、バックエンドに不正コードを反映してアカウント管理情報を取得した。氏名・メールアドレス、識別子、一部の招待・復旧リンクのトークン等が対象。同社は保管庫内容、保護鍵、アプリ・拡張機能は影響を受けないと説明し、内部資格情報を失効・更新した。リンクのトークンだけでアカウントへ入れるわけではないとも説明する。利用者側にアカウント変更は不要とし、不審メールや復旧要求への注意を求めている。",
+      "implications": [
+        "身に覚えのない1Password関連の招待・復旧要求を確認し、公式アプリや自分で入力した公式URLを使う。",
+        "保管庫の流出と断定したり、必要性を確認せず一律の全パスワード変更を案内したりしない。"
+      ],
+      "uncertainties": [
+        "保管庫無影響は提供者の説明で、本調査で独立検証したものではない。",
+        "対象顧客数と根本原因の詳細は未確認。現行ページの12月1日追記は対象期間外として区別する。"
+      ],
+      "author": {
+        "name": "1Password",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "1Password",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": "2026-11-19",
+      "period_basis": "2026-11-25の公表・重要更新を本文で確認。日単位のため公開時刻は補完しない。",
+      "update_note": null,
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "顧客管理情報と一部通知トークンの流出、開発アカウントからCI/CD・バックエンドへ進む侵入を公式に確認した。利用者への標的型フィッシングと開発基盤保護の判断に影響があるため重要度が高いと判断した。保管庫侵害は主張しない。",
+          "source_ids": [
+            "s1"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Update on a security incident involving 1Password’s backend systems",
+          "url": "https://1password.com/blog/update-on-nov-2026-security-incident",
+          "publisher": "1Password",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-02T22:06:19.079Z",
+          "read_status": "page_read",
+          "notes": "11月25日初公開、26日RCA予告。12月1日の全対象者通知完了の追記は期間外。"
+        }
+      ]
+    },
+    {
+      "id": "a005",
+      "headline": "Cactiの権限昇格からコード実行、ゲストアクセスと修正状況を確認",
+      "category": "vulnerability",
+      "tags": [
+        "Cacti",
+        "監視",
+        "ゲストアクセス"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "Cactiの利用者設定の検証不足から、一般ユーザーが管理者になりコード実行へ進む欠陥が公表された。ゲストアクセスを組み合わせた攻撃の悪用報告もある。公式パッチと、正式リリースを待つ間の緩和策を区別して確認したい。",
+      "details": "公式GHSAは1.2.31以前を対象とし、既定のNormal User権限からSQL注入で管理者となり、正規の管理機能でOSコマンド実行に至ると説明する。Cacti公表のCVSS v3系評価は8.8。11月26日の独立公開ではゲストアクセスと組み合わせた経路が示され、watchTowrは悪用を報告した。名称の4HTTP2ROOTに反して取得権限はプロセス実行者に依存する。公式は11月28日付の追記で保守ブランチ等のパッチと今後の1.2.32への収録を示す。ゲスト無効化だけでは認証済み一般ユーザーの経路を解消しない。",
+      "implications": [
+        "公式の保守パッチ・修正版の公開状況を確認する。1.2.32という修正予定版表示とリリース済みかどうかを区別する。",
+        "ゲスト無効化とWeb管理画面の公開制限はwatchTowrの暫定策。一般利用者からの経路には修正も必要。"
+      ],
+      "uncertainties": [
+        "本調査ではCVE番号と、1.2.32の正式リリース完了を確認していない。",
+        "watchTowrの更新表示日と本文内の悪用追記日に差があり、悪用報告は資料に示された範囲に限定する。"
+      ],
+      "author": {
+        "name": "Cacti Project",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "Cacti Project",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "watchTowr原文の公開2026-11-26T20:09:00Z（日本時間11月27日05:09）を期間内根拠とする。公式GHSAの29日表示は時刻不明のため、現行修正情報の補足として使用する。",
+      "update_note": null,
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "低権限利用者から管理者・コード実行へ進む経路を公式が確認し、ゲスト経路の実悪用も研究者が報告している。監視サーバーに保存された認証情報やネットワークへの被害波及を考慮し、点数が9未満でも重要度が高いと判断した。",
+          "source_ids": [
+            "s1",
+            "s2"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Authenticated SQL injection via unvalidated profile setting",
+          "url": "https://github.com/Cacti/cacti/security/advisories/GHSA-5x85-g4vc-gq53",
+          "publisher": "Cacti Project",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-02T22:06:19.079Z",
+          "read_status": "page_read",
+          "notes": "2026-11-29（本文内のパッチ追記は11-28）の本文日付を確認。公開時刻・タイムゾーンが確定しないため日時はnull。"
+        },
+        {
+          "id": "s2",
+          "title": "Frequently Asked Questions About the Cacti Remote Code Execution (4HTTP2ROOT Zero-day)",
+          "url": "https://watchtowr.com/intelligence/4http2root-cacti-zero-day-faq/",
+          "publisher": "watchTowr",
+          "author": null,
+          "role": "analysis",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-02T22:06:19.079Z",
+          "read_status": "page_read",
+          "notes": "原文は11月26日20:09 UTC公開、更新表示11月28日、本文は29日の悪用報告を含む。状態欄の0.0を確定CVSS評価として採用していない。"
+        }
+      ]
+    },
+    {
+      "id": "a006",
+      "headline": "大丸松坂屋オンラインストア、アドレス帳の個人情報約88万件が漏えい",
+      "category": "incident",
+      "tags": [
+        "大丸松坂屋",
+        "個人情報",
+        "情報漏えい"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "大丸松坂屋百貨店はオンラインストアのアドレス帳ダウンロード機能への不正アクセスで、882,519件の情報漏えいを確認した。送り主と届け先の住所等が対象で、退会者も含む。便乗した詐欺への注意を呼びかけている。",
+      "details": "11月27日の公式告知は、アドレス帳に保存された依頼主・届け先の法人名、氏名、フリガナ、住所、電話番号、メモの漏えいを確認したと説明する。対象件数は882,519件で、退会した利用者の情報も含む。一方、本人の会員情報、ログインパスワード、クレジットカード・決済情報は対象外と明示した。同社は対象者へ個別連絡し、サービスを一時閉鎖。28日の調査終了後、29日9時に再開したと追記している。住所や宛先の情報は、アカウントを持たない届け先にも関係し得るため、会員情報の無影響と取り違えないことが重要だ。",
+      "implications": [
+        "個別通知を確認し、同社をかたる電話・メール・SMS・郵送物に注意するという公式案内に従う。",
+        "件数を被害人数へ換算したり、カード情報も流出したと補完したりしない。"
+      ],
+      "uncertainties": [
+        "882,519件の情報と、重複を除いた被害人数の対応は未確認。",
+        "具体的な侵入原因と発生期間の詳細は取得した告知では不明。"
+      ],
+      "author": {
+        "name": "大丸松坂屋百貨店",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "大丸松坂屋百貨店",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "2026-11-27の公表・重要更新を本文で確認。日単位のため公開時刻は補完しない。",
+      "update_note": null,
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "氏名・住所・電話番号等882,519件の漏えいが確認され、退会者や届け先の情報にも影響する。便乗詐欺の二次被害と広い通知範囲に関わるため、被害規模と社会的影響から重要度が高いと判断した。",
+          "source_ids": [
+            "s1"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "大丸松坂屋オンラインストアにおけるアドレス帳にご登録の個人情報漏えいに関するお詫びとお知らせ",
+          "url": "https://dmdepart.jp/news/254.html",
+          "publisher": "大丸松坂屋百貨店",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-02T22:06:19.079Z",
+          "read_status": "page_read",
+          "notes": "11月27日告知。本文の28日調査終了・29日9時再開の追記も対象期間内。"
+        }
+      ]
+    },
+    {
+      "id": "a007",
+      "headline": "Shirudoを公開、Linuxの稼働中サービスを守る暫定防御を実証",
+      "category": "research_tools",
+      "tags": [
+        "Shirudo",
+        "Linux",
+        "暫定防御"
+      ],
+      "content_type": "mixed",
+      "priority": "medium",
+      "summary": "OpenAIとCiscoは、Linux上のサービスを再起動せずに暫定防御を追加するShirudoを公開した。Java4Shellの攻撃を止める制御試験を紹介している。開発途上で専用カーネル等の条件があり、一般環境への即時導入を保証するものではない。",
+      "details": "Shirudoは署名された小さな防御を配布し、稼働中の脆弱な経路を保護する仕組み。提供者の試験ではCodexが生成した入力検査をElasticsearchのJavaプロセスに追加し、サービスを継続したままJava4Shellの攻撃を遮断した。これは制御条件での実証であり、全攻撃への防御率や本番での安定性を示すものではない。公式リポジトリはpre-releaseとし、本番対象に署名ローダーABIと専用パッチを備えたLinuxカーネル、TPM 2.0を要求する。永久パッチを準備する間の対策として、運用者による評価と承認を前提に位置付けられる。",
+      "implications": [
+        "更新までの期間を短縮する補完策として、導入条件と保護範囲を評価する。これは編集上の示唆。",
+        "永久パッチの代替とせず、アプリ動作や誤遮断を含めた評価が必要。"
+      ],
+      "uncertainties": [
+        "制御試験は提供者自身の説明で、本調査では再現・実行していない。",
+        "一般配布のLinuxへそのまま導入できるわけではなく、現行READMEの本番条件を記載した。"
+      ],
+      "author": {
+        "name": "OpenAI",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "OpenAI",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "2026-11-23の公表・重要更新を本文で確認。日単位のため公開時刻は補完しない。",
+      "update_note": null,
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "稼働中Elasticsearchに防御を追加して攻撃を止める実証があり、更新・再起動までの露出期間という運用課題に具体的な手段を示す。署名・測定と導入制約を含め、防御設計への影響が大きいと判断した。効果は実証条件に限定する。",
+          "source_ids": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "OpenAI and Cisco introduce Shirudo",
+          "url": "https://openai.com/index/introducing-shirudo/",
+          "publisher": "OpenAI",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-02T22:06:19.079Z",
+          "read_status": "page_read",
+          "notes": "2026-11-23の本文日付を確認。公開時刻・タイムゾーンが確定しないため日時はnull。"
+        },
+        {
+          "id": "s2",
+          "title": "Cisco and OpenAI introduce Shirudo",
+          "url": "https://isovalent.com/blog/post/cisco-openai-shirudo/",
+          "publisher": "Cisco / Isovalent",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-02T22:06:19.079Z",
+          "read_status": "page_read",
+          "notes": "共同発表元による制御試験の原典。独立した追試とは数えない。"
+        },
+        {
+          "id": "s3",
+          "title": "shirudo-dev/shirudo README",
+          "url": "https://github.com/shirudo-dev/shirudo",
+          "publisher": "Shirudo Project",
+          "author": null,
+          "role": "tool",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-02T22:06:19.079Z",
+          "read_status": "page_read",
+          "notes": "本実行で現行READMEを読解。pre-release、専用カーネルパッチ、TPM 2.0の条件を確認。期間根拠は11月23日の公式発表。"
+        }
+      ]
+    },
+    {
+      "id": "a008",
+      "headline": "vCenterの別の認証回避も修正、VMSA-2026-0011の対応表を確認",
+      "category": "vulnerability",
+      "tags": [
+        "VMware",
+        "vCenter",
+        "認証回避"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "BroadcomはvCenterやESX等の複数の脆弱性を修正するVMSA-2026-0011を公表した。vCenterのCVE-2026-123903は認証回避につながる。先の悪用済みCVEとは番号も対応表も異なるため、修正済みかを個別に確認する必要がある。",
+      "details": "CVE-2026-123903はVMware Directory Serviceの認証回避で、vCenterへネットワーク接続できる攻撃者が不正アクセスできる。VMware/Broadcom CNAのCVSS v3.1基本値は9.8。11月26日公開のCNA記録では修正例を9.1.2、9.0.2.0300、8.0 U3mとし、Cloud Foundation等にも対応表がある。公式の回避策はない。VMSA-2026-0011にはファイル書き込みやDoS等も含むが、本記事では認証回避を中心に扱う。前に公表されたCVE-2026-123890の実悪用を、この別CVEの悪用証拠に読み替えてはいけない。",
+      "implications": [
+        "製品・版・CVEごとに公式対応表を照合する。既存更新だけで全項目が修正されたと判断しない。",
+        "CNAの修正情報と最新の提供元告知を確認し、適用計画を立てる。"
+      ],
+      "uncertainties": [
+        "CVE-2026-123903の実悪用は本調査で確認していない。",
+        "現行の公式ページは12月2日更新を含む。期間根拠は24日の初告知と26日のCNA記録に置く。",
+        "告知内の全23件を個別に精査したものではない。"
+      ],
+      "author": {
+        "name": "Broadcom",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "Broadcom",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "2026-11-24告知、11-26のCVE公開の公表・重要更新を本文で確認。日単位のため公開時刻は補完しない。",
+      "update_note": null,
+      "cve_ids": [
+        "CVE-2026-123903"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "VMware/Broadcom CNAのCVSS v3.1基本値9.8に加え、認証不要のネットワーク経由で仮想化管理サービスへアクセスでき、公式回避策もない。管理基盤への影響と版別の修正判断が必要なことから重要度が高いと判断した。実悪用は主張しない。",
+          "source_ids": [
+            "s1",
+            "s2"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "VMSA-2026-0011",
+          "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626",
+          "publisher": "Broadcom",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-02T22:06:19.079Z",
+          "read_status": "page_read",
+          "notes": "初公開11月24日。現行ページは12月2日更新。取得時点の情報を補足に使うが、期間外更新を期間内ニュースと扱わない。"
+        },
+        {
+          "id": "s2",
+          "title": "CVE-2026-123903 CNA record",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/123xxx/CVE-2026-123903.json",
+          "publisher": "CVE Program / VMware CNA",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-02T22:06:19.079Z",
+          "read_status": "page_read",
+          "notes": "公開・CNA更新2026-11-26T10:08:04.976Z。CVSS v3.1基本値9.8と修正例を確認。"
+        }
+      ]
+    },
+    {
+      "id": "a009",
+      "headline": "Juniper Session Smart Conductorのroot権限コマンド実行、悪用を確認",
+      "category": "vulnerability",
+      "tags": [
+        "Juniper",
+        "SD-WAN",
+        "実悪用"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "JuniperはSession Smart ConductorのCVE-2026-103406について悪用報告を受けたと記録した。認証不要の遠隔攻撃でroot権限のコマンド実行につながる。修正版がある一方、回避策はないと案内されている。",
+      "details": "AutomatedProvisionerの入力処理にOSコマンド注入があり、遠隔の認証不要攻撃者がroot権限で任意コマンドを実行できる。Juniper CNAのCVSS v3.1基本値は9.8。初公開は10月28日だが、CNAは11月24日更新で少なくとも1件の悪用報告を明記し、CISA ADPは25日のKEV追加を記録している。対象の修正例は7.0.5、7.1.7、7.2.3。CNAの回避策欄はなしとなっている。管理・オーケストレーション基盤の侵害は関連ネットワークにも影響し得るため、管理経路の露出と既存侵害の確認も検討したい。",
+      "implications": [
+        "利用系統に対応する修正リリースを確認し、提供元の更新案内に従う。",
+        "管理経路の到達制限や侵害調査は、修正の代替としない編集上の示唆。"
+      ],
+      "uncertainties": [
+        "JuniperサポートページはCSSエラーで本文取得不能。Juniper提供のCNA記録で影響・対策・悪用を確認した。",
+        "侵害件数や悪用範囲の全体像は未確認。"
+      ],
+      "author": {
+        "name": "Juniper Networks",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "CVE Program / Juniper CNA",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "2026-11-24のCNA更新、11-25のKEV追加の公表・重要更新を本文で確認。日単位のため公開時刻は補完しない。",
+      "update_note": "期間前の脆弱性を再掲するだけでなく、11月24日のCNA悪用情報更新と25日のKEV追加を続報として扱う。",
+      "cve_ids": [
+        "CVE-2026-103406"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "Juniper CNAのCVSS v3.1基本値9.8、認証不要のroot権限実行、少なくとも1件の悪用報告を確認した。回避策がなく、ネットワーク管理基盤への影響が大きいため、重要度が高いと判断した。",
+          "source_ids": [
+            "s1"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "CVE-2026-103406 Juniper CNA record",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/103xxx/CVE-2026-103406.json",
+          "publisher": "CVE Program / Juniper CNA",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-02T22:06:19.079Z",
+          "read_status": "page_read",
+          "notes": "初公開2026-10-28、CNA更新2026-11-24T11:55:02.796Z。実悪用記述、CVSS v3.1基本値9.8、修正7.0.5/7.1.7/7.2.3、回避策なしを確認。CISA ADPは25日のKEV追加を記録。現行記録は12月1日更新を含む。"
+        }
+      ]
+    },
+    {
+      "id": "a010",
+      "headline": "AWS、企業IdPでAIエージェントのMCPアクセスを統制する方法を公開",
+      "category": "defense_operations",
+      "tags": [
+        "AWS",
+        "MCP",
+        "認可"
+      ],
+      "content_type": "mixed",
+      "priority": "medium",
+      "summary": "AWSは企業IdPを使い、AIアプリからAWS MCP Serverへのアクセスを集中管理する方式を説明した。短期の認可情報とIAMロールで権限を制御し、長期資格情報の配布を減らす。SSOログインとAWS操作の許可を分ける設計だ。",
+      "details": "Enterprise-Managed Authorizationは、企業のID基盤がAIアプリと対象リソースの組み合わせを評価し、短命の署名付きID-JAGを発行する。AWS Sign-Inは発行者・署名・対象・有効期限等とIAMロールの認可を検証し、MCP向けOAuthトークンを発行する。操作権限は既存のIAMポリシーに制約され、AIアプリへのログインだけでAWSアクセスが付与されるわけではない。公式はOktaとClaudeを用いた信頼設定、許可されない操作の拒否確認、CloudTrailによる発行・操作の監査例を示す。導入にはIdPとAWSの信頼・認可設定が必要で、権限設計の不備を自動で解決する仕組みではない。",
+      "implications": [
+        "企業IdPのポリシーとIAMの最小権限、許可・拒否の両経路、監査を組み合わせて設計することは編集上の示唆。",
+        "本調査では設定や検証操作を利用環境へ適用していない。"
+      ],
+      "uncertainties": [
+        "防御効果は提供者の方式説明であり、独立した侵害削減率を示すものではない。",
+        "全IdP・AIアプリとの互換性や導入費用は確認していない。"
+      ],
+      "author": {
+        "name": "AWS",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "AWS",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "2026-11-25の公表・重要更新を本文で確認。日単位のため公開時刻は補完しない。",
+      "update_note": null,
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "長期資格情報の配布を減らし、企業IdPとIAMで委任範囲を制限し、トークン発行からAPI実行まで監査する具体策を示す。AIエージェントによる権限過大と認証情報漏えいを抑える設計判断に影響するため重要度が高いと判断した。",
+          "source_ids": [
+            "s1"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Secure agentic access to AWS with Enterprise-Managed Authorization",
+          "url": "https://aws.amazon.com/blogs/security/secure-agentic-access-to-aws-with-enterprise-managed-authorization/",
+          "publisher": "AWS",
+          "author": "Vaibhav Chowla, Jaimin Bhatt, Seling Chen",
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-02T22:06:19.079Z",
+          "read_status": "page_read",
+          "notes": "2026-11-25の本文日付を確認。公開時刻・タイムゾーンが確定しないため日時はnull。"
+        }
+      ]
+    },
+    {
+      "id": "a011",
+      "headline": "Troy Hunt、漏えい通知の遅延と企業対応を本人のメール記録から論考",
+      "category": "expert_opinion",
+      "tags": [
+        "情報漏えい",
+        "通知",
+        "Troy Hunt"
+      ],
+      "content_type": "opinion",
+      "priority": "medium",
+      "summary": "Troy Huntは、漏えい被害企業との長年のメールをAIに分析させ、通知を遅らせる対応パターンを論じた。調査が未完了でも判明事項を伝える必要性を示す一方、本人の経験とAIの分析に基づく見解として読む必要がある。",
+      "details": "Have I Been Pwned運営者のHuntは、8年半のメール記録をClaudeへ渡し、73組織への初回通知と返信の一部を分析させたと説明する。本人が執筆経緯を明示し、組織が特定されないよう一部を修正した。論考は、調査中であることが沈黙の理由になる、法律上の義務の有無と被害者に必要な通知が混同される、といった傾向を指摘する。判明事項をまず伝え、調査の進行に応じ更新できるという考え方だ。未公開メールを本調査で確認したわけではなく、統計的に全企業を代表する調査ともいえない。法的要件の一般的な結論には使用しない。",
+      "implications": [
+        "通知判断の体制と、初報で伝える既知・未知事項を事前に整理することは編集上の示唆。",
+        "通知の法的要否は、本論考だけで判断しない。"
+      ],
+      "uncertainties": [
+        "原メールは非公開で、本調査で独立照合していない。",
+        "AIによる抽出・要約を含み、選択された本人の経験に基づく見解である。"
+      ],
+      "author": {
+        "name": "Troy Hunt",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "Troy Hunt",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "2026-11-23の公表・重要更新を本文で確認。日単位のため公開時刻は補完しない。",
+      "update_note": null,
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "論考は、通知の遅れによって被害者がパスワード変更やフィッシング対策を始められない問題を、本人の漏えい対応記録に基づいて具体化している。初報と調査継続を両立する意思決定に影響するため重要度が高いと判断した。一般化の限界は明示する。",
+          "source_ids": [
+            "s1"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Here's Why Data Breach Disclosure is so Hard: Lessons from Hundreds of Emails with Hacked Companies",
+          "url": "https://www.troyhunt.com/heres-why-data-breach-disclosure-is-so-hard-lessons-from-hundreds-of-emails-with-hacked-companies/",
+          "publisher": "Troy Hunt",
+          "author": "Troy Hunt",
+          "role": "original_post",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-02T22:06:19.079Z",
+          "read_status": "page_read",
+          "notes": "本人がClaudeによる分析・執筆と編集方法を説明。本人原文を読解したが、非公開メールは未取得。"
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "source_checks": [
+      {
+        "source_id": "jpcert_alert",
+        "name": "JPCERT/CC 注意喚起",
+        "url": "https://www.jpcert.or.jp/at/",
+        "status": "search_only",
+        "method": "web_search",
+        "checked_at": "2026-12-02T22:09:52.059Z",
+        "evidence_urls": [
+          "https://www.jpcert.or.jp/at/",
+          "https://www.jpcert.or.jp/m/at/2026.html"
+        ],
+        "notes": "登録トップを取得し補足検索。検索結果では直近12月1日、前回11月20日の注意喚起を確認。期間内の新規注意喚起を確定できず、全件本文を読めたとは扱わない。"
+      },
+      {
+        "source_id": "jpcert_weekly",
+        "name": "JPCERT/CC Weekly Report",
+        "url": "https://www.jpcert.or.jp/wr/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-02T22:09:52.059Z",
+        "evidence_urls": [
+          "https://www.jpcert.or.jp/wr/",
+          "https://www.jpcert.or.jp/wr/2026/wr261126.html"
+        ],
+        "notes": "11月26日号を原典取得し発見を補足。号の公開日だけで紹介された全情報が期間内とは判断しない。掲載候補は元のベンダー/CNA/公的資料で確認した。"
+      },
+      {
+        "source_id": "ipa",
+        "name": "IPA 情報セキュリティ",
+        "url": "https://www.ipa.go.jp/security/",
+        "status": "checked_with_candidates",
+        "method": "web_search",
+        "checked_at": "2026-12-02T22:09:52.059Z",
+        "evidence_urls": [
+          "https://www.ipa.go.jp/security/",
+          "https://www.ipa.go.jp/security/security-alert/",
+          "https://www.ipa.go.jp/security/security-alert/2026/"
+        ],
+        "notes": "登録ページと重要情報一覧の検索を確認。11月24日のVMware注意喚起を発見。10月公表・12月更新の一般対処ページは期間内新規情報として扱わない。個別原典はBroadcom/CNAで補足。"
+      },
+      {
+        "source_id": "jvn",
+        "name": "JVN",
+        "url": "https://jvn.jp/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-02T22:09:52.059Z",
+        "evidence_urls": [
+          "https://jvn.jp/"
+        ],
+        "notes": "新着一覧の11月25〜27日分でTomcat、baserCMS等を発見。JVN iPedia検索が利用不能で、CVSS 9.0以上の新規/重要更新の全件抽出、全版・全ページ確認は未完了。新着各項目の全本文は精査していない。"
+      },
+      {
+        "source_id": "nvd",
+        "name": "NIST National Vulnerability Database",
+        "url": "https://nvd.nist.gov/vuln/search",
+        "status": "access_failed",
+        "method": "web_page",
+        "checked_at": "2026-12-02T22:09:52.059Z",
+        "evidence_urls": [
+          "https://nvd.nist.gov/vuln/search"
+        ],
+        "notes": "検索トップは可読0行。対象期間11月23〜29日とCVSS v3 Criticalを指定した検索URLも本ツールで利用不能。CVSS v2/3.0/3.1/4.0と新規・重要更新・後続ページの網羅は未完了。CNA個別記録で補足した。"
+      },
+      {
+        "source_id": "cisa_kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "status": "access_failed",
+        "method": "web_page",
+        "checked_at": "2026-12-02T22:09:52.059Z",
+        "evidence_urls": [],
+        "notes": "カタログと公式JSONフィードのいずれも本ツールでアクセス不可。期間内の追加・更新全件を直接確認できない。カナダCyber CentreとCVEのCISA ADP記録により採用項目の追加・悪用を限定的に確認。"
+      },
+      {
+        "source_id": "sans",
+        "name": "SANS NewsBites",
+        "url": "https://www.sans.org/newsletters/newsbites",
+        "status": "checked_no_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-02T22:09:52.059Z",
+        "evidence_urls": [
+          "https://www.sans.org/newsletters/newsbites",
+          "https://www.sans.org/newsletters/newsbites/xxviii-88"
+        ],
+        "notes": "登録一覧と補足検索を確認。取得した一覧では第87号11月20日、次が第88号12月1日。期間内の号を確認できず、12月号の紹介を期間内の注目度指標として流用しない。未発行を網羅的に証明するものではない。"
+      },
+      {
+        "source_id": "tldrsec",
+        "name": "tl;dr sec",
+        "url": "https://tldrsec.com/",
+        "status": "checked_no_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-02T22:09:52.059Z",
+        "evidence_urls": [
+          "https://tldrsec.com/"
+        ],
+        "notes": "アーカイブの直近号は11月19日第355号で、期間内の新号を取得した一覧では確認できない。古い記事や反応指標を本週のものとして流用しない。"
+      },
+      {
+        "source_id": "bleeping",
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-02T22:09:52.059Z",
+        "evidence_urls": [
+          "https://www.bleepingcomputer.com/"
+        ],
+        "notes": "取得トップと期間指定の補足検索で事件・脆弱性の発見を補足。技術的主張はベンダー、CNA、研究者原文へ戻った。トップ全記事・過去全ページは未読。"
+      },
+      {
+        "source_id": "thehackernews",
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/",
+        "status": "search_only",
+        "method": "web_search",
+        "checked_at": "2026-12-02T22:09:52.059Z",
+        "evidence_urls": [
+          "https://thehackernews.com/",
+          "https://thehackernews.com/search?max-results=16&updated-max=2026-11-27T01%3A29%3A00-08%3A00"
+        ],
+        "notes": "トップと日付を指定した検索でCacti、GeoServerの記事を発見。原典へ戻って確認し、全記事の読解とは扱わない。"
+      },
+      {
+        "source_id": "itmedia_security",
+        "name": "ITmedia エンタープライズ セキュリティ",
+        "url": "https://www.itmedia.co.jp/enterprise/subtop/security/",
+        "status": "search_only",
+        "method": "web_search",
+        "checked_at": "2026-12-02T22:09:52.059Z",
+        "evidence_urls": [
+          "https://www.itmedia.co.jp/enterprise/subtop/security/"
+        ],
+        "notes": "取得トップは新着本文の表示が不十分。日英検索を補足したが、期間内の全個別記事・全ページは未確認。"
+      },
+      {
+        "source_id": "google_security",
+        "name": "Google Security Blog",
+        "url": "https://blog.google/security/",
+        "status": "search_only",
+        "method": "web_search",
+        "checked_at": "2026-12-02T22:09:52.059Z",
+        "evidence_urls": [
+          "https://blog.google/security/",
+          "https://docs.cloud.google.com/support/bulletins"
+        ],
+        "notes": "登録トップは28行の枠のみ。Google公式ドメイン補足検索で11月25日のVMware関連Cloud bulletin等を発見したが、全更新の本文精査は未完了。GTIGの11月2日・16日の発表を本週の新規記事にしていない。"
+      },
+      {
+        "source_id": "github_advisories",
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-02T22:09:52.059Z",
+        "evidence_urls": [
+          "https://github.com/advisories",
+          "https://github.com/geoserver/geoserver/security/advisories/GHSA-hgm3-wq4h-8vvq",
+          "https://github.com/vatesfr/xen-orchestra/security/advisories/GHSA-2r3w-c2vx-fv5g",
+          "https://github.com/Cacti/cacti/security/advisories/GHSA-5x85-g4vc-gq53"
+        ],
+        "notes": "published/updatedの期間指定とseverity:criticalの一覧は利用不能。個別GHSAでGeoServer v4.0=9.2等を確認。全CVSS版・全エコシステム・後続ページは未確認。"
+      },
+      {
+        "source_id": "openai_security",
+        "name": "OpenAI News（Security・Research・Safety）",
+        "url": "https://openai.com/news/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-02T22:09:52.059Z",
+        "evidence_urls": [
+          "https://openai.com/news/",
+          "https://openai.com/news/security/",
+          "https://openai.com/index/introducing-shirudo/"
+        ],
+        "notes": "登録一覧、公式ドメイン検索、11月23日のShirudo原典を確認。Ciscoの共同発表を独立追試とは扱わない。12月1日の発表は期間外。"
+      },
+      {
+        "source_id": "anthropic_news",
+        "name": "Anthropic News",
+        "url": "https://www.anthropic.com/news",
+        "status": "checked_no_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-02T22:09:52.059Z",
+        "evidence_urls": [
+          "https://www.anthropic.com/news"
+        ],
+        "notes": "ニュース一覧と公式ドメイン補足検索を実施。期間内で採用基準を満たすセキュリティ発表を今回の確認範囲では確定できず。一般モデル宣伝や企業人事を採用しない。"
+      },
+      {
+        "source_id": "anthropic_research",
+        "name": "Anthropic Research",
+        "url": "https://www.anthropic.com/research",
+        "status": "checked_no_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-02T22:09:52.059Z",
+        "evidence_urls": [
+          "https://www.anthropic.com/research",
+          "https://www.anthropic.com/research/migrating-api-to-rust"
+        ],
+        "notes": "11月25日のMessages API移行記事と23日のWorking with AIを一覧で確認、前者のページも取得。API移行自体を高重要度のセキュリティ記事とは断定せず非掲載。11月16日のCVD方針変更は期間外。"
+      },
+      {
+        "source_id": "aws_security",
+        "name": "AWS Security Blog",
+        "url": "https://aws.amazon.com/blogs/security/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-02T22:09:52.059Z",
+        "evidence_urls": [
+          "https://aws.amazon.com/blogs/security/",
+          "https://aws.amazon.com/blogs/security/secure-agentic-access-to-aws-with-enterprise-managed-authorization/"
+        ],
+        "notes": "vendorローテーション。11月25日の企業IdPによるMCP認可を原典読解。企業の自己説明と、独立した防御効果実証を区別して採用。"
+      },
+      {
+        "source_id": "jpcert_eyes",
+        "name": "JPCERT/CC Eyes",
+        "url": "https://blogs.jpcert.or.jp/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-02T22:09:52.059Z",
+        "evidence_urls": [
+          "https://blogs.jpcert.or.jp/",
+          "https://blogs.jpcert.or.jp/ja/",
+          "https://blogs.jpcert.or.jp/ja/2026/11/tsubame-overflow20260709.html"
+        ],
+        "notes": "researchローテーション。11月26日のTSUBAME観測分析を読解。非標準ポートも探索される点と送信元・目的の不確実性を確認したが、本号で優先する記事を上回る根拠までは整理せず非掲載。"
+      },
+      {
+        "source_id": "schneier",
+        "name": "Schneier on Security",
+        "url": "https://www.schneier.com/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-02T22:09:52.059Z",
+        "evidence_urls": [
+          "https://www.schneier.com/"
+        ],
+        "notes": "expertローテーション・本人発信1人目。25日のAI攻撃索引紹介、27日のインフラ耐障害性論考を本人原文で確認。知名度や未確認の反応数を採用理由にしない。11月30日の暗号論考は期間外。"
+      },
+      {
+        "source_id": "troyhunt",
+        "name": "Troy Hunt",
+        "url": "https://www.troyhunt.com/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-02T22:09:52.059Z",
+        "evidence_urls": [
+          "https://www.troyhunt.com/",
+          "https://www.troyhunt.com/heres-why-data-breach-disclosure-is-so-hard-lessons-from-hundreds-of-emails-with-hacked-companies/"
+        ],
+        "notes": "本人発信2人目。11月23日の漏えい通知論考を原典確認。非公開メールは取得せず、AI執筆と本人編集・経験に基づく見解として採用。"
+      },
+      {
+        "source_id": "github_tools",
+        "name": "GitHub",
+        "url": "https://github.com/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-02T22:09:52.059Z",
+        "evidence_urls": [
+          "https://github.com/",
+          "https://github.com/shirudo-dev/shirudo"
+        ],
+        "notes": "communityローテーション。Shirudo公式リポジトリREADMEを個別確認。導入条件とpre-release表示を読解し、コード・防御・テストは実行していない。"
+      },
+      {
+        "source_id": "extra_critical_candidates",
+        "name": "採用した高深刻度候補のCNA・ベンダー原典",
+        "url": "https://github.com/CVEProject/cvelistV5",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-02T22:09:52.059Z",
+        "evidence_urls": [
+          "https://github.com/geoserver/geoserver/security/advisories/GHSA-hgm3-wq4h-8vvq",
+          "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/133xxx/CVE-2026-133469.json",
+          "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/133xxx/CVE-2026-133323.json",
+          "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/123xxx/CVE-2026-123903.json",
+          "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/103xxx/CVE-2026-103406.json"
+        ],
+        "notes": "GeoServer(CVSS v4.0=9.2)、Xen Orchestra(GitHub CNA v3.1=9.8)、MiCollab(MITRE CNA v3.1=10.0)、vCenter(VMware CNA v3.1=9.8)、Juniper(Juniper CNA v3.1=9.8)を影響・悪用・修正情報と照合。古い初公開は期間内の重要更新を別記。MiCollabパッチKBとJuniperサポート本文は取得制限があり、原典分析/CNAで補強。"
+      }
+    ],
+    "searches": [
+      {
+        "topic": "vulnerability",
+        "language": "ja",
+        "query": "セキュリティ 脆弱性 悪用 注意喚起 2026-11-23 2026-11-29",
+        "searched_at": "2026-12-02T22:00:52.968Z",
+        "reviewed_urls": [
+          "https://github.com/geoserver/geoserver/security/advisories/GHSA-hgm3-wq4h-8vvq",
+          "https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/",
+          "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626"
+        ],
+        "notes": "日英の期間指定による候補発見。採用前に原典本文の日付と内容を確認する。 reviewed_urlsは同じ群の追加検索・リンク追跡を含む共有の確認先で、この検索だけから直接得た結果とは限らない。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "en",
+        "query": "security vulnerability actively exploited advisory 2026-11-23 2026-11-29",
+        "searched_at": "2026-12-02T22:00:52.968Z",
+        "reviewed_urls": [
+          "https://github.com/geoserver/geoserver/security/advisories/GHSA-hgm3-wq4h-8vvq",
+          "https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/",
+          "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626"
+        ],
+        "notes": "日英の期間指定による候補発見。採用前に原典本文の日付と内容を確認する。 reviewed_urlsは同じ群の追加検索・リンク追跡を含む共有の確認先で、この検索だけから直接得た結果とは限らない。"
+      },
+      {
+        "topic": "incident",
+        "language": "ja",
+        "query": "サイバー攻撃 情報漏えい 調査報告 2026-11-23 2026-11-29",
+        "searched_at": "2026-12-02T22:00:52.968Z",
+        "reviewed_urls": [
+          "https://1password.com/blog/update-on-nov-2026-security-incident",
+          "https://dmdepart.jp/news/254.html"
+        ],
+        "notes": "日英の期間指定による候補発見。採用前に原典本文の日付と内容を確認する。 reviewed_urlsは同じ群の追加検索・リンク追跡を含む共有の確認先で、この検索だけから直接得た結果とは限らない。"
+      },
+      {
+        "topic": "incident",
+        "language": "en",
+        "query": "cyberattack data breach incident investigation 2026-11-23 2026-11-29",
+        "searched_at": "2026-12-02T22:00:52.968Z",
+        "reviewed_urls": [
+          "https://1password.com/blog/update-on-nov-2026-security-incident",
+          "https://dmdepart.jp/news/254.html"
+        ],
+        "notes": "日英の期間指定による候補発見。採用前に原典本文の日付と内容を確認する。 reviewed_urlsは同じ群の追加検索・リンク追跡を含む共有の確認先で、この検索だけから直接得た結果とは限らない。"
+      },
+      {
+        "topic": "defense",
+        "language": "ja",
+        "query": "セキュリティ 脆弱性 対策 修正 緩和策 検知 インシデント対応 復旧 ガイド 2026-11-23 2026-11-29",
+        "searched_at": "2026-12-02T22:00:52.968Z",
+        "reviewed_urls": [
+          "https://openai.com/index/introducing-shirudo/",
+          "https://aws.amazon.com/blogs/security/secure-agentic-access-to-aws-with-enterprise-managed-authorization/"
+        ],
+        "notes": "日英の期間指定による候補発見。採用前に原典本文の日付と内容を確認する。 reviewed_urlsは同じ群の追加検索・リンク追跡を含む共有の確認先で、この検索だけから直接得た結果とは限らない。"
+      },
+      {
+        "topic": "defense",
+        "language": "en",
+        "query": "security vulnerability remediation mitigation patch detection incident response recovery guidance 2026-11-23 2026-11-29",
+        "searched_at": "2026-12-02T22:00:52.968Z",
+        "reviewed_urls": [
+          "https://openai.com/index/introducing-shirudo/",
+          "https://aws.amazon.com/blogs/security/secure-agentic-access-to-aws-with-enterprise-managed-authorization/"
+        ],
+        "notes": "日英の期間指定による候補発見。採用前に原典本文の日付と内容を確認する。 reviewed_urlsは同じ群の追加検索・リンク追跡を含む共有の確認先で、この検索だけから直接得た結果とは限らない。"
+      },
+      {
+        "topic": "research_tools",
+        "language": "ja",
+        "query": "セキュリティ 研究 発表 ツール 2026-11-23 2026-11-29",
+        "searched_at": "2026-12-02T22:00:52.968Z",
+        "reviewed_urls": [
+          "https://github.com/shirudo-dev/shirudo",
+          "https://blogs.jpcert.or.jp/ja/2026/11/tsubame-overflow20260709.html"
+        ],
+        "notes": "日英の期間指定による候補発見。採用前に原典本文の日付と内容を確認する。 reviewed_urlsは同じ群の追加検索・リンク追跡を含む共有の確認先で、この検索だけから直接得た結果とは限らない。"
+      },
+      {
+        "topic": "research_tools",
+        "language": "en",
+        "query": "security research paper open source tool released 2026-11-23 2026-11-29",
+        "searched_at": "2026-12-02T22:00:52.968Z",
+        "reviewed_urls": [
+          "https://github.com/shirudo-dev/shirudo",
+          "https://blogs.jpcert.or.jp/ja/2026/11/tsubame-overflow20260709.html"
+        ],
+        "notes": "日英の期間指定による候補発見。採用前に原典本文の日付と内容を確認する。 reviewed_urlsは同じ群の追加検索・リンク追跡を含む共有の確認先で、この検索だけから直接得た結果とは限らない。"
+      },
+      {
+        "topic": "policy",
+        "language": "ja",
+        "query": "サイバーセキュリティ 政策 標準 ガイドライン 2026-11-23 2026-11-29",
+        "searched_at": "2026-12-02T22:00:52.968Z",
+        "reviewed_urls": [
+          "https://www.digital.go.jp/resources/standard_guidelines",
+          "https://www.ipa.go.jp/security/guide/vuln/partnership_guide.html"
+        ],
+        "notes": "日英の期間指定による候補発見。採用前に原典本文の日付と内容を確認する。 reviewed_urlsは同じ群の追加検索・リンク追跡を含む共有の確認先で、この検索だけから直接得た結果とは限らない。 策定・更新日の古い資料を本週のニュースにしていない。"
+      },
+      {
+        "topic": "policy",
+        "language": "en",
+        "query": "cybersecurity policy standard guidance 2026-11-23 2026-11-29",
+        "searched_at": "2026-12-02T22:00:52.968Z",
+        "reviewed_urls": [
+          "https://www.digital.go.jp/resources/standard_guidelines",
+          "https://www.ipa.go.jp/security/guide/vuln/partnership_guide.html"
+        ],
+        "notes": "日英の期間指定による候補発見。採用前に原典本文の日付と内容を確認する。 reviewed_urlsは同じ群の追加検索・リンク追跡を含む共有の確認先で、この検索だけから直接得た結果とは限らない。 策定・更新日の古い資料を本週のニュースにしていない。"
+      },
+      {
+        "topic": "expert_views",
+        "language": "ja",
+        "query": "セキュリティ 研究者 見解 講演 2026-11-23 2026-11-29",
+        "searched_at": "2026-12-02T22:00:52.968Z",
+        "reviewed_urls": [
+          "https://www.schneier.com/",
+          "https://www.troyhunt.com/heres-why-data-breach-disclosure-is-so-hard-lessons-from-hundreds-of-emails-with-hacked-companies/"
+        ],
+        "notes": "日英の期間指定による候補発見。採用前に原典本文の日付と内容を確認する。 reviewed_urlsは同じ群の追加検索・リンク追跡を含む共有の確認先で、この検索だけから直接得た結果とは限らない。"
+      },
+      {
+        "topic": "expert_views",
+        "language": "en",
+        "query": "cybersecurity researcher analysis talk opinion 2026-11-23 2026-11-29",
+        "searched_at": "2026-12-02T22:00:52.968Z",
+        "reviewed_urls": [
+          "https://www.schneier.com/",
+          "https://www.troyhunt.com/heres-why-data-breach-disclosure-is-so-hard-lessons-from-hundreds-of-emails-with-hacked-companies/"
+        ],
+        "notes": "日英の期間指定による候補発見。採用前に原典本文の日付と内容を確認する。 reviewed_urlsは同じ群の追加検索・リンク追跡を含む共有の確認先で、この検索だけから直接得た結果とは限らない。"
+      },
+      {
+        "topic": "x",
+        "language": "en",
+        "query": "site:x.com security GeoServer 1Password November 2026",
+        "searched_at": "2026-12-02T22:01:18.798Z",
+        "reviewed_urls": [],
+        "notes": "公式情報・高深刻度候補・公開X投稿の補足検索。 投稿者・日時・原文を揃えて確認した投稿は採用していない。網羅性や投稿不存在を意味せず、反応数も推測しない。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:openai.com security cybersecurity November 23 29 2026 Shirudo",
+        "searched_at": "2026-12-02T22:01:18.798Z",
+        "reviewed_urls": [
+          "https://openai.com/index/introducing-shirudo/"
+        ],
+        "notes": "公式情報・高深刻度候補・公開X投稿の補足検索。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:anthropic.com security cybersecurity November 23 29 2026",
+        "searched_at": "2026-12-02T22:01:18.798Z",
+        "reviewed_urls": [
+          "https://www.anthropic.com/research",
+          "https://www.anthropic.com/research/migrating-api-to-rust"
+        ],
+        "notes": "公式情報・高深刻度候補・公開X投稿の補足検索。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:blog.google OR site:cloud.google.com OR site:deepmind.google security November 23 29 2026",
+        "searched_at": "2026-12-02T22:01:18.798Z",
+        "reviewed_urls": [
+          "https://blog.google/security/"
+        ],
+        "notes": "公式情報・高深刻度候補・公開X投稿の補足検索。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "en",
+        "query": "critical vulnerability CVSS 9 10 advisory November 23 29 2026",
+        "searched_at": "2026-12-02T22:01:18.798Z",
+        "reviewed_urls": [
+          "https://github.com/geoserver/geoserver/security/advisories/GHSA-hgm3-wq4h-8vvq",
+          "https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/",
+          "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626"
+        ],
+        "notes": "公式情報・高深刻度候補・公開X投稿の補足検索。 reviewed_urlsは同じ群の追加検索・リンク追跡を含む共有の確認先で、この検索だけから直接得た結果とは限らない。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "mixed",
+        "query": "CVSS 9.0 9.2 9.8 10.0 脆弱性 2026-11-23 2026-11-29",
+        "searched_at": "2026-12-02T22:03:57.381Z",
+        "reviewed_urls": [
+          "https://github.com/geoserver/geoserver/security/advisories/GHSA-hgm3-wq4h-8vvq",
+          "https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062/",
+          "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626"
+        ],
+        "notes": "高深刻度候補とGoogle公式情報の追加確認。採用は本文の根拠で判断。 reviewed_urlsは同じ群の追加検索・リンク追跡を含む共有の確認先で、この検索だけから直接得た結果とは限らない。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:blog.google/security November 23 29 2026 cybersecurity mitigation",
+        "searched_at": "2026-12-02T22:03:57.381Z",
+        "reviewed_urls": [
+          "https://blog.google/security/"
+        ],
+        "notes": "高深刻度候補とGoogle公式情報の追加確認。採用は本文の根拠で判断。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "en",
+        "query": "site:mitel.com MISA-2026-0012 CVE-2026-133323 133303",
+        "searched_at": "2026-12-02T22:04:12.640Z",
+        "reviewed_urls": [
+          "https://www.cyber.gc.ca/en/alerts-advisories/mitel-security-advisory-av26-1184",
+          "https://accenture.github.io/cyber-intelligence/micollab-exploitation/"
+        ],
+        "notes": "実悪用と高深刻度候補の原典補足。 reviewed_urlsは同じ群の追加検索・リンク追跡を含む共有の確認先で、この検索だけから直接得た結果とは限らない。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "en",
+        "query": "site:juniper.net CVE-2026-103406 Session Smart",
+        "searched_at": "2026-12-02T22:04:12.640Z",
+        "reviewed_urls": [
+          "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/103xxx/CVE-2026-103406.json"
+        ],
+        "notes": "実悪用と高深刻度候補の原典補足。 reviewed_urlsは同じ群の追加検索・リンク追跡を含む共有の確認先で、この検索だけから直接得た結果とは限らない。"
+      }
+    ],
+    "limitations": [
+      "NVDは可読検索本文を取得できず、期間指定Critical検索も利用不能。JVN iPedia検索とGitHub Advisoryの期間指定published/updated＋Critical一覧も利用不能。CVSS v2/3.0/3.1/4.0の9.0以上を新規・重要更新の全件・全ページで確認できていない。",
+      "発見検索でTomcat、Cribl Stream、Drupal、N-able等の追加候補や各種OSS高深刻度項目を得たが、全個別原典の影響・対策調査は未完了。未掲載を安全または影響なしと解釈しない。VMSA-2026-0011の全23件も個別精査していない。",
+      "CISA KEVカタログと公式JSONに直接アクセスできず、全追加・更新の確認は未完了。採用項目はカナダCyber Centre、ベンダー/CNA、CISA ADPで補足した範囲に限る。",
+      "一部coreトップの新着が動的表示で読み取れず、検索や個別原典で補足した。Google等の期間内の全発表・全記事を網羅していない。日英6群、主要AI3社の公式ドメイン、他AI企業、防御・研究・専門家2人は調査した。",
+      "Mitelの公開ページは必要な本文の可読取得が不十分、修正パッチKB本文は未取得。Accentureの原典分析で修正案内を補足。JuniperサポートはCSSエラーのため同社提供のCNA記録で補足した。",
+      "公開X検索では原文・投稿者・日時を揃えて確認した投稿を根拠に採用していない。反応数・フォロワー数を推測せず、投稿不存在やX全体の網羅を主張しない。",
+      "期間後の追記を含む現行ページと期間内の新規事項を区別した。1Passwordの12月1日追記、Broadcomの12月2日更新等は期間根拠とせず、初公開・期間内更新を明記した。日付だけの資料に公開時刻を補完しない。",
+      "企業の自己評価と研究者の観測・見解を独立実証と混同していない。非公開メール、盗難データ、実行可能なマルウェアは取得せず、利用者環境への設定適用・ツール実行・テストは行っていない。"
+    ]
+  },
+  "validation": {
+    "editorial_review": "completed",
+    "notes": [
+      "調査開始時のmain先頭SHAに固定して必須4ファイルの全文を取得・読解し、policy 1.3.0、sources 1.2.0、schema 3.0.0の整合を目視確認。サンプルは形式だけを参照し、架空データを記事・出典・反応数に流用していない。",
+      "必須項目、記事ID、top_article_ids、記事内のreason/personのsource_id参照、CVE重複、対象期間とファイル名、URLと日時を編集上で照合した。JSONとして構成・直列化し、テスト・検証プログラムは作成・実行していない。",
+      "ITセキュリティを必須条件とし、掲載理由はimportance/attentionのみ。今回は重要度を原典で説明し、裏付け不足の注目度や関連性を付け足していない。件数目標は設けていない。",
+      "ピックアップは認証不要の攻撃連鎖と実悪用のGeoServer、管理基盤からホストへ及ぶXen Orchestra、公開前侵入とディレクトリへの波及を示すMiCollabを比較して選定した。CVSSだけで順位を決めていない。",
+      "AIによる編集確認を意味し、人間の監修や防御効果の再現検証を意味しない。未確認範囲が残るためpartialとした。",
+      "保存は本JSON生成だけで成功とせず、mainへのコミット後、その保存先コミットから読み戻して送信文字列との一致を別途確認する。"
+    ]
+  }
+}
