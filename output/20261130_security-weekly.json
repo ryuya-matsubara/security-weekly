@@ -1,0 +1,1761 @@
+{
+  "schema_version": "3.0.0",
+  "policy_version": "1.3.0",
+  "sources_version": "1.2.0",
+  "is_example": false,
+  "report_id": "security-weekly-2026-11-30",
+  "title": "セキュリティ週報：2026年11月30日〜12月6日",
+  "period": {
+    "start": "2026-11-30T00:00:00+09:00",
+    "end_exclusive": "2026-12-07T00:00:00+09:00",
+    "timezone": "Asia/Tokyo"
+  },
+  "generated_at": "2026-12-09T22:07:15.279Z",
+  "status": "partial",
+  "spec": {
+    "repository": "ryuya-matsubara/security-weekly",
+    "branch": "main",
+    "commit_sha": "9bb838bab718f4e2a96e6fb1aec03d31dea144b6",
+    "files": [
+      {
+        "path": "spec/research-policy.md",
+        "blob_sha": "79b909b443492c6912f2644aa6cef7f798410cff"
+      },
+      {
+        "path": "spec/sources.json",
+        "blob_sha": "3701f7461cf83a372f24b83ed5e7dd2bf12170c2"
+      },
+      {
+        "path": "spec/report.schema.json",
+        "blob_sha": "7bd3a0a1ed3e2afcc498de2d988c3dca1c972bae"
+      },
+      {
+        "path": "spec/sample-report.json",
+        "blob_sha": "e78f37946aae0247a9a0456d548917bb5050a7c3"
+      }
+    ]
+  },
+  "summary": "悪用確認のあるMovable Type、Azure API Management、PingIDMを優先して選定した。CI/CDやバックアップ連携の脆弱性、PQC移行、パスワード保管庫の露出続報、防御・調査手法など計12件を掲載。重要度と確認できた範囲の注目度を詳細に記し、期間別脆弱性一覧の取得制限と未確認事項を明示する。",
+  "top_article_ids": [
+    "a001",
+    "a002",
+    "a003"
+  ],
+  "articles": [
+    {
+      "id": "a001",
+      "headline": "Movable Typeで悪用確認済みのOSコマンド注入、更新またはウィザード削除を",
+      "category": "vulnerability",
+      "tags": [
+        "Movable Type",
+        "悪用確認",
+        "CMS"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "シックス・アパートは12月1日、Movable TypeのOSコマンド注入を修正し、悪用を観測済みと公表した。サポート終了版も影響を受ける。更新が難しい場合はmt-wizard.cgi自体の削除が推奨される。",
+      "details": "細工したリクエストをインストールウィザードに送ると、認証なしで任意のOSコマンドを実行され得る。JVNの評価はCVSS v3.0基本値9.8、v4.0基本値9.3（JPCERT/CC）。修正版は通常版9.3.2・9.0.12・8.8.8、Premium 9.3.2・9.0.12・2.20。開発元は12月3日、実行権限を外すだけではサーバー設定によって挙動が異なるため、回避策はファイル自体の削除と補足した。侵害調査にはアクセスログの不審なウィザード向け要求を確認する。更新のみで既存侵害が解消したとは判断できない。",
+      "implications": [
+        "公式対策：該当系列の修正版へ更新する。即時更新が難しければmt-wizard.cgiを削除し、不審なアクセスを調べる。"
+      ],
+      "uncertainties": [
+        "被害組織数・攻撃規模は開示されていない。"
+      ],
+      "author": {
+        "name": "シックス・アパート",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "シックス・アパート",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "開発元の2026年12月1日公開と12月3日の回避策補足が期間内。日付のみの初回公開時刻は補完しない。",
+      "update_note": "12月3日に、権限変更ではなくmt-wizard.cgi自体の削除を推奨する補足を確認。",
+      "cve_ids": [
+        "CVE-2026-125615"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "JPCERT/CC評価でCVSS v3.0 9.8・v4.0 9.3となる認証不要のコマンド実行に、開発元の悪用観測が重なる。EOL版まで対象が広く、直ちに更新・回避と侵害確認が必要なため重要度を高くした。",
+          "source_ids": [
+            "s1",
+            "s2"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Movable Type セキュリティアップデート",
+          "url": "https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html",
+          "publisher": "シックス・アパート",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "12月1日公開、12月3日13:50の追記を確認。"
+        },
+        {
+          "id": "s2",
+          "title": "JVN#73624238: Movable Type vulnerable to OS command injection",
+          "url": "https://jvn.jp/en/jp/JVN73624238/",
+          "publisher": "JVN / JPCERT/CC",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "12月1日公開。評価元・版別CVSS、認証不要、修正版を確認。"
+        }
+      ]
+    },
+    {
+      "id": "a002",
+      "headline": "Azure API Managementの悪用確認済み認可不備、修復後も秘密情報の交換が必要",
+      "category": "vulnerability",
+      "tags": [
+        "Azure",
+        "API Management",
+        "認証情報",
+        "悪用確認"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "MicrosoftはAzure API Managementの認可不備を12月3日に公表した。CVSS v3.1は9.8で、CISA提供データにも悪用中と記載されている。基盤修復後も、対象Classic環境では露出した秘密情報の交換と利用状況の調査が必要だ。",
+      "details": "MicrosoftのCNA記録では、未認証の攻撃者がネットワーク越しに権限を昇格できる不備で、CVSS v3.1基本値9.8。CISA ADPには12月4日のKEV追加が記録されている。Guyana CIRTの12月4日勧告は、ClassicのDeveloper・Basic・Standard・Premiumを対象とし、Service Health通知MZK9-GH0で露出条件を確認するよう案内する。11月19日の基盤修復は過去に露出した秘密情報を無効化しない。Microsoftの交換ガイドは、発行元で新しい値を作成し、APIMを更新・動作確認してから旧値を失効する順序を示す。",
+      "implications": [
+        "公式対策：Service Health通知で対象を確認し、APIM内と参照先Key Vaultの露出した秘密情報を交換し、不審な利用を調査する。",
+        "交換時は依存するAPIを確認し、APIMの値の変更だけで発行元の旧認証情報が失効したと考えない。"
+      ],
+      "uncertainties": [
+        "利用者ごとの露出条件は非公開のService Health通知で確認が必要。MSRC本文を直接取得できていない。"
+      ],
+      "author": {
+        "name": "Microsoft / CISA（CVE Program）",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "Microsoft / CISA（CVE Program）",
+      "published_at": "2026-12-03T16:00:00Z",
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "Microsoft CNAのdatePublic=2026-12-03T16:00:00Z（日本時間12月4日）と12月4日のCIRT勧告が期間内。",
+      "update_note": null,
+      "cve_ids": [
+        "CVE-2026-139934"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "MicrosoftのCVSS v3.1 9.8に加えCISA ADPが悪用中とし、基盤修復後にも外部サービスへつながる認証情報のリスクが残る。パッチ確認だけで対処を完了できず、交換と調査を急ぐ必要があるため重要度が高い。",
+          "source_ids": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "CVE-2026-139934 Microsoft CNA / CISA ADP record",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/139xxx/CVE-2026-139934.json",
+          "publisher": "Microsoft / CISA（CVE Program）",
+          "author": null,
+          "role": "primary",
+          "published_at": "2026-12-03T23:20:54.796Z",
+          "updated_at": "2026-12-08T20:42:49.949Z",
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "CNAの公開時刻・9.8評価とCISA ADPのactive/KEVを確認。取得版には12月8日の更新もあるため、採用根拠は期間内の初公開と12月4日勧告。"
+        },
+        {
+          "id": "s2",
+          "title": "Critical Microsoft Azure API Management Vulnerability Exploited to Gain Administrative Access",
+          "url": "https://cirt.gy/article/al2026_83-critical-microsoft-azure-api-management-vulnerability-exploited-to-gain-administrative-access-december-4th-2026/",
+          "publisher": "Guyana National CIRT",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "12月4日の公式勧告。Classic対象、秘密情報交換、調査指針。"
+        },
+        {
+          "id": "s3",
+          "title": "Rotating credentials in Azure API Management",
+          "url": "https://techcommunity.microsoft.com/blog/IntegrationsonAzureBlog/rotating-credentials-in-azure-api-management/4575478",
+          "publisher": "Microsoft",
+          "author": "vladvino",
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "11月21日の既存ガイドを対処の背景として参照。新規記事扱いにはしていない。"
+        },
+        {
+          "id": "s4",
+          "title": "Azure API Management Elevation of Privilege Vulnerability",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934",
+          "publisher": "Microsoft",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "unavailable",
+          "notes": "Web本文はJavaScript要求で取得できず。CNAと政府勧告、公式交換ガイドで補足。"
+        }
+      ]
+    },
+    {
+      "id": "a003",
+      "headline": "PingIDMの権限不備2件が悪用対象に、更新時の設定引き継ぎにも注意",
+      "category": "vulnerability",
+      "tags": [
+        "PingIDM",
+        "ID管理",
+        "悪用確認"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "PingIDMのスクリプト実行・権限昇格につながる2件の脆弱性が公表され、CISA提供記録は12月4日の悪用確認済みリスト追加を示している。CNA評価はいずれもCVSS v4.0で9.3。更新だけでは設定変更を要する場合がある。",
+      "details": "CVE-2026-80325は認証済み利用者がポリシー検証を通じてサーバー上で任意スクリプトを実行できる。80326は低権限利用者が管理オブジェクトのコピーでフィールド単位のアクセス制御を回避する。Ping IdentityのCNA評価は両者ともCVSS v4.0基本値9.3。80325の影響系列は8.1.0〜8.1.1、8.0.0〜8.0.2、7.5.0〜7.5.3、7.4.0〜7.4.3、7.3.0〜7.3.3で、80326はさらに旧7.0〜7.2系列も含む。80325は8.1.2・8.0.3・7.5.4の新規導入では既定で影響しないが、アップグレードでは設定更新が必要と明記されている。",
+      "implications": [
+        "公式CNAの注意：新規導入と既存環境のアップグレードで対処条件が異なる。導入バージョンと設定移行をサポート告知と照合する。"
+      ],
+      "uncertainties": [
+        "サポート告知全文を取得できず、旧系列の修正手順は未確認。",
+        "一部二次資料のNVD v3.1 9.9という評価はNVD本文を取得できず独立確認できない。CNA v4.0 9.3と混同しない。"
+      ],
+      "author": {
+        "name": "Ping Identity / CISA（CVE Program）",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "Ping Identity / CISA（CVE Program）",
+      "published_at": "2026-12-01T17:00:00Z",
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "両CNA記録のdatePublic=2026-12-01T17:00:00Z（日本時間12月2日）、CVE公開12月2日とKEV追加12月4日が期間内。",
+      "update_note": null,
+      "cve_ids": [
+        "CVE-2026-80325",
+        "CVE-2026-80326"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "Ping IdentityのCVSS v4.0 9.3評価に加え、CISA ADPが両件の悪用を示す。ID管理基盤でスクリプト実行や権限制御の回避を許し、更新時の設定持ち越しで対処が不十分になり得るため重要度が高い。",
+          "source_ids": [
+            "s1",
+            "s2"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "CVE-2026-80325 Ping Identity CNA / CISA ADP record",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/80xxx/CVE-2026-80325.json",
+          "publisher": "Ping Identity / CISA（CVE Program）",
+          "author": null,
+          "role": "primary",
+          "published_at": "2026-12-02T20:46:50.669Z",
+          "updated_at": "2026-12-05T04:55:35.102Z",
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "CNAによる影響範囲・v4.0評価・設定変更条件、CISA ADPのactiveを確認。"
+        },
+        {
+          "id": "s2",
+          "title": "CVE-2026-80326 Ping Identity CNA / CISA ADP record",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/80xxx/CVE-2026-80326.json",
+          "publisher": "Ping Identity / CISA（CVE Program）",
+          "author": null,
+          "role": "primary",
+          "published_at": "2026-12-02T20:48:10.053Z",
+          "updated_at": "2026-12-05T04:55:36.112Z",
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "旧系列を含む影響範囲、v4.0評価、CISA ADPのactiveを確認。"
+        },
+        {
+          "id": "s3",
+          "title": "PingIDM-SECADV202607",
+          "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607",
+          "publisher": "Ping Identity",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "unavailable",
+          "notes": "サポート告知は本文を取得できず。詳細な手順・旧系列対処は利用者による公式確認が必要。"
+        }
+      ]
+    },
+    {
+      "id": "a004",
+      "headline": "OpenAI・Anthropicが暗号の弱点を共同公表、NSAはPQC移行の加速を要請",
+      "category": "policy_standards",
+      "tags": [
+        "暗号",
+        "PQC",
+        "AI",
+        "移行計画"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "OpenAIとAnthropicは12月5日、未公開モデルの評価中に既存暗号の弱点を別々に発見したと共同発表した。即時の一般的脅威ではなく、NISTの耐量子暗号標準には影響しないとしている。NSAは12月2日に移行加速の指針を公表した。",
+      "details": "共同声明は攻撃手法や正確な発見時期を非公開とし、NISTのPQC標準は影響を受けないと説明する。また、別途公表されたAnthropicの格子暗号研究とも無関係としており、二つの話題を同一の実用攻撃と扱うべきではない。NSAは国家安全保障システムの運用者などに、暗号依存関係の棚卸し、ファームウェア署名・ハードウェア信頼基盤の更新可能性確認、移行計画と暗号の交換容易性の確保を要請した。両社は自社移行を2027年前半へ前倒しするとする。具体的な攻撃対象や必要資源は未公表で、個別アルゴリズムの破綻を断定できない。",
+      "implications": [
+        "公式指針：暗号の利用箇所と更新できない機器を棚卸しし、リスク順に移行計画を見直す。NSAのCNSA 2.0要件は対象制度の適用範囲に応じて判断する。"
+      ],
+      "uncertainties": [
+        "攻撃手法・実用性・対象アルゴリズムの詳細は非公開。",
+        "NSA添付技術PDFは取得できず、本文の要請範囲に限定して記載。"
+      ],
+      "author": {
+        "name": "OpenAI / Anthropic",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "OpenAI / Anthropic",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "NSAの12月2日発表と両社の12月5日共同声明が期間内。公開日は日付のみなので時刻はnull。",
+      "update_note": "12月2日の政府発表と12月5日の両社声明を一つの動向として整理。",
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "既存の通信・署名の保護と長期機器の更新計画に関わり、NSAが具体的な棚卸し・移行の加速を求めている。攻撃詳細が未公表でも、調達と移行計画を見直す実務上の影響が大きいため重要度を高くした。",
+          "source_ids": [
+            "s1",
+            "s3"
+          ],
+          "metric": null
+        },
+        {
+          "type": "attention",
+          "explanation": "SANSの12月4日号がNSAの移行要請をトップニュースに選び、専門家向けの論点として扱っている。確認できたのはこの専門読者層での取り上げであり、一般社会全体の反響は主張しない。",
+          "source_ids": [
+            "s4"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+          "publisher": "OpenAI / Anthropic",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "12月5日。公開範囲・PQC標準への非影響・移行予定を確認。"
+        },
+        {
+          "id": "s2",
+          "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+          "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+          "publisher": "Anthropic / OpenAI",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "12月5日。同一共同声明であり独立報道2件として数えない。"
+        },
+        {
+          "id": "s3",
+          "title": "NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+          "publisher": "NSA",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "12月2日。棚卸し・調達・移行・暗号アジリティの指針を確認。添付PDFは取得失敗。"
+        },
+        {
+          "id": "s4",
+          "title": "SANS NewsBites Volume XXVIII Issue 89",
+          "url": "https://www.sans.org/newsletters/newsbites/xxviii-89",
+          "publisher": "SANS",
+          "author": null,
+          "role": "analysis",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "12月4日号がNSA指針をトップニュースとして取り上げたことを確認。"
+        }
+      ]
+    },
+    {
+      "id": "a005",
+      "headline": "TeamCityの認証回避でビルドエージェント乗っ取り、成果物と秘密情報に波及",
+      "category": "vulnerability",
+      "tags": [
+        "TeamCity",
+        "CI/CD",
+        "サプライチェーン"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "JetBrainsはTeamCity On-Premisesの認証回避を修正した。HTTP(S)で到達できる攻撃者が正規のビルドエージェントになりすまし、秘密情報の取得や成果物改ざんにつなげられる。修正版または対応するセキュリティパッチの適用が必要だ。",
+      "details": "CVE-2026-136858は、アカウントを持たない攻撃者が既存の認可済みエージェントを置き換え得る不備。JetBrainsのCNA評価はCVSS v3.1基本値9.1。修正版は2026.1.7・2026.2.3・2026.3で、2021.2以降には当該問題向けのパッチプラグインも提供される。公式告知は公開時点で悪用を把握していないとする一方、ログのエージェント認可トークンに関する記録を調べ、疑いがあればログ・成果物を保全し、関連ビルドの秘密情報を交換するよう案内する。クラウド版利用者の作業は不要とされる。",
+      "implications": [
+        "公式対策：修正版または対象プラグインを適用し、サーバーへの到達元を制限する。侵害が疑われるビルドの成果物は確認まで信頼しない。"
+      ],
+      "uncertainties": [
+        "JPCERT/CCの12月9日号には悪用試行の言及があるが期間外の整理であり、本記事では期間内の侵害規模を確定しない。"
+      ],
+      "author": {
+        "name": "Daniel Gallo",
+        "affiliation": "JetBrains",
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "JetBrains",
+      "published_at": "2026-12-02T21:18:46.066Z",
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "CNAのCVE公開は2026-12-02T21:18:46.066Z（日本時間12月3日）。期間内の新規公開として採用。",
+      "update_note": null,
+      "cve_ids": [
+        "CVE-2026-136858"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "JetBrainsのCVSS v3.1 9.1評価に加え、認証なしの入口からビルド秘密情報・配布成果物へ影響する。CI/CDの信頼が下流へ波及するため、単なるサーバー更新を超える調査が必要と判断した。",
+          "source_ids": [
+            "s1",
+            "s2"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Critical Security Issue Affecting TeamCity On-Premises (CVE-2026-136858)",
+          "url": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/",
+          "publisher": "JetBrains",
+          "author": "Daniel Gallo",
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "修正版、パッチ対象、侵害確認・追加緩和の公式手順を確認。"
+        },
+        {
+          "id": "s2",
+          "title": "CVE-2026-136858 JetBrains CNA record",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/136xxx/CVE-2026-136858.json",
+          "publisher": "JetBrains（CVE Program）",
+          "author": null,
+          "role": "primary",
+          "published_at": "2026-12-02T21:18:46.066Z",
+          "updated_at": "2026-12-03T04:57:00.099Z",
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "CVSS v3.1 9.1と公開時刻を確認。"
+        }
+      ]
+    },
+    {
+      "id": "a006",
+      "headline": "HPE Central On-Premisesにハードコード認証情報、管理基盤を奪われるおそれ",
+      "category": "vulnerability",
+      "tags": [
+        "HPE",
+        "ネットワーク管理",
+        "固定認証情報"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "HPEのCNAは12月1日、Central On-Premisesの固定認証情報に関する2件の脆弱性を公表した。評価はいずれもCVSS v3.1で10.0。ネットワークからの管理者アクセスや機密情報の取得・改変につながるおそれがある。",
+      "details": "CVE-2026-137285は、ネットワーク到達性のある未認証攻撃者がSSHでアプライアンスにログインし、完全な管理者権限を得る可能性がある。137286も固定認証情報に起因し、機密情報の取得や改変を許し得る。HPEのCNA評価はいずれもCVSS v3.1基本値10.0で、2.5.8.0〜2.5.8.12を影響範囲として挙げる。告知HPESBNW05189の本文は取得できず、個別の更新・回避手順は未確認。CNAで確認できた影響と評価を中心に掲載し、他社の速報にある脆弱性総数を確定値として転載していない。",
+      "implications": [
+        "編集部の提案：影響する管理アプライアンスを特定し、HPEの現行告知で更新手順を確認するまで不要なネットワーク到達性を減らす。"
+      ],
+      "uncertainties": [
+        "公式告知本文を取得できず修正ビルド・回避策の詳細は未確認。",
+        "期間内に悪用があったとの一次確認は得られていない。"
+      ],
+      "author": {
+        "name": "HPE（CVE Program）",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "HPE（CVE Program）",
+      "published_at": "2026-12-01T20:00:41.560Z",
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "両CNA記録の初回公開2026-12-01T20:00:41Z以降（日本時間12月2日）が期間内。12月7日のADP更新は新規性の根拠にしない。",
+      "update_note": null,
+      "cve_ids": [
+        "CVE-2026-137285",
+        "CVE-2026-137286"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "HPEのCVSS v3.1 10.0評価だけでなく、ネットワーク管理アプライアンスを未認証で完全に制御される可能性が明示される。管理基盤の信頼を失う影響が大きいため重要度を高くした。",
+          "source_ids": [
+            "s1",
+            "s2"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "CVE-2026-137285 HPE CNA record",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/137xxx/CVE-2026-137285.json",
+          "publisher": "HPE（CVE Program）",
+          "author": null,
+          "role": "primary",
+          "published_at": "2026-12-01T20:00:41.560Z",
+          "updated_at": null,
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "影響版・SSH管理権限・CVSS v3.1 10.0を確認。"
+        },
+        {
+          "id": "s2",
+          "title": "CVE-2026-137286 HPE CNA record",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/137xxx/CVE-2026-137286.json",
+          "publisher": "HPE（CVE Program）",
+          "author": null,
+          "role": "primary",
+          "published_at": "2026-12-01T20:00:42.390Z",
+          "updated_at": null,
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "固定認証情報による機密性・完全性の影響、CVSS v3.1 10.0を確認。"
+        },
+        {
+          "id": "s3",
+          "title": "HPESBNW05189",
+          "url": "https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbnw05189en_us",
+          "publisher": "HPE",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "unavailable",
+          "notes": "本文に可読行がなく、更新手順は未確認。"
+        }
+      ]
+    },
+    {
+      "id": "a007",
+      "headline": "Acronisのホスティング向けバックアップ連携が悪用対象、1.9.4系列にも注意",
+      "category": "vulnerability",
+      "tags": [
+        "Acronis",
+        "バックアップ",
+        "悪用確認"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "AcronisのcPanel・WHM・Plesk向けバックアップ連携に、認可不備による機密情報開示が公表された。CISA提供記録は12月3日のKEV追加を示す。新しい系列でも影響する版があり、製品名だけでなくビルド番号の確認が必要だ。",
+      "details": "CVE-2026-87887は不適切な認可による機密情報開示で、AcronisのCNA評価はCVSS v3.0基本値7.5。Linux版cPanel & WHMプラグインの1.9.3.1031未満、1.9.4〜1.9.4.1022、およびPlesk拡張の1.8.12.659未満が影響対象と記録される。CNA説明は影響する1.9.4利用者に1.9.3へのダウングレードを案内する。CISA ADPは悪用中と記載し、12月3日のKEV追加を示す。専用告知本文はJavaScript要求で読めず、細かな手順は公式告知との照合が必要だ。",
+      "implications": [
+        "公式CNAの案内：導入ビルドを確認し、1.9.4の影響環境では1.9.3への切り戻しを含む対処を現行告知と照合する。"
+      ],
+      "uncertainties": [
+        "悪用範囲・実被害数、詳細な作業手順は今回の一次資料取得では確認できていない。"
+      ],
+      "author": {
+        "name": "Acronis / CISA（CVE Program）",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "Acronis / CISA（CVE Program）",
+      "published_at": "2026-12-03T14:18:45.408Z",
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "CNA記録の公開2026-12-03T14:18:45.408Zと同日のKEV追加が期間内。",
+      "update_note": null,
+      "cve_ids": [
+        "CVE-2026-87887"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "CISA ADPが悪用中とする機密情報開示であり、バックアップを扱うホスティング管理環境が対象となる。CVSS 9未満でも対処を急ぐ根拠があり、新しい1.9.4系列にも影響する点から更新済みという誤判断を防ぐ必要がある。",
+          "source_ids": [
+            "s1"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "CVE-2026-87887 Acronis CNA / CISA ADP record",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/87xxx/CVE-2026-87887.json",
+          "publisher": "Acronis / CISA（CVE Program）",
+          "author": null,
+          "role": "primary",
+          "published_at": "2026-12-03T14:18:45.408Z",
+          "updated_at": "2026-12-04T04:55:22.428Z",
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "影響ビルド・ダウングレードの記載・v3.0評価・悪用状態を確認。"
+        },
+        {
+          "id": "s2",
+          "title": "SEC-12645",
+          "url": "https://security-advisory.acronis.com/advisories/SEC-12645",
+          "publisher": "Acronis",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "unavailable",
+          "notes": "告知ページはJavaScript要求で取得できず。"
+        }
+      ]
+    },
+    {
+      "id": "a008",
+      "headline": "pCloud Pass、暗号化保管庫へのアクセスが判明したと報道",
+      "category": "incident",
+      "tags": [
+        "pCloud Pass",
+        "パスワード管理",
+        "漏えい続報"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "pCloud Passの11月27日の侵害について、暗号化された保管庫のコピーにもアクセスされたとする続報が12月2〜3日に掲載された。当初のメールアドレス露出の説明から影響範囲が広がる内容で、平文パスワードの漏えいとは区別が必要だ。",
+      "details": "BleepingComputerとHelp Net Securityは、利用者への追加通知として、メールアドレスと暗号化された保管庫コピーへのアクセスがあったと報じた。今回取得できた原通知は利用者がRedditへ転載したもので、会社から直接配布された通知の真正性・全対象範囲を独立に確認できていない。両媒体によると、会社はマスターパスワードを保持せず、保存内容は端末側で暗号化されると説明している。平文の復号や被害件数は未確認。編集部としては、暗号化コピーがある場合のオフライン推測リスクを考慮し、通知の確認と重要な認証情報の見直しを優先する必要があると判断した。",
+      "implications": [
+        "編集部の提案：自身に届いた公式通知を確認し、使い回したマスターパスワードと重要サービスの認証情報を見直す。2FAだけで流出コピーのオフライン推測を防げるとは考えない。"
+      ],
+      "uncertainties": [
+        "直接の公式通知と影響利用者数は未確認。",
+        "平文パスワードの流出・復号成功や侵入経路は確認できていない。"
+      ],
+      "author": {
+        "name": "Bill Toulas",
+        "affiliation": "BleepingComputer",
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "BleepingComputer",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": "2026-11-27",
+      "period_basis": "12月2日のBleepingComputer、12月3日のHelp Net Securityによる保管庫コピー露出の続報が期間内。発生日11月27日とは区別。",
+      "update_note": "期間前の初報を再掲せず、期間内に報じられた暗号化保管庫コピーへのアクセスを新規点として採用。",
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "保管庫コピーへのアクセスという追加情報は、メールアドレスだけの露出と比べ、保存された多数のサービス認証情報の保護判断を変える。復号の成否は未確認でも、利用者の対処を見直す必要がある続報として重要度を高くした。",
+          "source_ids": [
+            "s1",
+            "s2"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "pCloud confirms hackers accessed encrypted password vaults",
+          "url": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-hackers-accessed-encrypted-password-vaults/",
+          "publisher": "BleepingComputer",
+          "author": "Bill Toulas",
+          "role": "reporting",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "12月2日11:06表記、タイムゾーンは未確認。本文を読んだ。会社への照会は記事公開時未回答。"
+        },
+        {
+          "id": "s2",
+          "title": "pCloud Pass breach reached deeper than first disclosed",
+          "url": "https://www.helpnetsecurity.com/2026/12/03/pcloud-pass-breach-encrypted-vault-data/",
+          "publisher": "Help Net Security",
+          "author": "Sinisa Markovic",
+          "role": "reporting",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "12月3日。別媒体本文で追加通知の内容を照合。共通の通知転載が根拠であり独立した技術調査ではない。"
+        },
+        {
+          "id": "s3",
+          "title": "利用者によるpCloud Pass追加通知の転載",
+          "url": "https://www.reddit.com/r/pcloud/comments/1y9f2ov/hackers_could_see_your_entire_pcloud_pass_data/",
+          "publisher": "Reddit",
+          "author": "Electronic_Bee3134",
+          "role": "original_post",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "利用者転載を確認。会社の一次配布そのものではなく、投稿日も相対表示のため時刻は採用しない。"
+        }
+      ]
+    },
+    {
+      "id": "a009",
+      "headline": "JPCERT/CCがCJDoorを分析、暗号化メッシュ経由で待ち受けるLinuxバックドア",
+      "category": "research_tools",
+      "tags": [
+        "Linux",
+        "CJDoor",
+        "脅威分析",
+        "検知"
+      ],
+      "content_type": "facts",
+      "priority": "medium",
+      "summary": "JPCERT/CCは12月4日、cjdnsを悪用するLinuxバックドア「CJDoor」の分析を公開した。感染端末が暗号化メッシュのノードとして外部接続を待つため、固定C2への発信だけを追う監視では捉えにくい。端末側の調査痕跡が示されている。",
+      "details": "UAT-7810関連の配布サーバー調査で確認された検体を解析したもの。CJDoorはcjdnsの暗号化オーバーレイネットワークを利用し、ランダムなUDPポートで待ち受け、シェルコマンドやリバースシェルなどの機能を追加する。JPCERT/CCは、通信内容だけでの検知が難しい可能性を指摘し、TUNインタフェースや関連ツールのファイルを感染調査の手掛かりとして示す。暗号化通信があるだけで悪性と判断することはできず、端末の状態と組み合わせて確認する必要がある。感染規模や実際の攻撃での使用度は未解明とされる。",
+      "implications": [
+        "公式分析の手掛かり：TUNインタフェースと関連ファイルを端末調査で確認する。",
+        "編集部の提案：通常のcjdns利用との違いを確認し、通信の暗号化だけを検知条件にしない。"
+      ],
+      "uncertainties": [
+        "感染規模と実運用での使用度は公表時点で不明。"
+      ],
+      "author": {
+        "name": "増渕維摩",
+        "affiliation": "JPCERT/CC",
+        "expertise": "マルウェア分析",
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "JPCERT/CC",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "JPCERT/CC Eyesの2026年12月4日の新規分析公開が期間内。背景となる過去の活動と区別。",
+      "update_note": null,
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "固定の外向きC2通信を前提にした検知から漏れ得る待ち受け型の構造が示され、具体的な端末調査の手掛かりが提供された。監視・侵害調査の方法を見直せる点で重要度が高い。",
+          "source_ids": [
+            "s1"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "cjdnsを悪用したバックドア「CJDoor」",
+          "url": "https://blogs.jpcert.or.jp/ja/2026/12/cjdoor.html",
+          "publisher": "JPCERT/CC",
+          "author": "増渕維摩",
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "12月4日の分析本文、調査上の手掛かり、感染規模未解明との留保を確認。"
+        }
+      ]
+    },
+    {
+      "id": "a010",
+      "headline": "MCPのHTTP・SSE診断をどう進めるか、Include Securityが手順と制約を公開",
+      "category": "research_tools",
+      "tags": [
+        "MCP",
+        "AppSec",
+        "Burp Suite",
+        "防御手順"
+      ],
+      "content_type": "facts",
+      "priority": "medium",
+      "summary": "Include SecurityはMCPサーバーの診断で、Streamable HTTPとSSEをBurp Suiteで扱う際の制約と手順を公開した。認証・認可など通常のAPIに共通する問題も確認対象とし、ツール列挙用のコードを公式リポジトリで公開している。",
+      "details": "記事は11月30日公開、12月3日更新と表示される。著者の検証ではSSEのProxy・Repeaterでの手動確認は可能だが、Intruder・Scannerの自動処理は動作せず、列挙用クライアントで履歴を作る方法を示す。仲介プロキシを用いる拡張は実際の通信や応答ヘッダーを隠す制約がある。防御面ではトークンの単純な中継を避けること、OAuthリダイレクトの厳格な確認、サーバー処理の隔離、操作ごとの権限制御と監査を挙げる。すべてのMCP実装やツール版で同じ結果になるとは限らず、紹介コードの実行は本週報の作業では行っていない。",
+      "implications": [
+        "公式解説：SSEの有無に応じて診断経路を選び、仲介プロキシのヘッダー隠蔽などの制約を考慮する。",
+        "編集部の提案：権限を得た診断環境で、クライアント表示だけに頼らずサーバー側認可・監査を確認する。"
+      ],
+      "uncertainties": [
+        "著者の検証結果であり、他のツール版やMCP実装での再現性は未確認。"
+      ],
+      "author": {
+        "name": "krisinclude",
+        "affiliation": "Include Security",
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "Include Security",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "本文の日付表示は2026年11月30日公開・12月3日更新。両方が期間内であり、URLの月名だけから日付を判断していない。",
+      "update_note": null,
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "自動診断がSSEを扱えない場合に確認が抜けることと、回避に使う仲介機能にも観測上の限界があることが具体的に示される。MCPの認証・認可を実際に点検する手順に直結するため掲載した。",
+          "source_ids": [
+            "s1"
+          ],
+          "metric": null
+        },
+        {
+          "type": "attention",
+          "explanation": "tl;dr secの12月3日号がAppSec欄でこの手法と制約を紹介した。AppSec実務者向け媒体での選定が確認できるため、その範囲で注目度の根拠とした。",
+          "source_ids": [
+            "s3"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Hacking MCP Servers with Burp Suite",
+          "url": "https://blog.includesecurity.com/2026/11/hacking-mcp-servers-with-burp-suite/",
+          "publisher": "Include Security",
+          "author": "krisinclude",
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "公開・更新の二つの日付と診断制約、防御手順を本文で確認。"
+        },
+        {
+          "id": "s2",
+          "title": "mcpburp.py — IncludeSecurity/mcp-burp-enumeration",
+          "url": "https://github.com/IncludeSecurity/mcp-burp-enumeration/blob/main/mcpburp.py",
+          "publisher": "Include Security",
+          "author": null,
+          "role": "tool",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "原記事からリンクされた公式コードページを確認。取得・実行・検証は行っていない。"
+        },
+        {
+          "id": "s3",
+          "title": "tl;dr sec #356",
+          "url": "https://tldrsec.com/p/tldr-sec-356",
+          "publisher": "tl;dr sec",
+          "author": "Clint Gibler",
+          "role": "analysis",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "12月3日号のAppSec欄で取り上げ。記事・リポジトリをたどった。"
+        }
+      ]
+    },
+    {
+      "id": "a011",
+      "headline": "Androidの高度な保護と詐欺対策が拡充、組織適用と端末条件を確認",
+      "category": "defense_operations",
+      "tags": [
+        "Android",
+        "詐欺対策",
+        "端末管理"
+      ],
+      "content_type": "facts",
+      "priority": "medium",
+      "summary": "Googleは12月1日、Androidの高度な保護の機能分けと企業管理対応、通話中のソーシャルエンジニアリング対策などを発表した。日本向けの詐欺検知拡大も含む。機能ごとに対象OS・端末・地域が異なり、一律に利用できるわけではない。",
+      "details": "Android 17の12月四半期更新を受ける端末では、高度な保護の侵入ログ、USB保護、Wi-Fi自動再接続の停止を個別選択するexpert featuresへ移す。企業管理ポリシーから高度な保護を有効化できるが、expert featuresは当面企業管理対象に含まれない。未知の相手との通話中に開発者オプションを有効化する操作の制限も追加される。Google Messagesの詐欺検知は日本とインドへの展開を案内する。すべてが日本の全端末へ同時提供されるとは示されておらず、管理機能と個人向け機能を混同しないことが必要だ。",
+      "implications": [
+        "編集部の提案：管理端末のOS・更新状況と機能の地域条件を確認し、企業ポリシーに含まれないexpert featuresの扱いを整理する。"
+      ],
+      "uncertainties": [
+        "個別端末・地域における配信完了状況と実際の検知効果は未確認。"
+      ],
+      "author": {
+        "name": "Il-Sung Lee / Lyubov Farafonova",
+        "affiliation": "Google",
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "Google",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "Google公式記事の2026年12月1日公開が期間内。時刻・個別端末への配信完了日時は補完しない。",
+      "update_note": null,
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "利用者を誘導して端末保護を解除させる手口への制限が増え、組織が保護を配布する方法も変わる。対象条件や企業管理対象外の機能を誤解すると保護の抜けが生じるため、運用上の重要度が高いと判断した。",
+          "source_ids": [
+            "s1"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "New advanced security and scam protection features for Android",
+          "url": "https://blog.google/security/new-android-security-features-dec-2026/",
+          "publisher": "Google",
+          "author": "Il-Sung Lee / Lyubov Farafonova",
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "12月1日。機能別条件、企業対応の除外、地域差を本文で確認。"
+        }
+      ]
+    },
+    {
+      "id": "a012",
+      "headline": "豪ASDの12月ISM、重要資産への攻撃経路を日次で分析する管理策を追加",
+      "category": "policy_standards",
+      "tags": [
+        "ISM",
+        "攻撃経路分析",
+        "脆弱性管理"
+      ],
+      "content_type": "facts",
+      "priority": "medium",
+      "summary": "豪ASDは12月3日公開のISMで、重要なサーバーや管理基盤などへの攻撃経路を自動手法で少なくとも毎日分析する管理策を示した。脆弱性だけでなく設定、認証情報、権限、信頼関係、ネットワーク到達性を組み合わせて評価する。",
+      "details": "2026年12月版のsecurity assurance章では、攻撃経路分析の管理策ISM-2205〜2208がDec-26の新規項目として掲載されている。重要・高価値サーバー、管理基盤、高価値データへの経路を日次で特定し、構成変更や新たな脅威情報が経路の実現性を変える際には予定の分析を待たず再評価する。各経路について前提条件・権限・到達性などを検証し、仮定と制約を記録するよう説明する。低・中程度の脆弱性でも組み合わせで侵害へつながるという考え方であり、単一のCVSSの順位だけで対応を完結させない指針になる。",
+      "implications": [
+        "編集部の提案：この豪州の指針を参考に、重要資産へ到達する経路の前提条件と変化を記録する。適用制度・組織の要件を確認し、日本の全組織への一律義務とは扱わない。"
+      ],
+      "uncertainties": [
+        "ISM全章や各組織への適用条件を網羅確認しておらず、本記事は取得したsecurity assurance章の範囲。"
+      ],
+      "author": {
+        "name": "Australian Signals Directorate / Australian Cyber Security Centre",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "Australian Signals Directorate / Australian Cyber Security Centre",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "ASDの該当章はPublished/Last reviewedとも2026年12月3日。管理策2205〜2208の更新表示Dec-26を確認。",
+      "update_note": null,
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "日次の攻撃経路分析と構成・脅威の変化に応じた再評価が明文化され、脆弱性単体の点数管理から認証情報・権限を含む経路の管理へ実務の見直しを促す。防御運用の設計に影響するため重要度を認めた。",
+          "source_ids": [
+            "s1"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Information security manual (December 2026) — Guidelines for security assurance",
+          "url": "https://www.cyber.gov.au/ism/2026-12/guidelines-for-security-assurance",
+          "publisher": "Australian Signals Directorate / Australian Cyber Security Centre",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-09T22:02:48.870Z",
+          "read_status": "page_read",
+          "notes": "12月3日版。攻撃経路分析の説明と管理策2205〜2208の本文を確認。"
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "source_checks": [
+      {
+        "source_id": "jpcert_alert",
+        "name": "JPCERT/CC 注意喚起",
+        "url": "https://www.jpcert.or.jp/at/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-09T22:06:34.480Z",
+        "evidence_urls": [
+          "https://www.jpcert.or.jp/english/at/2026/at260036.html",
+          "https://jvn.jp/en/jp/JVN73624238/"
+        ],
+        "notes": "Movable Typeの12月1日注意喚起と開発元・JVNを追跡。注意喚起入口自体は一覧が限定的。"
+      },
+      {
+        "source_id": "jpcert_weekly",
+        "name": "JPCERT/CC Weekly Report",
+        "url": "https://www.jpcert.or.jp/wr/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-09T22:06:34.480Z",
+        "evidence_urls": [
+          "https://www.jpcert.or.jp/wr/"
+        ],
+        "notes": "一覧と12月9日号（11/29〜12/5対象）を発見手段として確認。号自体は期間外であり各原典の期間内日付を別確認。12月2日号本文は未閲覧。"
+      },
+      {
+        "source_id": "ipa",
+        "name": "IPA 情報セキュリティ",
+        "url": "https://www.ipa.go.jp/security/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-09T22:06:34.480Z",
+        "evidence_urls": [
+          "https://www.ipa.go.jp/security/",
+          "https://www.ipa.go.jp/security/scs/requirements-criteria.html"
+        ],
+        "notes": "情報セキュリティ入口と期間検索でMovable Type、SCS評価ガイドの更新を確認。SCSは軽微な修正であり14日基準の期間内新設とは扱わず非採用。"
+      },
+      {
+        "source_id": "jvn",
+        "name": "JVN",
+        "url": "https://jvn.jp/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-09T22:06:34.480Z",
+        "evidence_urls": [
+          "https://jvn.jp/",
+          "https://jvn.jp/en/jp/JVN73624238/",
+          "https://jvndb.jvn.jp/search/index.php"
+        ],
+        "notes": "新着一覧とMovable Type原典を確認。iPedia検索は取得失敗でCVSS全件確認は未完了。"
+      },
+      {
+        "source_id": "nvd",
+        "name": "NIST National Vulnerability Database",
+        "url": "https://nvd.nist.gov/vuln/search",
+        "status": "access_failed",
+        "method": "web_page",
+        "checked_at": "2026-12-09T22:06:34.480Z",
+        "evidence_urls": [
+          "https://nvd.nist.gov/vuln/search",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-80325"
+        ],
+        "notes": "入口0可読行、公開期間のv3 Critical/ v2 Highおよび更新期間のv4 Critical一覧の取得失敗。個別Pingページも0可読行。全版・全評価元・全ページは未確認。"
+      },
+      {
+        "source_id": "cisa_kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "status": "access_failed",
+        "method": "web_page",
+        "checked_at": "2026-12-09T22:06:34.480Z",
+        "evidence_urls": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+        ],
+        "notes": "カタログ・JSONフィードとも取得できず。個別CVEのCISA ADPで補足し、全件確認済みとしない。"
+      },
+      {
+        "source_id": "cisa_advisories",
+        "name": "CISA Cybersecurity Advisories",
+        "url": "https://www.cisa.gov/news-events/cybersecurity-advisories",
+        "status": "not_checked",
+        "method": "not_attempted",
+        "checked_at": null,
+        "evidence_urls": [],
+        "notes": "本回のrotationでは未着手。他の同区分の情報源を確認。"
+      },
+      {
+        "source_id": "ncsc",
+        "name": "UK NCSC",
+        "url": "https://www.ncsc.gov.uk/",
+        "status": "not_checked",
+        "method": "not_attempted",
+        "checked_at": null,
+        "evidence_urls": [],
+        "notes": "本回のrotationでは未着手。他の同区分の情報源を確認。"
+      },
+      {
+        "source_id": "sans",
+        "name": "SANS NewsBites",
+        "url": "https://www.sans.org/newsletters/newsbites",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-09T22:06:34.480Z",
+        "evidence_urls": [
+          "https://www.sans.org/newsletters/newsbites",
+          "https://www.sans.org/newsletters/newsbites/xxviii-89"
+        ],
+        "notes": "一覧と12月4日号のPQCトップニュースを確認。12月1日号は一覧見出しまで、全記事の原典追跡はしていない。"
+      },
+      {
+        "source_id": "tldrsec",
+        "name": "tl;dr sec",
+        "url": "https://tldrsec.com/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-09T22:06:34.480Z",
+        "evidence_urls": [
+          "https://tldrsec.com/p/tldr-sec-356"
+        ],
+        "notes": "12月3日#356を確認しMCP原典・公式コードへ追跡。過去のニュース再紹介は原典日付で除外。"
+      },
+      {
+        "source_id": "bleeping",
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-09T22:06:34.480Z",
+        "evidence_urls": [
+          "https://www.bleepingcomputer.com/news/security/pcloud-confirms-hackers-accessed-encrypted-password-vaults/"
+        ],
+        "notes": "入口の最新記事は期間外が中心。期間検索と12月2日pCloud続報本文を確認。"
+      },
+      {
+        "source_id": "thehackernews",
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/",
+        "status": "checked_no_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-09T22:06:34.480Z",
+        "evidence_urls": [
+          "https://thehackernews.com/"
+        ],
+        "notes": "入口は主に12月9日の記事。期間検索も併用したが同媒体から独立採用した記事はない。全アーカイブの確認ではない。"
+      },
+      {
+        "source_id": "securityweek",
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/",
+        "status": "not_checked",
+        "method": "not_attempted",
+        "checked_at": null,
+        "evidence_urls": [],
+        "notes": "本回のrotationでは未着手。他の同区分の情報源を確認。"
+      },
+      {
+        "source_id": "itmedia_security",
+        "name": "ITmedia エンタープライズ セキュリティ",
+        "url": "https://www.itmedia.co.jp/enterprise/subtop/security/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-09T22:06:34.480Z",
+        "evidence_urls": [
+          "https://www.itmedia.co.jp/enterprise/subtop/security/",
+          "https://atmarkit.itmedia.co.jp/ait/articles/2612/04/news029.html"
+        ],
+        "notes": "入口とSCS評価ガイドに関する12月4日の検索結果を確認。基準の新設と軽微な修正の時期を区別し、本文原典の精査未完了のため非採用。"
+      },
+      {
+        "source_id": "msrc",
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/blog/",
+        "status": "not_checked",
+        "method": "not_attempted",
+        "checked_at": null,
+        "evidence_urls": [],
+        "notes": "本回のrotationでは未着手。他の同区分の情報源を確認。"
+      },
+      {
+        "source_id": "aws_security",
+        "name": "AWS Security Blog",
+        "url": "https://aws.amazon.com/blogs/security/",
+        "status": "checked_no_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-09T22:06:34.480Z",
+        "evidence_urls": [
+          "https://aws.amazon.com/blogs/security/"
+        ],
+        "notes": "閲覧した一覧は11月25日以前の記事が中心。今回の期間内記事を確認できず。全配信面・全アーカイブに更新がないという意味ではない。"
+      },
+      {
+        "source_id": "google_security",
+        "name": "Google Security Blog",
+        "url": "https://blog.google/security/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-09T22:06:34.480Z",
+        "evidence_urls": [
+          "https://blog.google/security/new-android-security-features-dec-2026/"
+        ],
+        "notes": "入口が限定的なのでGoogle/Cloud公式検索で補足し12月1日のAndroid原典を確認。11月2日のXCPE記事を再報道から期間内と誤認しない。"
+      },
+      {
+        "source_id": "projectzero",
+        "name": "Google Project Zero",
+        "url": "https://projectzero.google/",
+        "status": "not_checked",
+        "method": "not_attempted",
+        "checked_at": null,
+        "evidence_urls": [],
+        "notes": "本回のrotationでは未着手。他の同区分の情報源を確認。"
+      },
+      {
+        "source_id": "jpcert_eyes",
+        "name": "JPCERT/CC Eyes",
+        "url": "https://blogs.jpcert.or.jp/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-09T22:06:34.480Z",
+        "evidence_urls": [
+          "https://blogs.jpcert.or.jp/ja/2026/12/cjdoor.html"
+        ],
+        "notes": "日本語一覧から12月4日CJDoorの分析本文へ追跡。検体のダウンロード・実行はしていない。"
+      },
+      {
+        "source_id": "usenix",
+        "name": "USENIX",
+        "url": "https://www.usenix.org/",
+        "status": "not_checked",
+        "method": "not_attempted",
+        "checked_at": null,
+        "evidence_urls": [],
+        "notes": "本回のrotationでは未着手。他の同区分の情報源を確認。"
+      },
+      {
+        "source_id": "schneier",
+        "name": "Schneier on Security",
+        "url": "https://www.schneier.com/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-09T22:06:34.480Z",
+        "evidence_urls": [
+          "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html"
+        ],
+        "notes": "トップ取得失敗後、公開検索から12月3日のNSA移行に関する本人記事本文を確認。PQC話題の意見を確認したが独立記事への水増しはしない。"
+      },
+      {
+        "source_id": "troyhunt",
+        "name": "Troy Hunt",
+        "url": "https://www.troyhunt.com/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-09T22:06:34.480Z",
+        "evidence_urls": [
+          "https://www.troyhunt.com/weekly-update-532/"
+        ],
+        "notes": "本人の一覧と11月30日Weekly Update 532本文を確認。動画内容は取得しておらず、タイトルだけで技術事項を補完しない。"
+      },
+      {
+        "source_id": "miessler",
+        "name": "Daniel Miessler",
+        "url": "https://danielmiessler.com/",
+        "status": "not_checked",
+        "method": "not_attempted",
+        "checked_at": null,
+        "evidence_urls": [],
+        "notes": "本回のrotationでは未着手。他の同区分の情報源を確認。"
+      },
+      {
+        "source_id": "github_advisories",
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories",
+        "status": "search_only",
+        "method": "web_search",
+        "checked_at": "2026-12-09T22:06:34.480Z",
+        "evidence_urls": [
+          "https://github.com/advisories",
+          "https://github.com/advisories?q=published%3A2026-11-30..2026-12-06+severity%3Acritical",
+          "https://github.com/advisories?q=updated%3A2026-11-30..2026-12-06+severity%3Acritical"
+        ],
+        "notes": "入口は読めたが期間別published/updated Critical一覧取得に失敗。公開検索の一部候補で補足。CVSS>=9全件確認は未完了。"
+      },
+      {
+        "source_id": "github_tools",
+        "name": "GitHub",
+        "url": "https://github.com/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-09T22:06:34.480Z",
+        "evidence_urls": [
+          "https://github.com/IncludeSecurity/mcp-burp-enumeration/blob/main/mcpburp.py"
+        ],
+        "notes": "一般トップではなく原著者がリンクするIncludeSecurity公式mcpburp.pyを確認。コードは実行していない。"
+      },
+      {
+        "source_id": "openai_security",
+        "name": "OpenAI News（Security・Research・Safety）",
+        "url": "https://openai.com/news/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-09T22:06:34.480Z",
+        "evidence_urls": [
+          "https://openai.com/news/",
+          "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+        ],
+        "notes": "News入口・公式ドメイン補足検索・12月5日共同声明本文を確認。12月8日発信は期間外。"
+      },
+      {
+        "source_id": "anthropic_news",
+        "name": "Anthropic News",
+        "url": "https://www.anthropic.com/news",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-09T22:06:34.480Z",
+        "evidence_urls": [
+          "https://www.anthropic.com/news/joint-statement-cryptography"
+        ],
+        "notes": "News一覧・公式ドメイン補足検索と12月5日共同声明全文を確認。両社の同文掲載を独立報道として二重計上しない。"
+      },
+      {
+        "source_id": "anthropic_research",
+        "name": "Anthropic Research",
+        "url": "https://www.anthropic.com/research",
+        "status": "checked_no_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-09T22:06:34.480Z",
+        "evidence_urls": [
+          "https://www.anthropic.com/research"
+        ],
+        "notes": "Research一覧の期間内カードと公式補足検索を確認。一般的な能力・選挙・wellbeing研究をITセキュリティ記事として無理に採用しない。全研究・全原論文は未確認。"
+      }
+    ],
+    "searches": [
+      {
+        "topic": "vulnerability",
+        "language": "ja",
+        "query": "セキュリティ 脆弱性 悪用 注意喚起 2026-11-30 2026-12-06",
+        "searched_at": "2026-12-09T21:58:16.922Z",
+        "reviewed_urls": [
+          "https://jvn.jp/en/jp/JVN73624238/",
+          "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/136xxx/CVE-2026-136858.json"
+        ],
+        "notes": "期間指定の発見検索。掲載前に原典の日付を別途確認。 閲覧URLは同テーマの日英発見検索と後続の原典検索を合わせて追跡した先。クエリ単独の検索結果全件を示すものではない。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "en",
+        "query": "security vulnerability actively exploited advisory 2026-11-30 2026-12-06",
+        "searched_at": "2026-12-09T21:58:16.922Z",
+        "reviewed_urls": [
+          "https://jvn.jp/en/jp/JVN73624238/",
+          "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/136xxx/CVE-2026-136858.json"
+        ],
+        "notes": "期間指定の発見検索。掲載前に原典の日付を別途確認。 閲覧URLは同テーマの日英発見検索と後続の原典検索を合わせて追跡した先。クエリ単独の検索結果全件を示すものではない。"
+      },
+      {
+        "topic": "incident",
+        "language": "ja",
+        "query": "サイバー攻撃 情報漏えい 調査報告 2026-11-30 2026-12-06",
+        "searched_at": "2026-12-09T21:58:16.922Z",
+        "reviewed_urls": [
+          "https://www.bleepingcomputer.com/news/security/pcloud-confirms-hackers-accessed-encrypted-password-vaults/",
+          "https://www.helpnetsecurity.com/2026/12/03/pcloud-pass-breach-encrypted-vault-data/"
+        ],
+        "notes": "期間指定の発見検索。掲載前に原典の日付を別途確認。 閲覧URLは同テーマの日英発見検索と後続の原典検索を合わせて追跡した先。クエリ単独の検索結果全件を示すものではない。"
+      },
+      {
+        "topic": "incident",
+        "language": "en",
+        "query": "cyberattack data breach incident investigation 2026-11-30 2026-12-06",
+        "searched_at": "2026-12-09T21:58:16.922Z",
+        "reviewed_urls": [
+          "https://www.bleepingcomputer.com/news/security/pcloud-confirms-hackers-accessed-encrypted-password-vaults/",
+          "https://www.helpnetsecurity.com/2026/12/03/pcloud-pass-breach-encrypted-vault-data/"
+        ],
+        "notes": "期間指定の発見検索。掲載前に原典の日付を別途確認。 閲覧URLは同テーマの日英発見検索と後続の原典検索を合わせて追跡した先。クエリ単独の検索結果全件を示すものではない。"
+      },
+      {
+        "topic": "defense",
+        "language": "ja",
+        "query": "セキュリティ 脆弱性 対策 修正 緩和策 検知 インシデント対応 復旧 ガイド 2026-11-30 2026-12-06",
+        "searched_at": "2026-12-09T21:58:16.922Z",
+        "reviewed_urls": [
+          "https://blog.includesecurity.com/2026/11/hacking-mcp-servers-with-burp-suite/",
+          "https://blog.google/security/new-android-security-features-dec-2026/"
+        ],
+        "notes": "期間指定の発見検索。掲載前に原典の日付を別途確認。 閲覧URLは同テーマの日英発見検索と後続の原典検索を合わせて追跡した先。クエリ単独の検索結果全件を示すものではない。"
+      },
+      {
+        "topic": "defense",
+        "language": "en",
+        "query": "security vulnerability remediation mitigation patch detection incident response recovery guidance 2026-11-30 2026-12-06",
+        "searched_at": "2026-12-09T21:58:16.922Z",
+        "reviewed_urls": [
+          "https://blog.includesecurity.com/2026/11/hacking-mcp-servers-with-burp-suite/",
+          "https://blog.google/security/new-android-security-features-dec-2026/"
+        ],
+        "notes": "期間指定の発見検索。掲載前に原典の日付を別途確認。 閲覧URLは同テーマの日英発見検索と後続の原典検索を合わせて追跡した先。クエリ単独の検索結果全件を示すものではない。"
+      },
+      {
+        "topic": "research_tools",
+        "language": "ja",
+        "query": "セキュリティ 研究 発表 ツール 2026-11-30 2026-12-06",
+        "searched_at": "2026-12-09T21:58:16.922Z",
+        "reviewed_urls": [
+          "https://blogs.jpcert.or.jp/ja/2026/12/cjdoor.html",
+          "https://github.com/IncludeSecurity/mcp-burp-enumeration/blob/main/mcpburp.py"
+        ],
+        "notes": "期間指定の発見検索。掲載前に原典の日付を別途確認。 閲覧URLは同テーマの日英発見検索と後続の原典検索を合わせて追跡した先。クエリ単独の検索結果全件を示すものではない。"
+      },
+      {
+        "topic": "research_tools",
+        "language": "en",
+        "query": "security research paper open source tool released 2026-11-30 2026-12-06",
+        "searched_at": "2026-12-09T21:58:16.922Z",
+        "reviewed_urls": [
+          "https://blogs.jpcert.or.jp/ja/2026/12/cjdoor.html",
+          "https://github.com/IncludeSecurity/mcp-burp-enumeration/blob/main/mcpburp.py"
+        ],
+        "notes": "期間指定の発見検索。掲載前に原典の日付を別途確認。 閲覧URLは同テーマの日英発見検索と後続の原典検索を合わせて追跡した先。クエリ単独の検索結果全件を示すものではない。"
+      },
+      {
+        "topic": "policy",
+        "language": "ja",
+        "query": "サイバーセキュリティ 政策 標準 ガイドライン 2026-11-30 2026-12-06",
+        "searched_at": "2026-12-09T21:58:16.922Z",
+        "reviewed_urls": [
+          "https://www.cyber.gov.au/ism/2026-12/guidelines-for-security-assurance"
+        ],
+        "notes": "期間指定の発見検索。掲載前に原典の日付を別途確認。 閲覧URLは同テーマの日英発見検索と後続の原典検索を合わせて追跡した先。クエリ単独の検索結果全件を示すものではない。"
+      },
+      {
+        "topic": "policy",
+        "language": "en",
+        "query": "cybersecurity policy standard guidance 2026-11-30 2026-12-06",
+        "searched_at": "2026-12-09T21:58:16.922Z",
+        "reviewed_urls": [
+          "https://www.cyber.gov.au/ism/2026-12/guidelines-for-security-assurance"
+        ],
+        "notes": "期間指定の発見検索。掲載前に原典の日付を別途確認。 閲覧URLは同テーマの日英発見検索と後続の原典検索を合わせて追跡した先。クエリ単独の検索結果全件を示すものではない。"
+      },
+      {
+        "topic": "expert_views",
+        "language": "ja",
+        "query": "セキュリティ 研究者 見解 講演 2026-11-30 2026-12-06",
+        "searched_at": "2026-12-09T21:58:16.922Z",
+        "reviewed_urls": [
+          "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html",
+          "https://www.troyhunt.com/weekly-update-532/"
+        ],
+        "notes": "期間指定の発見検索。掲載前に原典の日付を別途確認。 閲覧URLは同テーマの日英発見検索と後続の原典検索を合わせて追跡した先。クエリ単独の検索結果全件を示すものではない。"
+      },
+      {
+        "topic": "expert_views",
+        "language": "en",
+        "query": "cybersecurity researcher analysis talk opinion 2026-11-30 2026-12-06",
+        "searched_at": "2026-12-09T21:58:16.922Z",
+        "reviewed_urls": [
+          "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html",
+          "https://www.troyhunt.com/weekly-update-532/"
+        ],
+        "notes": "期間指定の発見検索。掲載前に原典の日付を別途確認。 閲覧URLは同テーマの日英発見検索と後続の原典検索を合わせて追跡した先。クエリ単独の検索結果全件を示すものではない。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:openai.com security cryptography November 30 December 6 2026",
+        "searched_at": "2026-12-09T21:58:42.222Z",
+        "reviewed_urls": [
+          "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+        ],
+        "notes": "公式発信・CVSS候補の補足検索。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:anthropic.com cryptography cybersecurity November 30 December 6 2026",
+        "searched_at": "2026-12-09T21:58:42.222Z",
+        "reviewed_urls": [
+          "https://www.anthropic.com/news/joint-statement-cryptography"
+        ],
+        "notes": "公式発信・CVSS候補の補足検索。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:blog.google OR site:cloud.google.com security botnet December 2026",
+        "searched_at": "2026-12-09T21:58:42.222Z",
+        "reviewed_urls": [
+          "https://blog.google/security/new-android-security-features-dec-2026/"
+        ],
+        "notes": "公式発信・CVSS候補の補足検索。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "en",
+        "query": "critical vulnerability CVSS 9 10 advisory December 1 4 2026",
+        "searched_at": "2026-12-09T21:58:42.222Z",
+        "reviewed_urls": [],
+        "notes": "公式発信・CVSS候補の補足検索。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "en",
+        "query": "Movable Type CVE-2026-125615 December 1 Six Apart",
+        "searched_at": "2026-12-09T21:58:50.505Z",
+        "reviewed_urls": [],
+        "notes": "候補原典の発見。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "en",
+        "query": "site:msrc.microsoft.com CVE-2026-139934",
+        "searched_at": "2026-12-09T21:58:50.505Z",
+        "reviewed_urls": [
+          "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/139xxx/CVE-2026-139934.json",
+          "https://cirt.gy/article/al2026_83-critical-microsoft-azure-api-management-vulnerability-exploited-to-gain-administrative-access-december-4th-2026/"
+        ],
+        "notes": "候補原典の発見。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "en",
+        "query": "site:pingidentity.com CVE-2026-80325 80326 advisory",
+        "searched_at": "2026-12-09T21:58:50.505Z",
+        "reviewed_urls": [
+          "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/80xxx/CVE-2026-80325.json"
+        ],
+        "notes": "候補原典の発見。"
+      },
+      {
+        "topic": "incident",
+        "language": "ja",
+        "query": "TSI KARTE 453万 2026年12月 不正アクセス 公式",
+        "searched_at": "2026-12-09T21:58:50.505Z",
+        "reviewed_urls": [],
+        "notes": "候補原典の発見。"
+      },
+      {
+        "topic": "incident",
+        "language": "en",
+        "query": "cyberattack breach November 30 December 4 2026 pCloud Rackspace",
+        "searched_at": "2026-12-09T21:59:42.200Z",
+        "reviewed_urls": [
+          "https://www.bleepingcomputer.com/news/security/pcloud-confirms-hackers-accessed-encrypted-password-vaults/",
+          "https://www.helpnetsecurity.com/2026/12/03/pcloud-pass-breach-encrypted-vault-data/"
+        ],
+        "notes": "広域検索の補足。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "en",
+        "query": "security vulnerability actively exploited December 4 2026 Acronis TeamCity RealVNC",
+        "searched_at": "2026-12-09T21:59:42.200Z",
+        "reviewed_urls": [],
+        "notes": "広域検索の補足。"
+      },
+      {
+        "topic": "policy",
+        "language": "en",
+        "query": "cybersecurity policy guidance December 2026 November 30 December 4",
+        "searched_at": "2026-12-09T21:59:42.200Z",
+        "reviewed_urls": [],
+        "notes": "広域検索の補足。"
+      },
+      {
+        "topic": "defense",
+        "language": "ja",
+        "query": "IPA SCS 評価ガイド 2026年12月2日 14日以内",
+        "searched_at": "2026-12-09T21:59:42.200Z",
+        "reviewed_urls": [],
+        "notes": "広域検索の補足。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:pcloud.com \"2026\" \"incident\" \"Pass\"",
+        "searched_at": "2026-12-09T22:00:12.842Z",
+        "reviewed_urls": [
+          "https://www.bleepingcomputer.com/news/security/pcloud-confirms-hackers-accessed-encrypted-password-vaults/",
+          "https://www.helpnetsecurity.com/2026/12/03/pcloud-pass-breach-encrypted-vault-data/"
+        ],
+        "notes": "候補の影響・修正・公表日の原典確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "\"HPE Central On-Premises\" \"December\" \"2026\" \"10.0\"",
+        "searched_at": "2026-12-09T22:00:12.842Z",
+        "reviewed_urls": [
+          "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/137xxx/CVE-2026-137285.json"
+        ],
+        "notes": "候補の影響・修正・公表日の原典確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "\"VMware\" \"November 30, 2026\" \"9.8\"",
+        "searched_at": "2026-12-09T22:00:12.842Z",
+        "reviewed_urls": [],
+        "notes": "候補の影響・修正・公表日の原典確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "\"CVE-2026-87887\" Acronis mitigations",
+        "searched_at": "2026-12-09T22:00:12.842Z",
+        "reviewed_urls": [],
+        "notes": "候補の影響・修正・公表日の原典確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "\"Azure API Management\" \"December 4, 2026\" credentials",
+        "searched_at": "2026-12-09T22:00:50.538Z",
+        "reviewed_urls": [
+          "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/139xxx/CVE-2026-139934.json",
+          "https://cirt.gy/article/al2026_83-critical-microsoft-azure-api-management-vulnerability-exploited-to-gain-administrative-access-december-4th-2026/"
+        ],
+        "notes": "原典の取得制限を補う確認。検索のみの情報は本文確認済みと区別。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:pcloud.com \"Pass\" \"cyberattack\"",
+        "searched_at": "2026-12-09T22:00:50.538Z",
+        "reviewed_urls": [
+          "https://www.bleepingcomputer.com/news/security/pcloud-confirms-hackers-accessed-encrypted-password-vaults/",
+          "https://www.helpnetsecurity.com/2026/12/03/pcloud-pass-breach-encrypted-vault-data/"
+        ],
+        "notes": "原典の取得制限を補う確認。検索のみの情報は本文確認済みと区別。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "\"HPE\" \"HPESBNW05189\" \"2.5.8.13\"",
+        "searched_at": "2026-12-09T22:00:50.538Z",
+        "reviewed_urls": [
+          "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/137xxx/CVE-2026-137285.json"
+        ],
+        "notes": "原典の取得制限を補う確認。検索のみの情報は本文確認済みと区別。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "\"CVE-2026-80325\" \"conf/access.json\"",
+        "searched_at": "2026-12-09T22:00:50.538Z",
+        "reviewed_urls": [
+          "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/80xxx/CVE-2026-80325.json"
+        ],
+        "notes": "原典の取得制限を補う確認。検索のみの情報は本文確認済みと区別。"
+      },
+      {
+        "topic": "x",
+        "language": "en",
+        "query": "site:x.com cybersecurity \"2026\" \"December\" cryptography",
+        "searched_at": "2026-12-09T22:01:27.406Z",
+        "reviewed_urls": [],
+        "notes": "公開X投稿の補足。本人確認できない投稿・反応数を掲載根拠にしない。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "en",
+        "query": "site:nvd.nist.gov/vuln/detail \"2026-12-0\" \"9.8\"",
+        "searched_at": "2026-12-09T22:01:27.406Z",
+        "reviewed_urls": [],
+        "notes": "一覧取得制限の補足検索。検索のみでCVSS全件確認済みとはしない。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "en",
+        "query": "site:jvn.jp \"2026/12/0\" \"9.8\"",
+        "searched_at": "2026-12-09T22:01:27.406Z",
+        "reviewed_urls": [],
+        "notes": "一覧取得制限の補足検索。検索のみでCVSS全件確認済みとはしない。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "en",
+        "query": "site:github.com/advisories \"Dec 3, 2026\" \"Critical\"",
+        "searched_at": "2026-12-09T22:01:27.406Z",
+        "reviewed_urls": [],
+        "notes": "一覧取得制限の補足検索。検索のみでCVSS全件確認済みとはしない。"
+      }
+    ],
+    "limitations": [
+      "NVDは検索入口に可読行がなく、期間・CVSS条件を付けた公開/更新一覧も取得できなかった。v2・v3.0・v3.1・v4.0および全評価元・全ページの9.0以上候補の網羅確認は未完了。個別CNA原典で確認できた候補を採用した。",
+      "JVN iPedia検索は取得できず、JVN新着と個別原典で補足した。期間内の全新規公開・重要更新からCVSS 9.0以上を漏れなく抽出できたとはいえない。",
+      "GitHub Advisory Databaseの期間別Critical一覧（published/updated条件）は取得失敗。公開検索に出る一部候補で補足したが、全ページ・未レビュー情報・版別CVSSの走査は未完了。Veeam、Pion DTLS、Fider等の追加候補は原典精査未完了で本報告に採用していない。",
+      "CISA KEVカタログとJSONフィードを直接取得できず、CVE ProgramのCISA ADPが示す個別悪用状態と追加日で補足した。期間内追加全件・変更履歴の網羅確認はできていない。",
+      "MSRC、Pingサポート、HPE、Acronisの一部告知本文およびNSA添付PDFはJavaScript要求・可読本文なし・取得失敗で読めなかった。CNA、他の公式勧告・公式ガイドで補い、未確認手順は記事内に留保した。",
+      "pCloudの追加通知は利用者による転載と2媒体の本文で確認した。会社から直接配布された通知の真正性・全対象範囲は未確認。暗号化コピーへのアクセスを平文パスワードの漏えいと断定していない。",
+      "Google Security入口は本文索引が限定的なため公式ドメイン検索で補足した。ほかの媒体・ブログも閲覧可能な一覧と検索の範囲であり、全アーカイブを走査していない。",
+      "公開Xの補足検索と記事内リンクを確認したが、本人確認済みの期間内投稿・信頼できる反応数を掲載根拠として確保できなかった。X全体の反響や投稿の不存在を意味しない。",
+      "公開日が日付のみ、または時刻のタイムゾーンが確認できない情報はpublished_atをnullとし、期間判定の根拠に実際の日付を記録した。取得時点の資料に期間後の更新がある場合は初公開・期間内の新規点と区別した。"
+    ]
+  },
+  "validation": {
+    "editorial_review": "completed",
+    "notes": [
+      "AIによる編集レビュー。人手の承認・監修を意味しない。",
+      "当該実行でmain先頭のSHAを取得し、そのSHAから4仕様の全文を読んだ。架空のsample-reportデータは記事に流用していない。",
+      "ITセキュリティであることを必須条件とし、掲載理由の観点はimportance/attentionのみ。最低・目標件数を置かず、同一CVE・共同声明の二重掲載を避けた。",
+      "重要度上位は実際の悪用と緊急性、保護対象への影響を比較し、a001・a002・a003を選定した。",
+      "期間内の初公開・重要更新と期間後の更新、実際の発生日を区別。日付のみの公開時刻や不明なタイムゾーンを補完しない。",
+      "スキーマの要求項目、出典対応、事実と編集提案、未確認事項を編集上確認した。テスト・検証プログラムを作成・実行していない。",
+      "保存後の内容一致は、保存結果のコミットSHAに固定したファイルの読み戻しにより確認する。自己参照を避け、保存先コミットSHAは本JSONに埋め込まない。"
+    ]
+  }
+}
