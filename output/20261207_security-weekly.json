@@ -1,0 +1,1761 @@
+{
+  "schema_version": "3.0.0",
+  "policy_version": "1.3.0",
+  "sources_version": "1.2.0",
+  "is_example": false,
+  "report_id": "security-weekly-2026-12-07",
+  "title": "セキュリティ週報：2026年12月7日〜13日",
+  "period": {
+    "start": "2026-12-07T00:00:00+09:00",
+    "end_exclusive": "2026-12-14T00:00:00+09:00",
+    "timezone": "Asia/Tokyo"
+  },
+  "generated_at": "2026-12-16T22:06:17.890Z",
+  "status": "partial",
+  "spec": {
+    "repository": "ryuya-matsubara/security-weekly",
+    "branch": "main",
+    "commit_sha": "4cfc9fece48a76b63541781357be190c642acfdf",
+    "files": [
+      {
+        "path": "spec/research-policy.md",
+        "blob_sha": "79b909b443492c6912f2644aa6cef7f798410cff"
+      },
+      {
+        "path": "spec/sources.json",
+        "blob_sha": "3701f7461cf83a372f24b83ed5e7dd2bf12170c2"
+      },
+      {
+        "path": "spec/report.schema.json",
+        "blob_sha": "7bd3a0a1ed3e2afcc498de2d988c3dca1c972bae"
+      },
+      {
+        "path": "spec/sample-report.json",
+        "blob_sha": "e78f37946aae0247a9a0456d548917bb5050a7c3"
+      }
+    ]
+  },
+  "summary": "IIS／ASP.NETの悪用と定例外更新、修正版待ちのExchange、Fortinetの管理基盤を優先して選定した。Cisco・F5・Apacheの脆弱性、大規模漏えい続報、AI資源悪用、修正作業と暗号移行の防御ガイドなど13件を掲載。掲載理由は重要度・注目度のみとし、期間別一覧の取得制限と対象週後の更新の扱いを明記する。",
+  "top_article_ids": [
+    "a001",
+    "a002",
+    "a003"
+  ],
+  "articles": [
+    {
+      "id": "a001",
+      "headline": "IIS／ASP.NETのNemesIISと別の認証回避が悪用中、月例・定例外の両更新を確認",
+      "category": "vulnerability",
+      "tags": [
+        "IIS",
+        "ASP.NET",
+        "悪用確認",
+        "NemesIIS"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "MicrosoftはASP.NETのNemesIISと別のIIS脆弱性の悪用を確認している。12月8日の.NET Framework更新と10日のWindows定例外更新が必要で、IISだけの再起動では不十分とする。露出サーバーは更新に加えて侵害調査も必要だ。",
+      "details": "NemesIIS（CVE-2026-142748）は.NET Frameworkの実行時コンパイル処理に起因する認証不要の遠隔コード実行で、MicrosoftのCNA評価はCVSS v3.1基本値9.8。CVE-2026-105519はIISのパス解釈に関する別問題で、基本値8.1、構成によってアクセス制限の回避やコード実行につながる。Microsoftは12月11日のガイドで両更新とOS全体の再起動を求め、疑わしいワーカープロセスの子プロセス、Webシェル、machineKey露出の調査を案内する。OpenAIも12月8日、製品別の影響を共同調査した経緯を公開したが、その実験条件を全製品へ一般化せず、適用範囲はMicrosoftの現行情報で確認する。",
+      "implications": [
+        "公式対策：該当する.NET Framework更新とWindows定例外更新を適用し、サーバー自体を再起動する。",
+        "公式ガイド：露出していた未修正サーバーを侵害調査し、侵害の疑いがあればmachineKeyを交換する。更新だけで既存の侵害が解消するとは判断しない。"
+      ],
+      "uncertainties": [
+        "MSRCの製品別ページはJavaScript要求で本文を取得できず、Microsoftの解説・CNAとJPCERT/CCで補足した。",
+        "取得時の12月15日追記は対象期間外。攻撃規模・組織ごとの被害は網羅確認していない。"
+      ],
+      "author": {
+        "name": "Microsoft",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "Microsoft",
+      "published_at": "2026-12-08T16:00:00Z",
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "Microsoft CNAの初公開は142748が2026-12-08T16:00:00Z（日本時間12月9日）、105519が12月10日16:00Z（日本時間12月11日）。12月11日の対処ガイドを併せて採用。",
+      "update_note": null,
+      "cve_ids": [
+        "CVE-2026-142748",
+        "CVE-2026-105519"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "MicrosoftのCVSS v3.1 9.8となる認証不要コード実行が現実に悪用され、別の8.1のIIS問題にも緊急更新が必要となった。公開サーバーの侵入と秘密鍵窃取に直結し、月例更新だけでは対処を取りこぼすため最優先と判断した。",
+          "source_ids": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "metric": null
+        },
+        {
+          "type": "attention",
+          "explanation": "SANSの12月11日号がIISの複数問題をトップニュースに取り上げ、即時対処を強調した。確認できた専門ニュースレターの読者層における注目を根拠とする。",
+          "source_ids": [
+            "s5"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Critical ASP.NET and IIS vulnerabilities: Exploitation, mitigation, and Microsoft guidance",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+          "publisher": "Microsoft",
+          "author": "Jeremiah Jasmin / Microsoft Security Research",
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "12月11日公開。取得時には12月15日のワーム追記もあるが、期間内の悪用・二つの更新・再起動・侵害調査を中心に記載し、ワームを対象週の事象にしていない。"
+        },
+        {
+          "id": "s2",
+          "title": "CVE-2026-142748 Microsoft CNA record",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/142xxx/CVE-2026-142748.json",
+          "publisher": "Microsoft（CVE Program）",
+          "author": null,
+          "role": "primary",
+          "published_at": "2026-12-08T17:59:34.908Z",
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "CVSS v3.1 9.8、初公開時刻を確認。期間後の追加製品情報を期間内の新規情報として扱わない。"
+        },
+        {
+          "id": "s3",
+          "title": "CVE-2026-105519 Microsoft CNA record",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/105xxx/CVE-2026-105519.json",
+          "publisher": "Microsoft（CVE Program）",
+          "author": null,
+          "role": "primary",
+          "published_at": "2026-12-10T19:17:29.320Z",
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "CVSS v3.1 8.1と定例外公開を確認。"
+        },
+        {
+          "id": "s4",
+          "title": "Scaling a coordinated response to critical vulnerabilities",
+          "url": "https://openai.com/index/vulnerability-response-with-ai/",
+          "publisher": "OpenAI",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "12月8日の共同調査・影響差の説明を確認。"
+        },
+        {
+          "id": "s5",
+          "title": "SANS NewsBites XXVIII Issue 91",
+          "url": "https://www.sans.org/newsletters/newsbites/xxviii-91",
+          "publisher": "SANS",
+          "author": null,
+          "role": "analysis",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "12月11日号のトップニュースとしてIISの緊急更新が取り上げられた。"
+        }
+      ]
+    },
+    {
+      "id": "a002",
+      "headline": "ExchangeのOWAゼロデイ、修正版待ちの間は緩和策の適用状況と例外を確認",
+      "category": "vulnerability",
+      "tags": [
+        "Exchange",
+        "OWA",
+        "悪用確認",
+        "緩和策"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "Exchangeのブラウザー版メール画面OWAに、細工したメールを介する悪用確認済み脆弱性が公表された。恒久修正が未提供のため緩和策が中心となる。適用済みかの確認に加え、IEモードでは保護されないなどの制限にも注意が必要だ。",
+      "details": "CVE-2026-145693はクロスサイトスクリプティングで、MicrosoftのCNA評価はCVSS v3.1基本値9.3。メールをOWAで開き一定の操作条件を満たすとブラウザー内でスクリプトが実行され得る。Exchange SEが対象で、Exchange Onlineは対象外、2016・2019はサポート終了のため恒久的に脆弱とみなすよう開発元が説明する。12月7日に自動緩和とEOMTが更新され、既存の緩和M2.1.0を拒否していないかも確認が必要。CSPに依存するためInternet ExplorerとEdgeのIEモードには効かず、カレンダー印刷やインライン画像などに副作用がある。対象週の月例更新にも恒久修正は含まれない。",
+      "implications": [
+        "公式対策：EM Serviceによる緩和の実適用を確認し、利用できない環境では開発元の最新EOMT手順を参照する。",
+        "公式制限：IEとEdgeのIEモードでは保護されない。緩和の副作用と監視への影響も確認する。"
+      ],
+      "uncertainties": [
+        "追加のユーザー操作条件の全容と被害規模は未公表。",
+        "恒久修正未提供という状態は対象週の開発元告知に基づく。"
+      ],
+      "author": {
+        "name": "Microsoft Exchange Server Team",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "Microsoft Exchange Server Team",
+      "published_at": "2026-12-06T16:00:00Z",
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "CNAのdatePublic=2026-12-06T16:00:00Zは日本時間12月7日。開発元の12月7日対処更新と12月10日版、CERT-EUの12月7日勧告が期間内。",
+      "update_note": null,
+      "cve_ids": [
+        "CVE-2026-145693"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "MicrosoftのCVSS v3.1 9.3で悪用確認済みであり、メール利用者のブラウザー内で不正処理につながる。恒久修正がない中で緩和の拒否設定・ブラウザー条件・副作用を確認する必要があるため重要度を高くした。",
+          "source_ids": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Addressing the Exchange Server December 2026 vulnerability CVE-2026-145693",
+          "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588",
+          "publisher": "Microsoft Exchange Server Team",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "12月6日初掲載、12月7日追記、ページ上の最終更新12月10日を確認。"
+        },
+        {
+          "id": "s2",
+          "title": "CVE-2026-145693 Microsoft CNA record",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145693.json",
+          "publisher": "Microsoft（CVE Program）",
+          "author": null,
+          "role": "primary",
+          "published_at": "2026-12-07T18:51:33.669Z",
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "CVSS v3.1 9.3、datePublicを確認。CVE記録は12月7日公開、取得版には12月15日更新がある。"
+        },
+        {
+          "id": "s3",
+          "title": "Critical Zero-Day Vulnerability in Microsoft Exchange Server",
+          "url": "https://cert.europa.eu/publications/security-advisories/2026-023/",
+          "publisher": "CERT-EU",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "12月7日の緩和確認・IEモード制限の勧告を読んだ。EOMT引数など古い手順は開発元の新しい記載を優先し転載しない。"
+        }
+      ]
+    },
+    {
+      "id": "a003",
+      "headline": "FortiManager・FortiAnalyzerの管理インタフェースで認証回避、悪用確認済み",
+      "category": "vulnerability",
+      "tags": [
+        "Fortinet",
+        "管理基盤",
+        "悪用確認"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "FortiManager・FortiAnalyzerなどの認証不備が公表され、細工したHTTP(S)要求からコードやコマンドを実行され得る。CISA提供記録も悪用中としている。集中管理基盤の侵害に波及するため、露出と系列別の修正状況を優先確認したい。",
+      "details": "CVE-2026-147577のFortinet CNA評価はCVSS v3.1基本値9.6。取得した記録ではFortiManager・FortiAnalyzerと各Cloud版の8.0.1〜8.0.2、7.6.8を影響対象として挙げ、8.0.3以降または7.6.9以降への更新を案内する。CISA ADPは12月10日のKEV追加と悪用中の評価を記録する。FortiGuardの専用ページ本文は取得できず、CNAと12月11日SANS号で補足した。CNAは12月15日に更新されているため、修正・対象の記載は取得時点の内容として扱い、期間内の公開・悪用確認との違いを出典に記録する。",
+      "implications": [
+        "公式CNAの対処：対象製品と系列を照合し、8.0.3以降または7.6.9以降への更新を現行告知で確認する。",
+        "編集部の提案：管理インタフェースの不要な到達性を減らし、更新済みでも不審な操作と認証記録を確認する。"
+      ],
+      "uncertainties": [
+        "専用告知の詳細な回避策・侵害調査手順を直接確認できていない。",
+        "12月15日のCNA改訂と初版の全差分は未確認。"
+      ],
+      "author": {
+        "name": "Fortinet / CISA（CVE Program）",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "Fortinet / CISA（CVE Program）",
+      "published_at": "2026-12-09T21:57:49.429Z",
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "CNA初公開2026-12-09T21:57:49.429Z（日本時間12月10日）とCISA ADP・SANSの対象週内の悪用情報に基づく。",
+      "update_note": null,
+      "cve_ids": [
+        "CVE-2026-147577"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "FortinetのCVSS v3.1 9.6で、CISA ADPも悪用中とする認証不要コード実行。ログ分析・機器集中管理を担う基盤を攻撃者が制御し得る影響と、既に悪用されている緊急性から重要度を高くした。",
+          "source_ids": [
+            "s1",
+            "s2"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "CVE-2026-147577 Fortinet CNA / CISA ADP record",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/147xxx/CVE-2026-147577.json",
+          "publisher": "Fortinet / CISA（CVE Program）",
+          "author": null,
+          "role": "primary",
+          "published_at": "2026-12-09T21:57:49.429Z",
+          "updated_at": "2026-12-15T10:51:50.551Z",
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "CVSS v3.1 9.6、対象・修正系列、KEV追加とactiveを確認。CNAは取得時に12月15日更新済み。"
+        },
+        {
+          "id": "s2",
+          "title": "SANS NewsBites XXVIII Issue 91",
+          "url": "https://www.sans.org/newsletters/newsbites/xxviii-91",
+          "publisher": "SANS",
+          "author": null,
+          "role": "analysis",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "12月11日号でFortinetの悪用確認済み管理製品の問題を確認。"
+        },
+        {
+          "id": "s3",
+          "title": "FG-IR-26-290",
+          "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290",
+          "publisher": "Fortinet",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "unavailable",
+          "notes": "専用告知本文を取得できなかった。"
+        }
+      ]
+    },
+    {
+      "id": "a004",
+      "headline": "Ciscoメールゲートウェイ、CVSS 6.5でも連鎖によりroot実行、悪用を確認",
+      "category": "vulnerability",
+      "tags": [
+        "Cisco",
+        "メール",
+        "脆弱性連鎖",
+        "悪用確認"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "Cisco Secure Email Gatewayのメールヘッダー解析の不備が悪用されている。単体のCVSSは6.5だが、弱点の連鎖によってroot権限でコマンド実行に至るため、開発元はCriticalと評価した。Anti-Spamエンジンの更新が対処となる。",
+      "details": "CVE-2026-131530は、細工したメールを処理させると認証なしで任意コードを注入できる不備。CiscoはCVSS v3.1基本値6.5としながら、連鎖全体でroot権限に至る影響を重視してCriticalと位置付ける。物理・仮想のSecure Email GatewayでAnti-Spamエンジン3.13.3-118未満が対象。3.13.3-118以降が修正版で、通常は製品全体の更新や再起動を必要とせず、エンジンの自動更新または手動更新で適用する。侵害が疑われる仮想機器では再構築も案内し、root権限で痕跡を隠され得るため、ログに痕跡がないことだけで安全と判断しない。",
+      "implications": [
+        "公式対策：Anti-Spamエンジンが3.13.3-118以降か確認し、自動更新を無効にしている場合は公式手順で更新する。",
+        "侵害が疑われる場合はCiscoの復旧手順を参照する。更新だけで既存の侵害を除去できるとは限らない。"
+      ],
+      "uncertainties": [
+        "攻撃者・被害件数は公表範囲では未確認。"
+      ],
+      "author": {
+        "name": "Cisco PSIRT",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "Cisco PSIRT",
+      "published_at": "2026-12-09T16:00:00Z",
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "Cisco公式告知は2026年12月9日16:00 GMT（日本時間12月10日01:00）初公開。12月の悪用確認を記載。",
+      "update_note": null,
+      "cve_ids": [
+        "CVE-2026-131530"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "Ciscoが悪用を確認し、単体CVSS v3.1 6.5では表れない連鎖全体のroot実行をCriticalと評価している。外部メールを処理する装置への侵入とクラスタの鍵露出に波及し得るため、点数の低さで後回しにできない重要性がある。",
+          "source_ids": [
+            "s1"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Cisco Secure Email Gateway Code Injection Vulnerability",
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
+          "publisher": "Cisco PSIRT",
+          "author": null,
+          "role": "primary",
+          "published_at": "2026-12-09T16:00:00Z",
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "初公開時刻、v3.1 6.5、Criticalの理由、エンジン版・更新手順・侵害調査の制約を確認。"
+        }
+      ]
+    },
+    {
+      "id": "a005",
+      "headline": "Apache HTTP Server 2.4.72、HTTP/2と逆引きDNSの組み合わせで生じる不備を修正",
+      "category": "vulnerability",
+      "tags": [
+        "Apache HTTP Server",
+        "HTTP/2",
+        "修正"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "Apacheは12月9日、HTTP Server 2.4.72を公開し、HTTP/2処理などの脆弱性14件を修正した。Criticalの問題はHTTP/2とクライアントの逆引きDNSを使う構成が対象。コード実行の実証条件と、通常環境での確認済み影響を区別したい。",
+      "details": "CVE-2026-137827はmod_http2の同期不足によりヒープメモリーを破壊し、子プロセス停止やコード実行につながり得る。Apacheはcritical、Red HatはCVSS v3.1基本値9.8と評価する。対象は2.4.17〜2.4.71で、HTTP/2とRequire hostやHostnameLookups等による逆引きが必要となる。Red Hatは、確実に示された影響はプロセス停止で、コード実行はASLR無効などの実験条件でのみ実証されたと留保する。Apacheは2.4.72への更新を推奨し、Red Hatは該当構成でHTTP/2を無効にする緩和策を案内する。実環境で無条件にコード実行されると誇張しない。",
+      "implications": [
+        "公式対策：2.4.72または利用ディストリビューションの修正版へ更新する。Red Hatの案内では該当構成でHTTP/2の無効化が緩和になる。"
+      ],
+      "uncertainties": [
+        "通常の保護機構が有効な構成でのコード実行は、取得したRed Hatの説明では未実証。",
+        "実際の悪用確認は得られていない。"
+      ],
+      "author": {
+        "name": "Apache HTTP Server Project",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "Apache HTTP Server Project",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "Apacheの2.4.72公開2026年12月9日、CVE記録公開12月10日が期間内。Red Hatの留保は取得時の評価として参照。",
+      "update_note": null,
+      "cve_ids": [
+        "CVE-2026-137827"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "Red HatのCVSS v3.1 9.8評価に加え、該当構成で認証不要のメモリー破壊とサービス停止が可能になる。汎用Web基盤の可用性・安全性への影響がある一方、構成条件とRCE実証の限界を明示して、更新判断を促す重要情報とした。",
+          "source_ids": [
+            "s1",
+            "s2"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Apache HTTP Server 2.4 vulnerabilities — Fixed in 2.4.72",
+          "url": "https://httpd.apache.org/security/vulnerabilities_24.html",
+          "publisher": "Apache HTTP Server Project",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "12月9日公開版、14件の修正と137827の構成条件・修正版を確認。"
+        },
+        {
+          "id": "s2",
+          "title": "CVE-2026-137827",
+          "url": "https://access.redhat.com/security/cve/cve-2026-137827",
+          "publisher": "Red Hat",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "CVSS v3.1 9.8、RCE実証の実験条件とHTTP/2無効化の緩和を確認。更新日時は特定できず時刻はnull。"
+        },
+        {
+          "id": "s3",
+          "title": "CVE-2026-137827 Apache CNA / CISA ADP record",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/137xxx/CVE-2026-137827.json",
+          "publisher": "Apache / CISA（CVE Program）",
+          "author": null,
+          "role": "primary",
+          "published_at": "2026-12-10T12:48:16.502Z",
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "Apache CNAのcritical、CISA ADPのv3.1 9.8を確認。Apache自体の数値評価と混同しない。"
+        }
+      ]
+    },
+    {
+      "id": "a006",
+      "headline": "PAL CLOSET、約960万アカウントの情報流出と判断、ハッシュ化パスワードも対象",
+      "category": "incident",
+      "tags": [
+        "PAL CLOSET",
+        "情報漏えい",
+        "パスワード"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "パルは12月8日、通販サイトPAL CLOSETへの不正アクセスで約960万アカウントの情報が流出したと判断したと発表した。氏名・住所などに加え、ハッシュ化パスワードも含まれる。利用者にパスワード変更と不審な連絡への注意を求めている。",
+      "details": "12月1日に判明した侵害について、12月8日の第二報で対象件数・情報項目を詳しく公表した。約960万件はアカウント件数で、その中に注文情報約408万件を含むため足し合わせない。ハッシュ化されたパスワード、連絡先、届け先や会員トークンなどが対象とされる一方、カード情報は保持しておらず対象外。会社は脆弱性の修正、サーバー隔離、外部連携の認証情報再発行等を実施したと説明する。二次被害は公表時点で確認していないが、対象件数が調査で変わる可能性も明記する。",
+      "implications": [
+        "公式依頼：PAL CLOSETと同じパスワードを利用する他サービスも変更し、不審なメールや電話から個人情報を入力しない。"
+      ],
+      "uncertainties": [
+        "悪用された脆弱性の識別子、ハッシュ方式、最終的な対象件数は未確認。"
+      ],
+      "author": {
+        "name": "株式会社パル",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "株式会社パル",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": "2026-12-01",
+      "period_basis": "2026年12月8日の第二報が期間内。発覚12月1日と、流出規模・項目が具体化した続報を区別。",
+      "update_note": "12月8日の第二報で流出判断・約960万アカウント・情報項目と対処を具体化した点を採用。",
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "約960万アカウントの実際の流出判断と、連絡先・ハッシュ化パスワードを含む項目が公表された。認証情報の使い回しや便乗詐欺への対応が多くの利用者に必要となる規模の続報として重要度を高くした。",
+          "source_ids": [
+            "s1"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "個人情報漏えいに関するお詫びとお知らせ（第二報）",
+          "url": "https://www.palcloset.jp/display/article/detail/?acd=261208all_001&b=&cpvcd=sex-type%7C000",
+          "publisher": "株式会社パル",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "12月8日。960万アカウントと内包する注文情報、対象項目、対処・利用者への依頼を本文で確認。"
+        }
+      ]
+    },
+    {
+      "id": "a007",
+      "headline": "ZOZOのKARTE漏えい続報、対象を約1,524万人へ拡大し従業員情報も公表",
+      "category": "incident",
+      "tags": [
+        "KARTE",
+        "ZOZO",
+        "外部サービス",
+        "漏えい続報"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "ZOZOは12月9日、外部サービスKARTEへの不正アクセスの第二報を公表した。ZOZOTOWNの対象を約1,524万人へ更新し、新たな約6.3万人は会員IDのみが対象と説明した。従業員673人のKARTEアカウント情報の漏えいも判明している。",
+      "details": "ZOZOによると、追加調査で従来約1,518万人だった対象が約1,524万人となった。新規判明分の約6.3万人は内部管理用の会員IDのみで、連絡先などを含まない。約4.7万人はログイン名・メール・電話番号も対象だが、同社のログイン名は表示名であり認証用IDではない。従業員673人については二段階認証関連データも含むとし、そのデータだけではログインできず無効化を予定すると説明する。カード情報とZOZOサービスのパスワードはKARTE上で管理していないため対象外。異なる利用者群の重複を確認できないため、各人数を合算しない。",
+      "implications": [
+        "公式依頼：便乗メール・SMSのリンクや添付を開かず、不安な場合は公式窓口で対象を確認する。",
+        "編集部の提案：外部サービスへ渡す顧客・従業員情報と認証データの棚卸しを、停止・再開時の無効化手順と併せて確認する。"
+      ],
+      "uncertainties": [
+        "KARTE全体の最終調査結果、他利用者群との重複人数は未確認。"
+      ],
+      "author": {
+        "name": "株式会社ZOZO",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "株式会社ZOZO",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "2026年12月9日の第二報が期間内。追加判明自体の12月3日、当初の11月の侵害・初報と公表日を区別。",
+      "update_note": "新たな約6.3万人（会員IDのみ）と従業員KARTEアカウント情報の漏えいを12月9日に公表した続報。",
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "既に大規模だった外部サービス経由の漏えいで対象拡大と従業員の認証関連情報が追加判明した。対象者への通知と認証データ無効化を伴い、委託先・外部サービス上の情報管理にも影響するため重要度が高い。",
+          "source_ids": [
+            "s1"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "当社利用の外部サービス「KARTE」への不正アクセスについて（第二報）",
+          "url": "https://corp.zozo.com/information/20261209-08200122/",
+          "publisher": "株式会社ZOZO",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "12月9日。追加対象、情報項目の差、従業員673人、非対象情報を本文で確認。"
+        }
+      ]
+    },
+    {
+      "id": "a008",
+      "headline": "Fortra、Cobalt Strikeのライセンスを失効・再発行、配布基盤を復旧",
+      "category": "incident",
+      "tags": [
+        "Fortra",
+        "Cobalt Strike",
+        "配布基盤"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "Fortraのセキュリティ事案で、Cobalt Strikeの既存ライセンスが失効・再発行された。対象週には4.13.1への移行案内とダウンロードサーバー復旧が公表された。顧客情報や配布物への影響がないという説明は、調査中の開発元判断として扱う。",
+      "details": "公式ステータスは11月30日の配布サーバー停止に続き、12月7日にライセンス再発行の案内を掲載し、12月8日21:55 UTCに復旧を通知した。4.13.1は機能上4.13と同等だが旧ライセンスを拒否し、新規ライセンスを受け入れる版と説明される。チームは顧客情報と配布パッケージが影響していないと考える一方、調査継続中とする。事案をAI-drivenと表現するのもFortra側の説明で、侵入経路・AIの具体的役割を独立に確認したものではない。利用者は新ライセンスを受領して公式経路の4.13.1へ移行する。",
+      "implications": [
+        "公式案内：新ライセンス受領後に公式配布経路から4.13.1へ移行する。"
+      ],
+      "uncertainties": [
+        "侵入経路・被害全容・AIの具体的役割は未確認。",
+        "顧客情報・配布物への非影響は開発元の調査中判断で、独立監査の結論ではない。"
+      ],
+      "author": {
+        "name": "Fortra",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "Fortra",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "公式ステータスの12月7日19:35 UTCの移行案内と12月8日21:55 UTCの復旧が期間内。停止開始11月30日を新規事故として再掲しない。",
+      "update_note": "対象週の新しいライセンス移行案内と配布サーバー復旧を採用。",
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "攻撃・防御の検証に用いる製品の配布基盤が止まり、全ライセンスの更新が必要になる実際の運用影響が出た。配布物改ざんを断定せず、利用者が移行方法と公式通知を確認すべき事案として重要度を高くした。",
+          "source_ids": [
+            "s1",
+            "s2"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Important Update Regarding Fortra Cobalt Strike",
+          "url": "https://status.fortra.com/incidents/563daeea-043f-4ecb-9a16-f1dd19c77974",
+          "publisher": "Fortra",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": "2026-12-08T21:55:00Z",
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "期間内の更新時刻・配布復旧・新ライセンス案内を確認。"
+        },
+        {
+          "id": "s2",
+          "title": "Cobalt Strike 4.13.1 and License Reissuance",
+          "url": "https://www.cobaltstrike.com/blog/cobalt-strike-4131-and-license-reissuance",
+          "publisher": "Cobalt Strike Team / Fortra",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "旧キー失効と4.13.1、新キーの扱いを確認。記事の日付が本文にないため期間根拠はステータスからの12月7日リンク。"
+        }
+      ]
+    },
+    {
+      "id": "a009",
+      "headline": "JPCERT/CC、AI利用料の不正請求と攻撃基盤化を報告、認証情報・権限を点検",
+      "category": "defense_operations",
+      "tags": [
+        "AI",
+        "LLMjacking",
+        "クラウド認証",
+        "防御"
+      ],
+      "content_type": "mixed",
+      "priority": "high",
+      "summary": "JPCERT/CCは12月10日、漏えいしたアクセスキーでLLMを大量利用され数百万円を請求される事例や、侵入されたサーバーが他組織への攻撃に使われる事例を報告した。短命な攻撃インフラに対し、被害報告やIP遮断だけに頼れないとも指摘する。",
+      "details": "AIリソースの悪用分析では、漏えいしたAWSアクセスキーでBedrockを使用される例、侵入されたEC2からClaude Codeで第三者を攻撃する例を確認したとする。330台の調査対象サーバーで複数LLM提供元の設定が見つかったが、設定の存在だけでは実際の利用や鍵の窃取を断定できない。別の同日記事は、攻撃基盤が2〜3日で非活性化し、VPN・プロキシの切り替えでIoC共有の効果が下がると分析する。公式対策は短期資格情報・最小権限、公開範囲の制限、使用量と費用の監視、疑わしい鍵の無効化。すべての事案でAIやゼロデイの使用が確定したという報告ではない。",
+      "implications": [
+        "公式対策：長寿命キーを減らし権限を限定する。公開AIサービスの認証・接続元を制限し、利用量と費用の異常を監視する。",
+        "疑わしい認証情報を無効化・更新し、不審な鍵の追加や権限変更も確認する。"
+      ],
+      "uncertainties": [
+        "サーバー上の設定だけでは個々のLLMの利用実績や鍵の出所は確定しない。",
+        "インフラ追跡の対処効果に関する部分は著者の分析であり、全攻撃への実証ではない。"
+      ],
+      "author": {
+        "name": "JPCERT/CC",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "JPCERT/CC",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "JPCERT/CC Eyesの関連2記事はいずれも2026年12月10日公開。過去に始まった攻撃の新しい分析と対策を一件にまとめる。",
+      "update_note": null,
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "不正なAI利用による数百万円の請求と、被害側資源が第三者への攻撃に転用される具体例がある。鍵の保護だけでなく最小権限・費用監視・公開範囲の管理が攻撃の供給源対策にもなるため重要度が高い。",
+          "source_ids": [
+            "s1",
+            "s2"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "攻撃者によるAIリソースの悪用",
+          "url": "https://blogs.jpcert.or.jp/ja/2026/12/ai_resource_hijacking.html",
+          "publisher": "JPCERT/CC",
+          "author": "朝長秀誠",
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "12月10日。確認事例、330台の設定集計の限界、推奨対策を本文で確認。"
+        },
+        {
+          "id": "s2",
+          "title": "AI悪用攻撃インフラの追跡から見えた長期的対処の課題について",
+          "url": "https://blogs.jpcert.or.jp/ja/2026/12/midterm_report_aof_attacks.html",
+          "publisher": "JPCERT/CC",
+          "author": "佐々木勇人",
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "12月10日。短命な攻撃基盤と対処コストの分析。URLは取得結果に基づく原典。"
+        }
+      ]
+    },
+    {
+      "id": "a010",
+      "headline": "Trail of Bits、500件超の修正経験からAI支援パッチの作業手順を公開",
+      "category": "defense_operations",
+      "tags": [
+        "セキュア開発",
+        "AI",
+        "パッチ",
+        "回帰"
+      ],
+      "content_type": "mixed",
+      "priority": "medium",
+      "summary": "Trail of Bitsは12月8日、OSSに500件超の修正を取り込んだ経験を基にパッチ作業の手順を公開した。発見数を増やすだけでなく、脅威モデル、修正の立証、回帰確認、保守者が判断しやすい証拠の整理を重視している。",
+      "details": "手順は、まず攻撃者が制御できる入力や対象構成を明確にして報告を絞り、未修正状態での再現と修正後の差を示し、既存機能の回帰を確認してから保守者へ証拠を渡すというもの。著者らは130件超の取り込み済みパッチの分析で21件に回帰を見つけたと説明し、AI出力をそのまま安全な修正と扱わない必要性を示す。再現・修正・確認を分ける公開ツール群も紹介するが、効果の数値は同社の経験・評価であり一般環境の保証ではない。今回の週報作業では紹介されたツールを実行していない。",
+      "implications": [
+        "著者の提案：脅威モデルと保守対象の機能を明文化し、修正前後の証拠と回帰結果をレビュー資料に含める。"
+      ],
+      "uncertainties": [
+        "500件超・回帰21件などはTrail of Bitsの報告であり、独立追試は行っていない。",
+        "ツール導入条件・全対応モデルの動作は未検証。"
+      ],
+      "author": {
+        "name": "Trail of Bits",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "Trail of Bits",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "Trail of Bits原典は2026年12月8日公開。12月10日のtl;dr sec #357による紹介も期間内。",
+      "update_note": null,
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "取り込み済みパッチにも回帰があったという当事者の分析を踏まえ、修正の正しさと既存機能の維持を別々に立証する具体策を示す。AIで修正を量産する際の安全性とレビュー負荷に影響するため掲載した。",
+          "source_ids": [
+            "s1"
+          ],
+          "metric": null
+        },
+        {
+          "type": "attention",
+          "explanation": "tl;dr secの12月10日号が修正作業の手順として具体的に紹介した。AppSec実務者向けニュースレターでの選定の範囲で注目度の根拠とした。",
+          "source_ids": [
+            "s3"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "A patching playbook built from 500+ merged fixes",
+          "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
+          "publisher": "Trail of Bits",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "12月8日。脅威モデル、修正・回帰の証拠、保守者向けレビュー手順を確認。"
+        },
+        {
+          "id": "s2",
+          "title": "Trail of Bits skills for security research, vulnerability detection, and audit workflows",
+          "url": "https://github.com/trailofbits/skills",
+          "publisher": "Trail of Bits",
+          "author": null,
+          "role": "tool",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "公式リポジトリ一覧でpatching-bugs・regression-hunt等の公開を確認。個別ディレクトリ取得は失敗。導入・実行はしていない。"
+        },
+        {
+          "id": "s3",
+          "title": "tl;dr sec #357",
+          "url": "https://tldrsec.com/p/tldr-sec-357",
+          "publisher": "tl;dr sec",
+          "author": "Clint Gibler",
+          "role": "analysis",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "12月10日号でパッチ作業手順を紹介したことを確認。"
+        }
+      ]
+    },
+    {
+      "id": "a011",
+      "headline": "Schneier氏、AI暗号解析の進歩に対し「暗号を交換できる基盤」を重視",
+      "category": "expert_opinion",
+      "tags": [
+        "暗号",
+        "AI",
+        "暗号アジリティ"
+      ],
+      "content_type": "opinion",
+      "priority": "medium",
+      "summary": "Bruce Schneier氏は12月9日の論考で、暗号解析上の進歩と実用的な破りやすさを区別し、研究を止めるより暗号を更新できるインフラを整えるべきだと論じた。個別アルゴリズムの安全性の確定情報ではなく、専門家の見解として紹介する。",
+      "details": "同氏は、研究者が暗号の破綻と呼ぶ成果でも必要な計算量が非現実的な場合があると説明し、研究の進歩を直ちに日常の通信の破綻と同一視しないよう論じる。その一方で、AIが研究と攻撃の速度を上げるなら、暗号の移行に長年を要する状況は改善すべきだとする。主張の中心は、暗号アルゴリズムをパッチのように交換できる能力、すなわち暗号アジリティの確保である。非公開の発見の対象や実用性についての推測は、確定した技術的事実として再掲しない。",
+      "implications": [
+        "編集部の提案：個別の暗号の破綻を推測で断定せず、暗号利用箇所と交換手段の棚卸しを進める。"
+      ],
+      "uncertainties": [
+        "非公開の暗号解析手法・実用性はこの論考だけでは検証できない。"
+      ],
+      "author": {
+        "name": "Bruce Schneier",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "Schneier on Security",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "本人ブログの2026年12月9日投稿を確認。元掲載先へのリンクはあるが、元記事の初公開日時は未確認のため本人による期間内公開を根拠とする。",
+      "update_note": null,
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "暗号解析の発表を過大評価することと、長期の暗号移行を放置することの両方を避け、更新能力を基盤設計の問題として論じている。組織の移行・調達判断を考える具体的な論点となるため重要度を認めた。",
+          "source_ids": [
+            "s1"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "AI’s Cryptography Breakthroughs Present a Danger—and an Opportunity",
+          "url": "https://www.schneier.com/blog/archives/2026/12/ais-cryptography-breakthroughs-present-a-danger-and-an-opportunity.html",
+          "publisher": "Schneier on Security",
+          "author": "Bruce Schneier",
+          "role": "original_post",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "12月9日07:03の表示。タイムゾーン未確認のためpublished_atはnull。本人論考とコメントを区別した。"
+        }
+      ]
+    },
+    {
+      "id": "a012",
+      "headline": "F5 BIG-IP APMのVDI構成で認証不要コード実行、管理画面の制限だけでは緩和できず",
+      "category": "vulnerability",
+      "tags": [
+        "F5",
+        "BIG-IP APM",
+        "VDI",
+        "悪用確認"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "F5 BIG-IP APMでVDIプロファイルを構成した場合に、認証なしでコード実行される脆弱性が悪用されている。管理面ではなくトラフィック処理面の問題で、管理インタフェースの接続制限だけでは露出を減らせない。対応するホットフィックスの確認が必要だ。",
+      "details": "CVE-2026-145717のF5 CNA評価はCVSS v3.1基本値9.8、v4.0基本値9.3。APMが有効で仮想サーバーにVDIプロファイルを設定した構成が対象となり、TMMという通信処理部分で攻撃者のコードが動作し得る。CERT-EUの12月10日勧告は21.1.0、17.5.0〜17.5.1、17.1.0〜17.1.3の該当構成に、稼働ビルドに適合するengineering hotfixを適用するよう推奨する。暫定iRuleはF5サポートへの依頼が必要で、EoTS版は評価対象外。独自ホットフィックスを利用する機器は追加照合を要し、更新済みでも侵害調査を省略しない。",
+      "implications": [
+        "公式勧告：稼働ビルドとVDI構成を確認し、対応するホットフィックスを適用する。即時適用できない場合はF5サポートのiRule緩和を確認する。",
+        "CERT-EUの案内：侵害が疑われる場合は更新前にログなどの証拠を保全する。"
+      ],
+      "uncertainties": [
+        "F5告知本文・利用者ごとのカスタムビルド適合性は未確認。",
+        "被害範囲と全EoTS版の影響は未確定。"
+      ],
+      "author": {
+        "name": "F5 / CISA（CVE Program）",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "F5 / CISA（CVE Program）",
+      "published_at": "2026-12-09T15:00:00Z",
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "F5 CNAの初公開2026-12-09T15:00:00Z（日本時間12月10日）とCERT-EUの12月10日勧告が期間内。",
+      "update_note": null,
+      "cve_ids": [
+        "CVE-2026-145717"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "F5のCVSS v3.1 9.8・v4.0 9.3であり、実際に悪用される認証不要のコード実行。外部向けVDIの処理面が対象となり、管理画面の制限だけで安心できないため、具体的な構成確認と対処の重要度が高い。",
+          "source_ids": [
+            "s1",
+            "s2"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "CVE-2026-145717 F5 CNA / CISA ADP record",
+          "url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145717.json",
+          "publisher": "F5 / CISA（CVE Program）",
+          "author": null,
+          "role": "primary",
+          "published_at": "2026-12-09T15:39:21.317Z",
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "v3.1 9.8とv4.0 9.3、構成条件、iRule依頼、CISA ADPの悪用中を確認。取得版には12月16日改訂があり、個別EHF名は対象週の新規情報として転載しない。"
+        },
+        {
+          "id": "s2",
+          "title": "Critical Vulnerability in F5 BIG-IP Access Policy Manager",
+          "url": "https://cert.europa.eu/publications/security-advisories/2026-025/",
+          "publisher": "CERT-EU",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "page_read",
+          "notes": "12月10日の対象構成、管理面との違い、更新と侵害調査の勧告を本文で確認。"
+        },
+        {
+          "id": "s3",
+          "title": "K000163963: BIG-IP APM vulnerability CVE-2026-145717",
+          "url": "https://my.f5.com/manage/s/article/K000163963",
+          "publisher": "F5",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:01:20.166Z",
+          "read_status": "unavailable",
+          "notes": "ページは枠のみで技術本文を取得できず、CNAとCERT-EUで補足。"
+        }
+      ]
+    },
+    {
+      "id": "a013",
+      "headline": "AWS、KMSのML-KEMでRSA暗号化を置き換える実装ガイドを公開",
+      "category": "defense_operations",
+      "tags": [
+        "AWS KMS",
+        "PQC",
+        "ML-KEM",
+        "暗号移行"
+      ],
+      "content_type": "facts",
+      "priority": "medium",
+      "summary": "AWSは12月7日、KMSのML-KEM鍵を使ってRSA暗号化から移行する実装ガイドを公開した。共有秘密の確立と実データの暗号化を分け、鍵導出・認証付き暗号を組み合わせる。APIを置き換えるだけでは成立しない条件を説明している。",
+      "details": "ML-KEMは公開鍵から共有秘密を確立する仕組みで、任意の平文を直接暗号化するRSAの処理と同一ではない。AWSはML-KEM、鍵導出、AES-GCMなどの認証付き暗号を組み合わせるPQ-HPKEの構成例を示す。Decapsulateは改変された暗号文でも異なる秘密値を返す場合があり、APIが成功しただけで真正性を確認できたとはいえないため、後段の認証付き復号までが必要となる。共有秘密をログへ出さない注意も明示する。サンプルにはライブラリや鍵種別の制約があるため、既存のRSA暗号化を単純なAPIの差し替えで移行できるとは扱わない。",
+      "implications": [
+        "公式解説：共有秘密の確立とデータの認証付き暗号化を組み合わせ、API成功だけで暗号文の真正性を判断しない。",
+        "編集部の提案：現行の鍵利用目的とデータ形式、暗号ライブラリの対応を確認して移行計画を立てる。"
+      ],
+      "uncertainties": [
+        "紹介サンプルの実行・安全性評価は本調査では行っていない。"
+      ],
+      "author": {
+        "name": "Vipul Gupta / Kevin Lee",
+        "affiliation": "AWS",
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "AWS Security Blog",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "AWS Security Blogの2026年12月7日公開を確認。機能提供開始日やサンプル内の例示日時を記事公開日と混同しない。",
+      "update_note": null,
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "耐量子暗号への移行で誤りやすい、KEMと暗号化の違い、改変検知の成立条件を具体的に説明する。秘密情報の保護を損なわずに移行するための設計判断に直接影響する防御ガイドとして重要度を認めた。",
+          "source_ids": [
+            "s1"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Using ML-KEM keys in AWS KMS to replace RSA encryption",
+          "url": "https://aws.amazon.com/blogs/security/using-ml-kem-keys-in-aws-kms-to-replace-rsa-encryption/",
+          "publisher": "AWS",
+          "author": "Vipul Gupta / Kevin Lee",
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-16T22:04:33.783Z",
+          "read_status": "page_read",
+          "notes": "12月7日。KEMと暗号化の区別、implicit rejection、PQ-HPKEによる認証付き暗号化、サンプルの制約を確認。"
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "source_checks": [
+      {
+        "source_id": "jpcert_alert",
+        "name": "JPCERT/CC 注意喚起",
+        "url": "https://www.jpcert.or.jp/at/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-16T22:05:35.319Z",
+        "evidence_urls": [
+          "https://www.jpcert.or.jp/at/2026.html",
+          "https://www.jpcert.or.jp/at/2026/at260039.html"
+        ],
+        "notes": "2026年一覧と.NET Framework注意喚起を確認。12月14〜15日の追記は期間内の新規事象に混ぜず、12月11日までの情報とMicrosoft原典を照合。"
+      },
+      {
+        "source_id": "jpcert_weekly",
+        "name": "JPCERT/CC Weekly Report",
+        "url": "https://www.jpcert.or.jp/wr/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-16T22:05:35.319Z",
+        "evidence_urls": [
+          "https://www.jpcert.or.jp/wr/",
+          "https://www.jpcert.or.jp/wr/2026/wr261216.html"
+        ],
+        "notes": "一覧と12月16日号を原典発見に利用。号自体は期間外なので、各原典の12月7〜13日の公開・重要更新を別に確認。"
+      },
+      {
+        "source_id": "ipa",
+        "name": "IPA 情報セキュリティ",
+        "url": "https://www.ipa.go.jp/security/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-16T22:05:35.319Z",
+        "evidence_urls": [
+          "https://www.ipa.go.jp/security/",
+          "https://www.ipa.go.jp/security/security-alert/2026/1209-ms.html"
+        ],
+        "notes": "入口と期間検索で12月9日・11日のMicrosoft注意喚起、AIセキュリティ短信を発見。短信本文は未読。全公表物の確認ではない。"
+      },
+      {
+        "source_id": "jvn",
+        "name": "JVN",
+        "url": "https://jvn.jp/",
+        "status": "checked_no_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-16T22:05:35.319Z",
+        "evidence_urls": [
+          "https://jvn.jp/",
+          "https://jvndb.jvn.jp/search/index.php"
+        ],
+        "notes": "新着を確認したが一覧は12月14日以降が中心。iPediaの期間・CVSS検索は取得できず、JVN由来の対象週の全件確認は未完了。"
+      },
+      {
+        "source_id": "nvd",
+        "name": "NIST National Vulnerability Database",
+        "url": "https://nvd.nist.gov/vuln/search",
+        "status": "access_failed",
+        "method": "web_page",
+        "checked_at": "2026-12-16T22:05:35.319Z",
+        "evidence_urls": [
+          "https://nvd.nist.gov/vuln/search"
+        ],
+        "notes": "検索入口は可読行がなく、期間指定のv3 Critical、v4 Critical、v2 High/更新期間一覧も取得失敗。全版・全評価元・全ページの9.0以上確認は未完了。CNA原典で個別に補足。"
+      },
+      {
+        "source_id": "cisa_kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "status": "access_failed",
+        "method": "web_page",
+        "checked_at": "2026-12-16T22:05:35.319Z",
+        "evidence_urls": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+        ],
+        "notes": "カタログとJSONフィードを取得できず。CVE Program内のCISA ADPで個別の悪用状態・追加日を確認したが全追加・全変更は網羅していない。"
+      },
+      {
+        "source_id": "cisa_advisories",
+        "name": "CISA Cybersecurity Advisories",
+        "url": "https://www.cisa.gov/news-events/cybersecurity-advisories",
+        "status": "not_checked",
+        "method": "not_attempted",
+        "checked_at": null,
+        "evidence_urls": [],
+        "notes": "本回のrotationでは未着手。同じtierの他情報源を確認した。"
+      },
+      {
+        "source_id": "ncsc",
+        "name": "UK NCSC",
+        "url": "https://www.ncsc.gov.uk/",
+        "status": "not_checked",
+        "method": "not_attempted",
+        "checked_at": null,
+        "evidence_urls": [],
+        "notes": "本回のrotationでは未着手。同じtierの他情報源を確認した。"
+      },
+      {
+        "source_id": "sans",
+        "name": "SANS NewsBites",
+        "url": "https://www.sans.org/newsletters/newsbites",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-16T22:05:35.319Z",
+        "evidence_urls": [
+          "https://www.sans.org/newsletters/newsbites/xxviii-90",
+          "https://www.sans.org/newsletters/newsbites/xxviii-91"
+        ],
+        "notes": "12月8日・11日号を確認。11日号のIIS、Fortinet、Cisco、Fortraを中心に原典へ追跡。全ニュースの原典を読んだわけではない。"
+      },
+      {
+        "source_id": "tldrsec",
+        "name": "tl;dr sec",
+        "url": "https://tldrsec.com/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-16T22:05:35.319Z",
+        "evidence_urls": [
+          "https://tldrsec.com/p/tldr-sec-357",
+          "https://securitylabs.datadoghq.com/articles/introducing-mitigeddon/"
+        ],
+        "notes": "12月10日#357本文を確認しパッチ作業手順と公式リポジトリへ追跡。Mitigeddonは原典11月23日で期間内の重要更新を確認できず非採用。"
+      },
+      {
+        "source_id": "bleeping",
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/",
+        "status": "search_only",
+        "method": "web_search",
+        "checked_at": "2026-12-16T22:05:35.319Z",
+        "evidence_urls": [
+          "https://www.bleepingcomputer.com/",
+          "https://www.cobaltstrike.com/blog/cobalt-strike-4131-and-license-reissuance"
+        ],
+        "notes": "入口は期間外の記事が中心。期間検索でFortraの12月8日記事等を発見し公式通知へ追跡。媒体内の対象週全記事は走査していない。"
+      },
+      {
+        "source_id": "thehackernews",
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/",
+        "status": "checked_no_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-16T22:05:35.319Z",
+        "evidence_urls": [
+          "https://thehackernews.com/"
+        ],
+        "notes": "入口は12月16日の新着が中心。期間検索で発見した話題は公式発表で確認し、対象週の同媒体記事本文を独立した注目度の根拠にしていない。"
+      },
+      {
+        "source_id": "securityweek",
+        "name": "SecurityWeek",
+        "url": "https://www.securityweek.com/",
+        "status": "not_checked",
+        "method": "not_attempted",
+        "checked_at": null,
+        "evidence_urls": [],
+        "notes": "本回のrotationでは未着手。同じtierの他情報源を確認した。"
+      },
+      {
+        "source_id": "itmedia_security",
+        "name": "ITmedia エンタープライズ セキュリティ",
+        "url": "https://www.itmedia.co.jp/enterprise/subtop/security/",
+        "status": "checked_no_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-16T22:05:35.319Z",
+        "evidence_urls": [
+          "https://www.itmedia.co.jp/enterprise/subtop/security/"
+        ],
+        "notes": "入口・ランキングと期間検索を確認。ランキングに出た期間後の記事を対象週として採用しない。個別原典に至らない候補は非採用。"
+      },
+      {
+        "source_id": "msrc",
+        "name": "Microsoft Security Response Center",
+        "url": "https://msrc.microsoft.com/blog/",
+        "status": "not_checked",
+        "method": "not_attempted",
+        "checked_at": null,
+        "evidence_urls": [],
+        "notes": "本回のrotationでは未着手。同じtierの他情報源を確認した。"
+      },
+      {
+        "source_id": "aws_security",
+        "name": "AWS Security Blog",
+        "url": "https://aws.amazon.com/blogs/security/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-16T22:05:35.319Z",
+        "evidence_urls": [
+          "https://aws.amazon.com/blogs/security/",
+          "https://aws.amazon.com/blogs/security/using-ml-kem-keys-in-aws-kms-to-replace-rsa-encryption/"
+        ],
+        "notes": "12月7日のKMS ML-KEM実装ガイドを本文確認。12月8日Organizations OTP、12月10日Security Architect Agentは一覧で発見したが詳細精査未完了のため非採用。"
+      },
+      {
+        "source_id": "google_security",
+        "name": "Google Security Blog",
+        "url": "https://blog.google/security/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-16T22:05:35.319Z",
+        "evidence_urls": [
+          "https://blog.google/security/",
+          "https://docs.cloud.google.com/support/bulletins"
+        ],
+        "notes": "Security入口は索引本文が限定的。公式ドメイン検索からCloud公式bulletinの12月7日GCP-2026-092を確認。10月1日修正済み・利用者作業不要とし、今回の優先記事には採用しない。12月16日の新モデル発表は期間外。"
+      },
+      {
+        "source_id": "projectzero",
+        "name": "Google Project Zero",
+        "url": "https://projectzero.google/",
+        "status": "not_checked",
+        "method": "not_attempted",
+        "checked_at": null,
+        "evidence_urls": [],
+        "notes": "本回のrotationでは未着手。同じtierの他情報源を確認した。"
+      },
+      {
+        "source_id": "jpcert_eyes",
+        "name": "JPCERT/CC Eyes",
+        "url": "https://blogs.jpcert.or.jp/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-16T22:05:35.319Z",
+        "evidence_urls": [
+          "https://blogs.jpcert.or.jp/ja/",
+          "https://blogs.jpcert.or.jp/ja/2026/12/ai_resource_hijacking.html",
+          "https://blogs.jpcert.or.jp/ja/2026/12/midterm_report_aof_attacks.html"
+        ],
+        "notes": "日本語一覧から12月10日のAIリソース悪用・攻撃インフラ分析を本文確認。12月14日のNemesIIS事例は対象期間外として採用しない。"
+      },
+      {
+        "source_id": "usenix",
+        "name": "USENIX",
+        "url": "https://www.usenix.org/",
+        "status": "not_checked",
+        "method": "not_attempted",
+        "checked_at": null,
+        "evidence_urls": [],
+        "notes": "本回のrotationでは未着手。同じtierの他情報源を確認した。"
+      },
+      {
+        "source_id": "schneier",
+        "name": "Schneier on Security",
+        "url": "https://www.schneier.com/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-16T22:05:35.319Z",
+        "evidence_urls": [
+          "https://www.schneier.com/",
+          "https://www.schneier.com/blog/archives/2026/12/ais-cryptography-breakthroughs-present-a-danger-and-an-opportunity.html"
+        ],
+        "notes": "本人ブログ一覧と12月9日の暗号・AIの論考を確認。意見・推測を確定した暗号破綻として再掲しない。"
+      },
+      {
+        "source_id": "troyhunt",
+        "name": "Troy Hunt",
+        "url": "https://www.troyhunt.com/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-16T22:05:35.319Z",
+        "evidence_urls": [
+          "https://www.troyhunt.com/weekly-update-533/"
+        ],
+        "notes": "本人一覧と12月8日Weekly Update 533本文を確認。LifeStanceについて動画内容・事案原典は未確認のため独立記事にしていない。"
+      },
+      {
+        "source_id": "miessler",
+        "name": "Daniel Miessler",
+        "url": "https://danielmiessler.com/",
+        "status": "not_checked",
+        "method": "not_attempted",
+        "checked_at": null,
+        "evidence_urls": [],
+        "notes": "本回のrotationでは未着手。同じtierの他情報源を確認した。"
+      },
+      {
+        "source_id": "github_advisories",
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories",
+        "status": "search_only",
+        "method": "web_search",
+        "checked_at": "2026-12-16T22:05:35.319Z",
+        "evidence_urls": [
+          "https://github.com/advisories",
+          "https://github.com/advisories?q=published%3A2026-12-07..2026-12-13+severity%3Acritical",
+          "https://github.com/advisories?q=updated%3A2026-12-07..2026-12-13+severity%3Acritical"
+        ],
+        "notes": "入口と公式ドメイン検索を確認したが、期間別published/updated Critical一覧はいずれも取得不能。qとqueryパラメータの両入口を試みた。全版・全ページの9.0以上走査は未完了。"
+      },
+      {
+        "source_id": "github_tools",
+        "name": "GitHub",
+        "url": "https://github.com/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-16T22:05:35.319Z",
+        "evidence_urls": [
+          "https://github.com/trailofbits/skills"
+        ],
+        "notes": "Trail of Bitsの公式リポジトリでpatching-bugs等の公開を確認。個別ディレクトリは取得失敗。コード・ツール・検証プログラムの導入や実行はしていない。"
+      },
+      {
+        "source_id": "openai_security",
+        "name": "OpenAI News（Security・Research・Safety）",
+        "url": "https://openai.com/news/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-16T22:05:35.319Z",
+        "evidence_urls": [
+          "https://openai.com/news/",
+          "https://openai.com/index/vulnerability-response-with-ai/"
+        ],
+        "notes": "Newsと公式ドメイン補足検索から12月8日の脆弱性共同対応の原典を確認し、NemesIIS記事へ統合。12月15日の別研究は期間外として除外。"
+      },
+      {
+        "source_id": "anthropic_news",
+        "name": "Anthropic News",
+        "url": "https://www.anthropic.com/news",
+        "status": "checked_no_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-16T22:05:35.319Z",
+        "evidence_urls": [
+          "https://www.anthropic.com/news"
+        ],
+        "notes": "News一覧と公式ドメイン補足検索を確認。12月5日の共同声明は期間外。12月10日の一般的なリスク評価更新を単独のITセキュリティ記事としては採用しない。全ポリシー改訂履歴は未確認。"
+      },
+      {
+        "source_id": "anthropic_research",
+        "name": "Anthropic Research",
+        "url": "https://www.anthropic.com/research",
+        "status": "checked_no_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-16T22:05:35.319Z",
+        "evidence_urls": [
+          "https://www.anthropic.com/research"
+        ],
+        "notes": "Researchの期間内カードと公式補足検索を確認。政治経済・天文学・社会科学等をITセキュリティ記事に含めない。全研究・全更新の確認ではない。"
+      }
+    ],
+    "searches": [
+      {
+        "topic": "vulnerability",
+        "language": "ja",
+        "query": "セキュリティ 脆弱性 悪用 注意喚起 2026-12-07 2026-12-13",
+        "searched_at": "2026-12-16T21:56:27.532Z",
+        "reviewed_urls": [
+          "https://cert.europa.eu/publications/security-advisories/2026-023/",
+          "https://httpd.apache.org/security/vulnerabilities_24.html"
+        ],
+        "notes": "対象期間の発見検索。公開日は原典で確認する。 閲覧URLは同テーマの日英検索と後続の絞り込み・原典追跡を合わせた閲覧先。クエリ単独の検索結果全件を示すものではない。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "en",
+        "query": "security vulnerability actively exploited advisory 2026-12-07 2026-12-13",
+        "searched_at": "2026-12-16T21:56:27.532Z",
+        "reviewed_urls": [
+          "https://cert.europa.eu/publications/security-advisories/2026-023/",
+          "https://httpd.apache.org/security/vulnerabilities_24.html"
+        ],
+        "notes": "対象期間の発見検索。公開日は原典で確認する。 閲覧URLは同テーマの日英検索と後続の絞り込み・原典追跡を合わせた閲覧先。クエリ単独の検索結果全件を示すものではない。"
+      },
+      {
+        "topic": "incident",
+        "language": "ja",
+        "query": "サイバー攻撃 情報漏えい 調査報告 2026-12-07 2026-12-13",
+        "searched_at": "2026-12-16T21:56:27.532Z",
+        "reviewed_urls": [
+          "https://corp.zozo.com/information/20261209-08200122/",
+          "https://status.fortra.com/incidents/563daeea-043f-4ecb-9a16-f1dd19c77974"
+        ],
+        "notes": "対象期間の発見検索。公開日は原典で確認する。 閲覧URLは同テーマの日英検索と後続の絞り込み・原典追跡を合わせた閲覧先。クエリ単独の検索結果全件を示すものではない。"
+      },
+      {
+        "topic": "incident",
+        "language": "en",
+        "query": "cyberattack data breach incident investigation 2026-12-07 2026-12-13",
+        "searched_at": "2026-12-16T21:56:27.532Z",
+        "reviewed_urls": [
+          "https://corp.zozo.com/information/20261209-08200122/",
+          "https://status.fortra.com/incidents/563daeea-043f-4ecb-9a16-f1dd19c77974"
+        ],
+        "notes": "対象期間の発見検索。公開日は原典で確認する。 閲覧URLは同テーマの日英検索と後続の絞り込み・原典追跡を合わせた閲覧先。クエリ単独の検索結果全件を示すものではない。"
+      },
+      {
+        "topic": "defense",
+        "language": "ja",
+        "query": "セキュリティ 脆弱性 対策 修正 緩和策 検知 インシデント対応 復旧 ガイド 2026-12-07 2026-12-13",
+        "searched_at": "2026-12-16T21:56:27.532Z",
+        "reviewed_urls": [
+          "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+          "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/"
+        ],
+        "notes": "対象期間の発見検索。公開日は原典で確認する。 閲覧URLは同テーマの日英検索と後続の絞り込み・原典追跡を合わせた閲覧先。クエリ単独の検索結果全件を示すものではない。"
+      },
+      {
+        "topic": "defense",
+        "language": "en",
+        "query": "security vulnerability remediation mitigation patch detection incident response recovery guidance 2026-12-07 2026-12-13",
+        "searched_at": "2026-12-16T21:56:27.532Z",
+        "reviewed_urls": [
+          "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+          "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/"
+        ],
+        "notes": "対象期間の発見検索。公開日は原典で確認する。 閲覧URLは同テーマの日英検索と後続の絞り込み・原典追跡を合わせた閲覧先。クエリ単独の検索結果全件を示すものではない。"
+      },
+      {
+        "topic": "research_tools",
+        "language": "ja",
+        "query": "セキュリティ 研究 発表 ツール 2026-12-07 2026-12-13",
+        "searched_at": "2026-12-16T21:56:27.532Z",
+        "reviewed_urls": [
+          "https://tldrsec.com/p/tldr-sec-357",
+          "https://github.com/trailofbits/skills"
+        ],
+        "notes": "対象期間の発見検索。公開日は原典で確認する。 閲覧URLは同テーマの日英検索と後続の絞り込み・原典追跡を合わせた閲覧先。クエリ単独の検索結果全件を示すものではない。"
+      },
+      {
+        "topic": "research_tools",
+        "language": "en",
+        "query": "security research paper open source tool released 2026-12-07 2026-12-13",
+        "searched_at": "2026-12-16T21:56:27.532Z",
+        "reviewed_urls": [
+          "https://tldrsec.com/p/tldr-sec-357",
+          "https://github.com/trailofbits/skills"
+        ],
+        "notes": "対象期間の発見検索。公開日は原典で確認する。 閲覧URLは同テーマの日英検索と後続の絞り込み・原典追跡を合わせた閲覧先。クエリ単独の検索結果全件を示すものではない。"
+      },
+      {
+        "topic": "policy",
+        "language": "ja",
+        "query": "サイバーセキュリティ 政策 標準 ガイドライン 2026-12-07 2026-12-13",
+        "searched_at": "2026-12-16T21:56:27.532Z",
+        "reviewed_urls": [
+          "https://www.schneier.com/blog/archives/2026/12/ais-cryptography-breakthroughs-present-a-danger-and-an-opportunity.html"
+        ],
+        "notes": "対象期間の発見検索。公開日は原典で確認する。 閲覧URLは同テーマの日英検索と後続の絞り込み・原典追跡を合わせた閲覧先。クエリ単独の検索結果全件を示すものではない。"
+      },
+      {
+        "topic": "policy",
+        "language": "en",
+        "query": "cybersecurity policy standard guidance 2026-12-07 2026-12-13",
+        "searched_at": "2026-12-16T21:56:27.532Z",
+        "reviewed_urls": [
+          "https://www.schneier.com/blog/archives/2026/12/ais-cryptography-breakthroughs-present-a-danger-and-an-opportunity.html"
+        ],
+        "notes": "対象期間の発見検索。公開日は原典で確認する。 閲覧URLは同テーマの日英検索と後続の絞り込み・原典追跡を合わせた閲覧先。クエリ単独の検索結果全件を示すものではない。"
+      },
+      {
+        "topic": "expert_views",
+        "language": "ja",
+        "query": "セキュリティ 研究者 見解 講演 2026-12-07 2026-12-13",
+        "searched_at": "2026-12-16T21:56:27.532Z",
+        "reviewed_urls": [
+          "https://www.schneier.com/blog/archives/2026/12/ais-cryptography-breakthroughs-present-a-danger-and-an-opportunity.html",
+          "https://www.troyhunt.com/weekly-update-533/"
+        ],
+        "notes": "対象期間の発見検索。公開日は原典で確認する。 閲覧URLは同テーマの日英検索と後続の絞り込み・原典追跡を合わせた閲覧先。クエリ単独の検索結果全件を示すものではない。"
+      },
+      {
+        "topic": "expert_views",
+        "language": "en",
+        "query": "cybersecurity researcher analysis talk opinion 2026-12-07 2026-12-13",
+        "searched_at": "2026-12-16T21:56:27.532Z",
+        "reviewed_urls": [
+          "https://www.schneier.com/blog/archives/2026/12/ais-cryptography-breakthroughs-present-a-danger-and-an-opportunity.html",
+          "https://www.troyhunt.com/weekly-update-533/"
+        ],
+        "notes": "対象期間の発見検索。公開日は原典で確認する。 閲覧URLは同テーマの日英検索と後続の絞り込み・原典追跡を合わせた閲覧先。クエリ単独の検索結果全件を示すものではない。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:openai.com security cybersecurity coordinated vulnerabilities December 7 13 2026",
+        "searched_at": "2026-12-16T21:57:00.662Z",
+        "reviewed_urls": [
+          "https://openai.com/index/vulnerability-response-with-ai/"
+        ],
+        "notes": "公式発信・公開投稿の補足。本文と公表日時を追跡確認する。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:anthropic.com cybersecurity cryptography safeguards December 7 13 2026",
+        "searched_at": "2026-12-16T21:57:00.663Z",
+        "reviewed_urls": [
+          "https://www.anthropic.com/news",
+          "https://www.anthropic.com/research"
+        ],
+        "notes": "公式発信・公開投稿の補足。本文と公表日時を追跡確認する。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:blog.google OR site:cloud.google.com security AI December 7 13 2026",
+        "searched_at": "2026-12-16T21:57:00.663Z",
+        "reviewed_urls": [
+          "https://docs.cloud.google.com/support/bulletins"
+        ],
+        "notes": "公式発信・公開投稿の補足。本文と公表日時を追跡確認する。"
+      },
+      {
+        "topic": "x",
+        "language": "en",
+        "query": "site:x.com cybersecurity NemesIIS December 2026",
+        "searched_at": "2026-12-16T21:57:00.663Z",
+        "reviewed_urls": [],
+        "notes": "公式発信・公開投稿の補足。本文と公表日時を追跡確認する。"
+      },
+      {
+        "topic": "incident",
+        "language": "ja",
+        "query": "ZOZO 1524万人 KARTE 2026年12月 公式",
+        "searched_at": "2026-12-16T21:57:45.094Z",
+        "reviewed_urls": [
+          "https://corp.zozo.com/information/20261209-08200122/"
+        ],
+        "notes": "期間内候補の公式通知・影響の確認。"
+      },
+      {
+        "topic": "incident",
+        "language": "ja",
+        "query": "パル 960万件 不正アクセス 2026年12月 公式",
+        "searched_at": "2026-12-16T21:57:45.094Z",
+        "reviewed_urls": [
+          "https://www.palcloset.jp/display/article/detail/?acd=261208all_001&b=&cpvcd=sex-type%7C000"
+        ],
+        "notes": "期間内候補の公式通知・影響の確認。"
+      },
+      {
+        "topic": "incident",
+        "language": "en",
+        "query": "Fortra Cobalt Strike security incident December 2026 official",
+        "searched_at": "2026-12-16T21:57:45.094Z",
+        "reviewed_urls": [
+          "https://www.cobaltstrike.com/blog/cobalt-strike-4131-and-license-reissuance",
+          "https://status.fortra.com/incidents/563daeea-043f-4ecb-9a16-f1dd19c77974"
+        ],
+        "notes": "期間内候補の公式通知・影響の確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:anthropic.com cryptography safeguards December 8 2026",
+        "searched_at": "2026-12-16T21:57:45.094Z",
+        "reviewed_urls": [
+          "https://www.anthropic.com/news",
+          "https://www.anthropic.com/research"
+        ],
+        "notes": "期間内候補の公式通知・影響の確認。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "en",
+        "query": "CVE-2026-145717 F5 advisory December 2026",
+        "searched_at": "2026-12-16T21:58:44.831Z",
+        "reviewed_urls": [
+          "https://cert.europa.eu/publications/security-advisories/2026-025/"
+        ],
+        "notes": "CVSS高値候補と期間内公式発信の補足。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "en",
+        "query": "CVE-2026-137827 CVSS Apache 2026",
+        "searched_at": "2026-12-16T21:58:44.831Z",
+        "reviewed_urls": [
+          "https://access.redhat.com/security/cve/cve-2026-137827"
+        ],
+        "notes": "CVSS高値候補と期間内公式発信の補足。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:anthropic.com \"cryptography\" \"December 8\"",
+        "searched_at": "2026-12-16T21:58:44.831Z",
+        "reviewed_urls": [
+          "https://www.anthropic.com/news",
+          "https://www.anthropic.com/research"
+        ],
+        "notes": "CVSS高値候補と期間内公式発信の補足。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:github.com/advisories \"Critical\" \"Dec 9, 2026\"",
+        "searched_at": "2026-12-16T21:58:44.831Z",
+        "reviewed_urls": [],
+        "notes": "CVSS高値候補と期間内公式発信の補足。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "security vulnerability remediation mitigation patch detection incident response recovery guidance December 7 13 2026",
+        "searched_at": "2026-12-16T21:59:32.268Z",
+        "reviewed_urls": [],
+        "notes": "日英広域検索を補う期間内情報の照合。"
+      },
+      {
+        "topic": "policy",
+        "language": "en",
+        "query": "cybersecurity policy standard guidance December 7 13 2026 ENISA",
+        "searched_at": "2026-12-16T21:59:32.268Z",
+        "reviewed_urls": [],
+        "notes": "日英広域検索を補う期間内情報の照合。"
+      },
+      {
+        "topic": "incident",
+        "language": "en",
+        "query": "cyberattack data breach incident investigation December 7 13 2026 Fortra",
+        "searched_at": "2026-12-16T21:59:32.268Z",
+        "reviewed_urls": [
+          "https://www.cobaltstrike.com/blog/cobalt-strike-4131-and-license-reissuance",
+          "https://status.fortra.com/incidents/563daeea-043f-4ecb-9a16-f1dd19c77974"
+        ],
+        "notes": "日英広域検索を補う期間内情報の照合。"
+      },
+      {
+        "topic": "expert_views",
+        "language": "en",
+        "query": "cybersecurity researcher analysis opinion December 7 13 2026 Schneier",
+        "searched_at": "2026-12-16T21:59:32.268Z",
+        "reviewed_urls": [],
+        "notes": "日英広域検索を補う期間内情報の照合。"
+      }
+    ],
+    "limitations": [
+      "NVD、JVN iPedia、GitHub Advisory Databaseの対象期間別・CVSS条件付き一覧を取得できず、CVSS 2.0/3.0/3.1/4.0の全評価元・全ページについて9.0以上の新規・重要更新候補の網羅確認は未完了。採用候補は個別CNA・ベンダー・公的勧告で照合した。",
+      "CISA KEVカタログとJSONフィードは取得できず、CVE ProgramのCISA ADPによる個別追加日・悪用評価で補足。期間内の全追加・変更履歴の確認はできていない。",
+      "MSRCの製品別ページ、FortiGuardの専用告知、MyF5の技術本文などは取得できず。Microsoft公式ガイド、CNA、公的機関の勧告で補い、個別ビルドや細かな調査手順の未確認を記事に明記した。",
+      "対象週に初公開された資料の一部は取得時に12月14〜16日更新済み。期間後のワーム・新規被害・追加製品を対象週の新規事象とは扱わないが、CNAや対処説明の初版との差分をすべて復元できたわけではない。",
+      "日付のみの公開情報やタイムゾーン不明の投稿時刻はpublished_at=nullとし、period_basisと出典notesに実際の日付を残した。検索のクロール日は公開日と扱っていない。",
+      "公開X検索は行ったが、期間内で本人・原文・日時を確認した投稿や信頼できる反応数を掲載根拠として確保していない。X全体の網羅性や投稿の不存在は主張しない。",
+      "固定情報源は閲覧できた一覧と検索の範囲。IPA短信、AWSの一部発表、Troy Hunt動画、その他多数の月例修正について原典の詳細確認は未完了。記事数のために未確認候補や期間外の再紹介を採用していない。",
+      "企業の被害調査・研究効果・移行手順は公開資料の読解に基づく。独立した侵害調査、ツール実行、利用者環境への対策適用は行っていない。"
+    ]
+  },
+  "validation": {
+    "editorial_review": "completed",
+    "notes": [
+      "調査開始時のmain先頭SHAに固定し、必須4仕様ファイルを当該実行で全文取得・読解した。架空サンプルのニュース・数値・SHAを使用していない。",
+      "AIによる編集上の確認。人間の監修を意味しない。JSON項目、記事ID、出典IDと各参照、期間、URLを資料と目視で照合した。",
+      "ITセキュリティを対象の必須条件とし、理由はimportance/attentionのみ。固定の件数目標を置かず、同一CVE・共同調査・関連する同一分析の水増しを避けた。",
+      "ピックアップは悪用の確認、未修正・別途更新への対処の緊急性、集中管理基盤への影響を比較しa001・a002・a003とした。",
+      "初公開日、重要更新日、事故の発覚日を区別。日付のみの時刻・不明なタイムゾーンを補完せず、期間後の更新は対象週の事象に混ぜない。",
+      "企業の自己評価、研究上の効果、専門家の見解、編集部の提案、未確認事項を区別した。",
+      "テスト・検証プログラムを作成・実行していない。紹介ツールや外部記事内のコマンドを実行せず、利用者環境への変更もしていない。",
+      "保存後は保存先コミットに固定した対象ファイルを読み戻し、送信したUTF-8文字列と照合する。保存先コミットSHAは自己参照を避け本JSONに埋め込まない。"
+    ]
+  }
+}
