@@ -1,16 +1,16 @@
 {
   "schema_version": "3.0.0",
-  "policy_version": "1.3.0",
+  "policy_version": "1.4.0",
   "sources_version": "1.2.0",
   "is_example": true,
-  "report_id": "security-weekly-2026-10-19",
+  "report_id": "security-weekly-2026-10-22",
   "title": "表示用サンプル：実際のニュースではありません",
   "period": {
-    "start": "2026-10-19T00:00:00+09:00",
-    "end_exclusive": "2026-10-26T00:00:00+09:00",
+    "start": "2026-10-22T00:00:00+09:00",
+    "end_exclusive": "2026-10-29T00:00:00+09:00",
     "timezone": "Asia/Tokyo"
   },
-  "generated_at": "2026-10-26T07:30:00+09:00",
+  "generated_at": "2026-10-29T07:30:00+09:00",
   "status": "partial",
   "spec": {
     "repository": "ryuya-matsubara/security-weekly",
@@ -69,7 +69,7 @@
       },
       "speakers": [],
       "medium": "公式アドバイザリ（架空）",
-      "published_at": "2026-10-21T10:00:00+09:00",
+      "published_at": "2026-10-24T10:00:00+09:00",
       "updated_at": null,
       "event_date": null,
       "period_basis": "架空例では公開日時が対象期間内という設定。",
@@ -93,9 +93,9 @@
           "publisher": "架空のサンプル組織",
           "author": "架空の執筆者",
           "role": "primary",
-          "published_at": "2026-10-21T10:00:00+09:00",
+          "published_at": "2026-10-24T10:00:00+09:00",
           "updated_at": null,
-          "accessed_at": "2026-10-26T07:00:00+09:00",
+          "accessed_at": "2026-10-29T07:00:00+09:00",
           "read_status": "page_read",
           "notes": "表示用の架空データ。実際に取得した資料ではない。"
         }
@@ -129,7 +129,7 @@
       },
       "speakers": [],
       "medium": "研究ブログ（架空）",
-      "published_at": "2026-10-21T10:00:00+09:00",
+      "published_at": "2026-10-24T10:00:00+09:00",
       "updated_at": null,
       "event_date": null,
       "period_basis": "架空例では発表日時が対象期間内という設定。",
@@ -153,9 +153,9 @@
           "publisher": "架空のサンプル組織",
           "author": "架空の執筆者",
           "role": "paper",
-          "published_at": "2026-10-21T10:00:00+09:00",
+          "published_at": "2026-10-24T10:00:00+09:00",
           "updated_at": null,
-          "accessed_at": "2026-10-26T07:00:00+09:00",
+          "accessed_at": "2026-10-29T07:00:00+09:00",
           "read_status": "page_read",
           "notes": "表示用の架空データ。実際に取得した資料ではない。"
         },
@@ -166,9 +166,9 @@
           "publisher": "架空の専門ニュースレター",
           "author": "架空の編集者",
           "role": "analysis",
-          "published_at": "2026-10-21T10:00:00+09:00",
+          "published_at": "2026-10-24T10:00:00+09:00",
           "updated_at": null,
-          "accessed_at": "2026-10-26T07:00:00+09:00",
+          "accessed_at": "2026-10-29T07:00:00+09:00",
           "read_status": "page_read",
           "notes": "注目度の判断理由の形式を示す架空資料。実際に取得したものではない。"
         }
