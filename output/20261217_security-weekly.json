@@ -1,0 +1,2417 @@
+{
+  "schema_version": "3.0.0",
+  "policy_version": "1.4.0",
+  "sources_version": "1.2.0",
+  "is_example": false,
+  "report_id": "security-weekly-2026-12-17",
+  "title": "セキュリティ週報 2026年12月17日〜23日",
+  "period": {
+    "start": "2026-12-17T00:00:00+09:00",
+    "end_exclusive": "2026-12-24T00:00:00+09:00",
+    "timezone": "Asia/Tokyo"
+  },
+  "generated_at": "2026-12-23T22:07:48Z",
+  "status": "partial",
+  "spec": {
+    "repository": "ryuya-matsubara/security-weekly",
+    "branch": "main",
+    "commit_sha": "aef5e77842b616583719a0bac258b0fc3d8139d5",
+    "files": [
+      {
+        "path": "spec/research-policy.md",
+        "blob_sha": "ec8df6826780a746ba6be6df026280348b571c50"
+      },
+      {
+        "path": "spec/sources.json",
+        "blob_sha": "3701f7461cf83a372f24b83ed5e7dd2bf12170c2"
+      },
+      {
+        "path": "spec/report.schema.json",
+        "blob_sha": "7bd3a0a1ed3e2afcc498de2d988c3dca1c972bae"
+      },
+      {
+        "path": "spec/sample-report.json",
+        "blob_sha": "c15d7fa55ca7ab386675f690d54567d0e698ea3b"
+      }
+    ]
+  },
+  "summary": "今週はCisco ASA/FTD、Barracuda ESG、ServiceNow AI Platformで悪用が確認され、修正と侵害調査の緊急度が高い。Movable Type、Node.js、PHP、日立Replication Manager、MongoDB Ops Managerでも重大な脆弱性が発表された。AnthropicのOSS Scanner成果、OpenAIの限定提供サイバー特化モデル、Google DeepMindの実行時監視、AWSのAI攻撃防御ガイドも掲載。国内の漏えい調査続報と年末年始の備えを含む計15件。一部の脆弱性一覧・KEV・個別資料が取得できず網羅性は保証しない。",
+  "top_article_ids": [
+    "a001",
+    "a002",
+    "a003"
+  ],
+  "articles": [
+    {
+      "id": "a001",
+      "headline": "Cisco ASA・FTDのVPNに認証不要のroot権限コード実行、悪用確認",
+      "category": "vulnerability",
+      "tags": [
+        "VPN",
+        "ファイアウォール",
+        "悪用"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "CiscoのVPN用Webサーバーでヒープバッファーオーバーフローが悪用されていたことが判明。設定によって認証なしで機器を完全に制御され得る。修正は9月から提供されており、未適用機器の早急な更新が必要。",
+      "details": "CVE-2026-131524はCisco評価のCVSS v3.1基本値10.0。VPN Webサーバーで外部から受け取るデータの処理に不備があり、認証なしで装置を停止させたりroot権限でコードを実行したりできる。Cisco PSIRTは11月に悪用を把握。12月16日16:00 GMT（日本時間17日01:00）に技術情報が公開され、CERT-EUも17日に警告した。SSL VPNまたはクライアントサービスを有効にしたIKEv2リモートアクセスVPN等の構成が対象。修正済みリリースは9月のセキュリティ強化告知に記載されている。回避策はない。FMCは対象外。",
+      "implications": [
+        "インターネット公開のVPN装置を優先しCisco Software Checkerで稼働版に対応する修正版を確認する。",
+        "修正の適用状況に加え、過去の侵害の痕跡も調査する。"
+      ],
+      "uncertainties": [
+        "個別組織の侵害規模、各稼働版に対応する具体的な修正版は未確認。"
+      ],
+      "author": {
+        "name": "Cisco",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "公式アドバイザリ",
+      "published_at": "2026-12-17T01:00:00+09:00",
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "Ciscoの公開時刻は日本時間12月17日01:00。CERT-EUが12月17日に新規注意喚起。",
+      "update_note": null,
+      "cve_ids": [
+        "CVE-2026-131524"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "CiscoのCVSS v3.1基本値10.0に加え、実際の悪用が確認され、認証なしで外部公開VPN装置のroot権限を得られる可能性がある。回避策がなく、境界機器への侵入防止には修正の早期適用が重要。",
+          "source_ids": [
+            "s1",
+            "s2"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Cisco ASA and FTD VPN Web Server Remote Code Execution Vulnerability",
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+          "publisher": "Cisco",
+          "author": null,
+          "role": "primary",
+          "published_at": "2026-12-16T16:00:00Z",
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月16日16:00 GMT。Cisco公式ページの本文を読み、同ページ記載の正規URLを採用。"
+        },
+        {
+          "id": "s2",
+          "title": "Critical Vulnerability in Cisco ASA and FTD",
+          "url": "https://cert.europa.eu/publications/security-advisories/2026-028",
+          "publisher": "CERT-EU",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月17日。"
+        }
+      ]
+    },
+    {
+      "id": "a002",
+      "headline": "Barracuda ESG、悪用済みコマンド注入の侵害指標を公開",
+      "category": "vulnerability",
+      "tags": [
+        "メールゲートウェイ",
+        "悪用",
+        "KEV"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "Barracudaのメールセキュリティ装置で認証を必要としないコマンド注入が実際に悪用された。攻撃者のroot権限取得、永続化とログ削除が確認されている。12月18日の更新で侵害指標が追加された。",
+      "details": "CVE-2026-151754はMandiant評価でCVSS v4.0基本値9.2。メール関連ログを処理するWeb機能に認証と入力処理の不備があり、Webインターフェースに到達できる攻撃者が条件を満たすとコマンドを実行できる。Barracudaは限定的な台数での悪用を報告し、修正BNSF-40690を自動配布した。9.1.x以前は修正パッチがなく9.4.0.033への更新が必要。12月17日にKEV追加、18日17時米東部標準時（日本時間19日07時）に侵害指標を追記。修正は既存の侵害を解消しない。",
+      "implications": [
+        "BNSF-40690の適用を確認し、古いファームウェアを更新する。",
+        "侵害指標を照合し、侵害が疑われる場合はメーカーに相談して調査・復旧を進める。"
+      ],
+      "uncertainties": [
+        "全被害台数、攻撃主体、装置ごとの侵害状況は未確認。"
+      ],
+      "author": {
+        "name": "Barracuda Networks",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "公式アドバイザリ",
+      "published_at": "2026-12-16T19:30:00.509Z",
+      "updated_at": "2026-12-19T07:00:00+09:00",
+      "event_date": null,
+      "period_basis": "CVE公表は日本時間17日04:30。期間内にKEV追加と侵害指標の新規公開。",
+      "update_note": "12月18日（米国時間）に侵害指標が追加され、パッチ確認だけでなく侵害調査が可能になった。",
+      "cve_ids": [
+        "CVE-2026-151754"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "MandiantのCVSS v4.0基本値9.2。ベンダーがroot取得・永続化・ログ削除を実際に確認し、KEVにも追加された。修正後も過去の侵害が残り得るため調査まで必要。",
+          "source_ids": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "metric": null
+        },
+        {
+          "type": "attention",
+          "explanation": "SANS NewsBites 12月22日号が主要記事として取り上げ、管理画面のアクセス制御や外部ログ保存の教訓を専門家が解説した。",
+          "source_ids": [
+            "s4"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Unauthenticated Command Injection Vulnerability in Barracuda ESG",
+          "url": "https://trust.barracuda.com/security/cve-2026-151754",
+          "publisher": "Barracuda Networks",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": "2026-12-19T07:00:00+09:00",
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月16日、18日更新。"
+        },
+        {
+          "id": "s2",
+          "title": "CVE-2026-151754 CNA record",
+          "url": "https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/151xxx/CVE-2026-151754.json",
+          "publisher": "Mandiant / CVE Program",
+          "author": null,
+          "role": "primary",
+          "published_at": "2026-12-16T19:30:00.509Z",
+          "updated_at": "2026-12-18T04:55:23.617Z",
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月16日 UTC。GitHub連携でCVE Programの公開レコード本文を取得。"
+        },
+        {
+          "id": "s3",
+          "title": "Barracuda security advisory AV26-1275",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/barracuda-security-advisory-av26-1275",
+          "publisher": "Canadian Centre for Cyber Security",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月17日。"
+        },
+        {
+          "id": "s4",
+          "title": "NewsBites Issue 94",
+          "url": "https://www.sans.org/newsletters/newsbites/xxviii-94",
+          "publisher": "SANS Institute",
+          "author": null,
+          "role": "analysis",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月22日。"
+        }
+      ]
+    },
+    {
+      "id": "a003",
+      "headline": "ServiceNow AI Platformのサンドボックス回避が限定的に悪用",
+      "category": "vulnerability",
+      "tags": [
+        "SaaS",
+        "RCE",
+        "KEV"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "ServiceNow AI Platformで未認証の利用者がスクリプトの隔離制限を回避してコードを実行する脆弱性が公表された。修正前の攻撃が確認され、12月22日にKEVへ追加された。",
+      "details": "CVE-2026-138442についてServiceNowのCNAレコードはCVSS v4.0基本値9.3と評価し、修正前に限定的な悪用を確認したとする。Zurich、Australia、Brazil、Yokohama系の影響版が対象。提供元ホスト型の環境にはアップデートが展開され、パートナー管理・自己ホスト型向けには修正が提供された。12月22日のCanadian Centre for Cyber Securityの更新およびCISA ADPレコードにKEV追加が記載されている。実際の更新ビルドは製品系統ごとに異なるため、サポート情報との照合が必要。",
+      "implications": [
+        "自己管理またはパートナー管理のインスタンスは、サポート窓口で適用ビルドを確認し未適用なら更新する。",
+        "ホスト型も通知・侵害調査の案内を確認する。"
+      ],
+      "uncertainties": [
+        "ServiceNowサポート告知本文は動的表示で取得できず、詳細なW46/W48の修正ビルドはCNAと公的助言の範囲まで。被害件数は不明。"
+      ],
+      "author": {
+        "name": "ServiceNow / CVE Program",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "公式アドバイザリ",
+      "published_at": "2026-12-17T19:46:43.482Z",
+      "updated_at": "2026-12-23T04:55:15.591Z",
+      "event_date": null,
+      "period_basis": "CVE公表17日UTC（18日JST）、22日KEV追加、23日ADP更新。",
+      "update_note": "12月22日のKEV追加および修正前の限定的な悪用の確認を含む。",
+      "cve_ids": [
+        "CVE-2026-138442"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "提供元CVSS v4.0基本値9.3。多数組織の業務処理に使われる基盤で認証不要のコード実行が可能で、実悪用とKEV追加が確認されたため、特に自己管理環境で更新が急がれる。",
+          "source_ids": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "CVE-2026-138442 CNA record",
+          "url": "https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/138xxx/CVE-2026-138442.json",
+          "publisher": "ServiceNow / CVE Program",
+          "author": null,
+          "role": "primary",
+          "published_at": "2026-12-17T19:46:43.482Z",
+          "updated_at": "2026-12-23T04:55:15.591Z",
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月17日 UTC。GitHub連携でCVE Programの公開レコード本文を取得。CISA ADPに12月22日のKEV追加を記録。"
+        },
+        {
+          "id": "s2",
+          "title": "ServiceNow security advisory AV26-1285",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/servicenow-security-advisory-av26-1285",
+          "publisher": "Canadian Centre for Cyber Security",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月18日、22日更新。"
+        },
+        {
+          "id": "s3",
+          "title": "Multiple Vulnerabilities in ServiceNow AI Platform",
+          "url": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-servicenow-ai-platform-could-allow-for-arbitrary-code-execution_2026-164",
+          "publisher": "CIS",
+          "author": null,
+          "role": "analysis",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月22日。"
+        },
+        {
+          "id": "s4",
+          "title": "December 2026 CVE Advisory Notification",
+          "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765",
+          "publisher": "ServiceNow",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "unavailable",
+          "notes": "資料記載の日付：12月16日（CIS資料による）。本文取得不可。CNAレコードを原典として確認。"
+        }
+      ]
+    },
+    {
+      "id": "a004",
+      "headline": "Movable Typeの複数脆弱性、Data API経由の情報取得攻撃を観測",
+      "category": "vulnerability",
+      "tags": [
+        "CMS",
+        "悪用",
+        "Web"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "シックス・アパートがMovable Typeの4件の脆弱性を修正した。認証なしで任意Perlコードを実行できる欠陥を含み、別のData APIの脆弱性では攻撃が観測された。",
+      "details": "12月22日にCVE-2026-139968（JVN CVSS v3.0 9.8、v4.0 9.3）、CVE-2026-144980（同7.5、8.7）、CVE-2026-150519、CVE-2026-154040を修正。悪用を確認したのは非表示情報取得につながる144980であり、139968の悪用は公表されていない。Movable TypeとPremiumのサポート終了版も対象。通常版の修正版は9.3.3、9.0.13、8.8.9。Premiumは9.3.3、9.0.13、2.21。クラウド版は22日に修正済みとされる。",
+      "implications": [
+        "修正版へ更新し、Data APIへの不審なアクセスを調査する。直ちに更新できない場合は公式緩和策を参照する。"
+      ],
+      "uncertainties": [
+        "攻撃の件数・情報の流出規模、他の3件の実悪用は不明。"
+      ],
+      "author": {
+        "name": "シックス・アパート",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "公式アドバイザリ",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "開発元とJVN、JPCERT/CCが12月22日公表。",
+      "update_note": null,
+      "cve_ids": [
+        "CVE-2026-139968",
+        "CVE-2026-144980",
+        "CVE-2026-150519",
+        "CVE-2026-154040"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "JVN評価では139968がCVSS v3.0 9.8/v4.0 9.3で未認証コード実行が可能。144980は評価が9未満でも開発元が実際の攻撃を観測しているため優先して対応すべき。",
+          "source_ids": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Movable Type をご利用の方へ、脆弱性対策実施のお願い",
+          "url": "https://www.sixapart.jp/press_releases/2026/12/22-1100.html",
+          "publisher": "シックス・アパート",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月22日。"
+        },
+        {
+          "id": "s2",
+          "title": "JVN#87281170",
+          "url": "https://jvn.jp/en/jp/JVN87281170/",
+          "publisher": "JVN",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月22日。"
+        },
+        {
+          "id": "s3",
+          "title": "Movable Typeにおける複数の脆弱性に関する注意喚起",
+          "url": "https://www.jpcert.or.jp/m/at/2026/at260042.html",
+          "publisher": "JPCERT/CC",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月22日。"
+        }
+      ]
+    },
+    {
+      "id": "a005",
+      "headline": "Node.js 26のJSON.parseに重大なメモリ破損、26.15.1へ更新",
+      "category": "vulnerability",
+      "tags": [
+        "Node.js",
+        "V8",
+        "RCE"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "Node.js 26に同梱されるV8のJSONパーサーでメモリ破損が発生する。細工されたJSONを処理するアプリが停止し、特定条件では外部からコードを実行され得る。Node.js 24・22は影響外。",
+      "details": "CVE-2026-143945はOpenJS FoundationのCVSS v3.0基本値9.8。開発チームは例外を捕捉してもメモリ破損を防げないと説明し、報告されたコード実行を再現した。報告された実証では解析結果をレスポンスに返す構成、特定バイナリ、リバースプロキシなしの接続が条件だったが、条件外でもサービス停止や別手法による悪用可能性は残る。26.15.1、27.0.0-alpha.0.4.0で修正。Microsoftは22日に検知・防御情報を公開したが、実環境での悪用は観測していないと述べた。",
+      "implications": [
+        "Node.js 26利用アプリを調べ更新する。try/catchやnginxのみを恒久対策としない。",
+        "Microsoftの検知・防御情報は自組織の利用製品に応じて確認する。"
+      ],
+      "uncertainties": [
+        "実環境でのコード実行攻撃の有無、別条件での悪用可能性は未確定。"
+      ],
+      "author": {
+        "name": "Node.js",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "公式アドバイザリ",
+      "published_at": "2026-12-17T18:44:42.236Z",
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "12月17日UTC公開（18日JST）、Microsoftが22日に防御情報を公開。",
+      "update_note": null,
+      "cve_ids": [
+        "CVE-2026-143945"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "OpenJS評価CVSS v3.0 9.8。外部のJSON入力処理という一般的な機能を通じてサービス停止や条件付きコード実行が可能で、開発側が再現したため更新が重要。",
+          "source_ids": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Node.js 26.15.1 fixes a critical vulnerability in JSON.parse",
+          "url": "https://nodejs.org/id/blog/vulnerability/december-2026-json-parse-vulnerability",
+          "publisher": "Node.js",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月17日。"
+        },
+        {
+          "id": "s2",
+          "title": "CVE-2026-143945 CNA record",
+          "url": "https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/143xxx/CVE-2026-143945.json",
+          "publisher": "OpenJS Foundation / CVE Program",
+          "author": null,
+          "role": "primary",
+          "published_at": "2026-12-17T18:44:42.236Z",
+          "updated_at": "2026-12-18T01:24:52.219Z",
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月17日 UTC。GitHub連携でCVE Programの公開レコード本文を取得。"
+        },
+        {
+          "id": "s3",
+          "title": "Defending against a critical JSON.parse vulnerability in Node.js",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+          "publisher": "Microsoft",
+          "author": null,
+          "role": "analysis",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月22日。"
+        }
+      ]
+    },
+    {
+      "id": "a006",
+      "headline": "PHPの全サポート系列でセキュリティ更新、コマンド注入とメモリ破損を修正",
+      "category": "vulnerability",
+      "tags": [
+        "PHP",
+        "Apache",
+        "JIT"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "PHP開発チームが8.2〜8.6のセキュリティ更新を公開した。特定文字セットでのシェル処理、Apacheモジュール、JITコンパイルに関する重大な欠陥が含まれる。利用構成を確認して更新する必要がある。",
+      "details": "PHP 8.2.37、8.3.38、8.4.29、8.5.14、8.6.1が12月17日に公開された。確認した公式告知ではCVE-2026-128988（旧来の文字セット使用時のシェルエスケープ回避）、CVE-2026-150630（Apacheモジュールでスクリプト中断後のメモリ破損）、CVE-2026-150691（JITコンパイル途中のプロセス終了によるメモリ破損）がいずれもCVSS v4.0基本値9.2。構成やアプリケーションの処理に依存し、全環境でコード実行できるとは限らない。今回の更新には他の修正も含まれる。",
+      "implications": [
+        "稼働中のPHP系列と配布元のパッチ提供を確認し、対応修正版に更新する。",
+        "Apacheモジュール、JITやシェル呼び出しの利用構成を確認し、影響判断に反映する。"
+      ],
+      "uncertainties": [
+        "3件以外の重大な脆弱性の個別確認、および実悪用状況は未完了。"
+      ],
+      "author": {
+        "name": "PHP Group",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "公式アドバイザリ",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "PHP Groupとphp-srcの告知が12月17日に公開。",
+      "update_note": null,
+      "cve_ids": [
+        "CVE-2026-128988",
+        "CVE-2026-150630",
+        "CVE-2026-150691"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "PHP公式告知の個別評価はいずれもCVSS v4.0基本値9.2。広く使われるサーバー側実行基盤におけるコード実行・メモリ破損のリスクであるため、該当する構成を優先確認する重要性が高い。",
+          "source_ids": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 Released",
+          "url": "https://www.php.net/news/2026-12-17-1/php-8-2-37-php-8-3-38-php-8-4-29-php-8-5-14-and-php-8-6-1-released",
+          "publisher": "PHP Group",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月17日。"
+        },
+        {
+          "id": "s2",
+          "title": "GHSA-8w5p-3fr7-83xp",
+          "url": "https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp",
+          "publisher": "PHP Group",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月17日。"
+        },
+        {
+          "id": "s3",
+          "title": "GHSA-q3c8-9r63-7m6r",
+          "url": "https://github.com/php/php-src/security/advisories/GHSA-q3c8-9r63-7m6r",
+          "publisher": "PHP Group",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月17日。"
+        },
+        {
+          "id": "s4",
+          "title": "GHSA-72xx-jh52-448m",
+          "url": "https://github.com/php/php-src/security/advisories/GHSA-72xx-jh52-448m",
+          "publisher": "PHP Group",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月17日。"
+        }
+      ]
+    },
+    {
+      "id": "a007",
+      "headline": "Hitachi Replication Managerの9件の脆弱性を修正",
+      "category": "vulnerability",
+      "tags": [
+        "ストレージ",
+        "管理ソフト",
+        "RCE"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "日立製作所がWindows版Replication Managerの9件の脆弱性を公開。6件がCVSS 9.8で、認証を必要としないOSコマンド注入、バッファーオーバーフロー、認証欠如などが含まれる。",
+      "details": "12月22日の日立公式告知hitachi-sec-2026-1151によると、CVSS v3.1基本値9.8はCVE-2026-140450、140453〜140457、9.1は140451、9.4は140452、7.5は140449。該当するWindows版は7・8系の多数のリリースと9.0.0-00〜9.0.2-00で、修正版は9.0.3-00。遠隔から認証なしで管理機能の操作やコード実行につながる可能性がある。個別版範囲は公式表を確認する必要がある。",
+      "implications": [
+        "Windows版Replication Managerの利用有無とバージョンを確認し、保守窓口に修正適用方法を確認する。"
+      ],
+      "uncertainties": [
+        "実悪用の有無、稼働中の製品への具体的影響や更新手順は未確認。"
+      ],
+      "author": {
+        "name": "日立製作所",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "公式アドバイザリ",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "日立公式告知に12月22日新規公表と記載。",
+      "update_note": null,
+      "cve_ids": [
+        "CVE-2026-140449",
+        "CVE-2026-140450",
+        "CVE-2026-140451",
+        "CVE-2026-140452",
+        "CVE-2026-140453",
+        "CVE-2026-140454",
+        "CVE-2026-140455",
+        "CVE-2026-140456",
+        "CVE-2026-140457"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "日立評価CVSS v3.1で9.0以上が8件。そのうち6件は9.8で認証なしのコマンド実行や認証欠如など管理ソフト全体の機密性・完全性・可用性を損ない得るため、利用環境の更新が重要。",
+          "source_ids": [
+            "s1"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Multiple Vulnerabilities in Hitachi Replication Manager",
+          "url": "https://www.hitachi.com/products/it/software/security/info/vuls/hitachi-sec-2026-1151/index.html",
+          "publisher": "日立製作所",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月22日。"
+        }
+      ]
+    },
+    {
+      "id": "a008",
+      "headline": "MongoDB Ops Managerのパスワード再設定に管理者アカウント奪取の欠陥",
+      "category": "vulnerability",
+      "tags": [
+        "MongoDB",
+        "認証",
+        "管理者"
+      ],
+      "content_type": "facts",
+      "priority": "high",
+      "summary": "Ops Managerで既定の自己登録を有効にしている場合、パスワード再設定処理が文字の大小を一貫して扱わない問題により、未認証者が最高管理者のパスワードを変更できる可能性がある。",
+      "details": "CVE-2026-155101はMongoDBのCNA評価でCVSS v4.0 9.3、v3.1 9.8。Unicodeの大文字・小文字処理が一致しないため別のローカルユーザーを対象に再設定でき、Global Ownerが奪取されると組織・プロジェクト全体のデータ閲覧や変更が可能となる。CNAレコードでは8.0.0〜8.0.29、9.0.0〜9.0.3を影響範囲とする。12月22日のCISA ADP評価では悪用なしとされる。具体的修正版・手順はベンダーの案内を確認すること。",
+      "implications": [
+        "自己登録を有効にした管理環境の露出とアカウント管理を確認し、影響範囲外の修正済み版をベンダーに確認して更新する。"
+      ],
+      "uncertainties": [
+        "具体的修正版が記載されたベンダーチケット本文は未確認。実環境での悪用なしを保証するものではない。"
+      ],
+      "author": {
+        "name": "MongoDB / CVE Program",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "公式アドバイザリ",
+      "published_at": "2026-12-22T17:50:29.757Z",
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "CNAレコードは12月22日17:50 UTC（日本時間23日02:50）公開。",
+      "update_note": null,
+      "cve_ids": [
+        "CVE-2026-155101"
+      ],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "MongoDB CNA評価はv4.0 9.3/v3.1 9.8。既定設定の自己登録下で未認証者がGlobal Ownerを奪取でき、全管理対象データの閲覧・変更に至り得るため重大。",
+          "source_ids": [
+            "s1",
+            "s2"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "CVE-2026-155101 CNA record",
+          "url": "https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/155xxx/CVE-2026-155101.json",
+          "publisher": "MongoDB / CVE Program",
+          "author": null,
+          "role": "primary",
+          "published_at": "2026-12-22T17:50:29.757Z",
+          "updated_at": "2026-12-22T18:17:36.412Z",
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月22日 UTC。GitHub連携でCVE Programの公開レコード本文を取得。"
+        },
+        {
+          "id": "s2",
+          "title": "MongoDB security advisory AV26-1301",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/mongodb-security-advisory-av26-1301",
+          "publisher": "Canadian Centre for Cyber Security",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月23日。"
+        },
+        {
+          "id": "s3",
+          "title": "CLOUDP-483114",
+          "url": "https://jira.mongodb.org/browse/CLOUDP-483114",
+          "publisher": "MongoDB",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:07:48Z",
+          "read_status": "unavailable",
+          "notes": "ログイン選択画面へ遷移したため本文取得不可。CNAレコードを一次資料として確認。"
+        }
+      ]
+    },
+    {
+      "id": "a009",
+      "headline": "AnthropicのOSS Scanner、報告した問題のうち21,337件を修正",
+      "category": "research_tools",
+      "tags": [
+        "AI",
+        "OSS",
+        "脆弱性修正"
+      ],
+      "content_type": "mixed",
+      "priority": "high",
+      "summary": "Anthropicが希望制のOSS脆弱性スキャンの初期成果を公表した。594プロジェクトが参加し、12月15日時点で85,077件の報告を送付、21,337件の修正につながったという。重大度や修正品質の評価結果も公開した。",
+      "details": "10月開始のOSS Scannerについて12月22日に結果を報告。高・重大と評価された12,253件のうち4,378件が修正され、修正所要日数の中央値は全体6.6日、高・重大4.7日。外部の審査者が確認した高・重大100件中99件が同社の調整開示基準を満たしたが、深刻度が一致したのは確認した186件の78%。提示修正をそのまま受け入れたのはマージ済み修正の17%で、多くは変更を伴う。GitHubの非公開のセキュリティアドバイザリによる通知や依存関係リスク通知などを新たに導入する。",
+      "implications": [
+        "修正支援付きの一括報告はOSS保守の負荷を下げ得るが、プロジェクトの脅威モデルや修正の妥当性を人が確認する。"
+      ],
+      "uncertainties": [
+        "同社公表の集計・評価。自発的参加による選択バイアス、修正の難易度等の交絡、審査者がAI評価を参照できた可能性がある。未修正報告すべてが真の脆弱性とは限らない。"
+      ],
+      "author": {
+        "name": "Milad Nasr、Sam Barani、Punit Shah、Nicholas Carlini",
+        "affiliation": "Anthropic",
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "公式研究ブログ",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "Anthropic Researchの発表は12月22日。集計の基準日は12月15日。",
+      "update_note": null,
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "報告数だけでなく21,337件の修正と高・重大4,378件の修正という実際の保守活動への効果があり、脆弱性発見から修正までの運用を大規模化する可能性を示す。評価限界も示されており、人による判断を残すべき点を具体化できる。",
+          "source_ids": [
+            "s1"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "OSS Scanner: Early results and updates",
+          "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+          "publisher": "Anthropic",
+          "author": "Milad Nasr, Sam Barani, Punit Shah, Nicholas Carlini",
+          "role": "paper",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月22日。"
+        }
+      ]
+    },
+    {
+      "id": "a010",
+      "headline": "OpenAI、サイバー防御向けGPT-6.2 Cyberを限定提供",
+      "category": "research_tools",
+      "tags": [
+        "AI",
+        "バイナリ解析",
+        "脆弱性修正"
+      ],
+      "content_type": "mixed",
+      "priority": "high",
+      "summary": "OpenAIが脆弱性発見、修正、修正の再評価に特化したモデルGPT-6.2 Cyberを発表した。ソースコードがない製品のバイナリ解析を含む。高リスクな機能のため、審査済みDaybreak Red利用者などにアクセスを限定する。",
+      "details": "12月21日の発表によると、既知のChromeレンダラー脆弱性を用いるExploitBench Plusで任意コード実行達成率82.7%、同社が比較したGemini Titaniumは63.5%、Mythos 5.2は36.5%。内部評価ではルーターのファームウェア修正や無線アクセスポイントの脆弱性の発見などを報告した。システムカードはサイバー能力をCriticalと評価し、審査・アカウント保護、利用監視、対象制約を設けている。Daybreak Redには一部一般モデルへのアクセスも拡張する。実運用の安全性や修正効果を保証する指標ではない。",
+      "implications": [
+        "許可された対象・隔離環境に限って利用し、生成した修正や影響範囲は人のレビューと適切な評価を経る。"
+      ],
+      "uncertainties": [
+        "ベンチマークは設定された試験条件の結果。内部事例の製品名・脆弱性詳細や第三者による修正効果の確認は限定的。"
+      ],
+      "author": {
+        "name": "OpenAI",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "公式発表",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "12月21日、公式発表とシステムカードを公開。",
+      "update_note": null,
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "ソースコードなしの対象について発見・修正を行ったと報告し、評価では既知の脆弱性の悪用能力も高い。防御の自動化と攻撃能力の両面への影響が大きく、アクセス制御や権限管理が必要となる具体例である。",
+          "source_ids": [
+            "s1",
+            "s2"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak",
+          "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+          "publisher": "OpenAI",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月21日。"
+        },
+        {
+          "id": "s2",
+          "title": "GPT-6.2 Cyber System Card",
+          "url": "https://deploymentsafety.openai.com/gpt-6-2-cyber",
+          "publisher": "OpenAI",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月21日。"
+        }
+      ]
+    },
+    {
+      "id": "a011",
+      "headline": "Google DeepMind、AIエージェントの実行時セキュリティ監視を発表",
+      "category": "research_tools",
+      "tags": [
+        "AIエージェント",
+        "プロンプトインジェクション",
+        "実行時制御"
+      ],
+      "content_type": "mixed",
+      "priority": "medium",
+      "summary": "Google DeepMindが自律エージェントのコマンド実行や外部アクセスを実行前に監視する仕組みを紹介。ルール、状態管理、AIによる判定を組み合わせ、攻撃成功率の低下と日常作業の妨げの少なさを報告した。",
+      "details": "12月21日の公式記事は、長い作業の途中で外部コンテンツから悪意ある指示を受け、エージェントが自身の権限を悪用してしまう問題への対策を紹介した。ルールで処理可能な操作は迅速に判定し、複雑な判断にはAIを使用。外部評価Gray SwanのGemini 3.8 Flashでは従来の対策に監視を加えることで成功したプロンプトインジェクションが約3分の1になったとする。Google内の実稼働で約99%の作業操作が妨げられなかったと報告。AntigravityのAuto modeなどで段階導入している。",
+      "implications": [
+        "AIが操作できるコマンド・ファイル・通信先を制限し、実際のツール呼び出しに対する制御と人の承認を組み合わせる設計の参考になる。"
+      ],
+      "uncertainties": [
+        "発表元が報告した評価結果であり、任意のエージェントや適応的攻撃への完全な防御ではない。論文本文の詳細評価の再現確認は未実施。"
+      ],
+      "author": {
+        "name": "Pushmeet Kohli、Raluca Ada Popa",
+        "affiliation": "Google DeepMind",
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "公式研究ブログ",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "公式記事は12月21日。関連論文は12月16日付のため新規性は21日の公開説明・導入報告に置く。",
+      "update_note": null,
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "実稼働の操作への被害防止を評価し、外部評価で既存防御のみの場合より攻撃成功を大きく減らしたと報告している。エージェントの権限悪用に対する具体的な防御設計として重要。",
+          "source_ids": [
+            "s1"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Bringing real-time security oversight to AI agents",
+          "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+          "publisher": "Google DeepMind",
+          "author": "Pushmeet Kohli, Raluca Ada Popa",
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月21日。"
+        }
+      ]
+    },
+    {
+      "id": "a012",
+      "headline": "AWS、AIを用いる攻撃フレームワークARTEXへの対処ガイドを公開",
+      "category": "defense_operations",
+      "tags": [
+        "AWS",
+        "AI攻撃",
+        "検知・対処"
+      ],
+      "content_type": "mixed",
+      "priority": "high",
+      "summary": "AWSがAIを活用した攻撃の侵入経路と防御方法を説明した。実際の顧客インシデント対応の知見として、長期のアクセスキー漏えい、外部公開アプリの不備などを挙げ、攻撃の高速化を前提とした対策を示した。",
+      "details": "AWS Customer Incident Response Teamが2026年8月以降に支援した事案に基づき、AIを組み込んだ攻撃フレームワークが既知の攻撃経路を短時間で組み合わせる問題を説明した。調査した事案の約半数に公開された長期アクセスキーが関係していたという。公開アプリの未修正脆弱性も侵入経路となった。個別フレームワークのシグネチャのみを追うのではなく、攻撃行動を相関させて検知することを推奨し、GuardDuty Extended Threat Detectionを例示した。",
+      "implications": [
+        "長期アクセスキーの削減、公開アプリの棚卸し、脆弱性対応時間の短縮、複数の弱い検知信号の相関を優先する。"
+      ],
+      "uncertainties": [
+        "AWSが対応を支援した事案に限られ、件数・全クラウド環境での発生率は確認できない。"
+      ],
+      "author": {
+        "name": "Sofía Aluma-Santos、James Ferguson、Dora Karali、Mark Valenzia、Brendan Paul",
+        "affiliation": "AWS",
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "公式防御ガイド",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "AWS Security Blogで12月18日公開。",
+      "update_note": null,
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "実際に支援した侵害事案をもとに長期アクセスキーが約半数の侵入経路に関係したことや攻撃時間の短縮を示しており、検知・アクセス管理・修正優先度を見直す根拠となる。",
+          "source_ids": [
+            "s1"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "How to detect and defend against ARTEX AI agent activity in your AWS environment",
+          "url": "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/",
+          "publisher": "AWS",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月18日。"
+        }
+      ]
+    },
+    {
+      "id": "a013",
+      "headline": "IPA・NCO、年末年始に重要システムの停止も含む備えを求める",
+      "category": "defense_operations",
+      "tags": [
+        "長期休暇",
+        "運用",
+        "インシデント対応"
+      ],
+      "content_type": "facts",
+      "priority": "medium",
+      "summary": "IPAと国家サイバー統括室が長期休暇中のセキュリティ対策を公表。攻撃までの猶予が短くなっている状況に対応し、連絡体制、緊急度に応じた脆弱性対応方針と重要データ管理の点検を求めた。",
+      "details": "12月17日の注意喚起は、国内の個人情報漏えいが相次いでいる状況を踏まえ、経営者が休暇前に未適用パッチやサポート終了製品を確認し、休暇中の情報収集・緊急時の連絡・手順を整備するよう求める。十分な対策が難しい場合には経営判断で不要不急のシステムを一時停止する選択肢も提示。複数のリスクがAIで組み合わされた可能性にも言及するが、すべての被害でAI活用が確認されたとはしていない。",
+      "implications": [
+        "休暇前に公開資産・個人情報の管理・対応窓口を確認し、緊急修正と一時停止の判断者や手順を決めておく。"
+      ],
+      "uncertainties": [
+        "AIによる攻撃が国内の各事案で確認されたわけではない。システム停止の適否は個々の業務要件による。"
+      ],
+      "author": {
+        "name": "IPA・国家サイバー統括室",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "公的注意喚起",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "IPA公式資料公開日12月17日。",
+      "update_note": null,
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "人員が限られる長期休暇直前に、公的機関が最近の重大な個人情報漏えいと迅速な悪用の傾向を踏まえて準備事項を具体化した。重要システムの運用判断に直結する。",
+          "source_ids": [
+            "s1"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "2026年度 年末年始におけるセキュリティ対策について",
+          "url": "https://www.ipa.go.jp/security/anshin/heads-up/alert20261217.html",
+          "publisher": "IPA",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月17日。"
+        }
+      ]
+    },
+    {
+      "id": "a014",
+      "headline": "サントリー、外部クラウドサービス侵害の調査結果と再発防止策を公表",
+      "category": "incident",
+      "tags": [
+        "個人情報漏えい",
+        "クラウド",
+        "認証情報"
+      ],
+      "content_type": "facts",
+      "priority": "medium",
+      "summary": "サントリーグループが10月に検知した外部クラウド侵害について調査完了と個人情報保護委員会への確報を発表。従業員・取引先や顧客、採用応募者など複数区分の漏えいを確認した。",
+      "details": "12月18日の続報では、従業員・関係企業の氏名・メールアドレス99,213名分、体験プログラム登録者7,323名分、採用応募者7,173名分など、8区分の漏えいを公表した。決済情報は含まれない。10月28日に異常を検知し、確定侵入経路以外の侵害やバックドア設置は確認されなかったとする。不正利用、ダークウェブへの流出も発表時点では確認していない。再発防止としてシステム間連携の認証情報の保管ルール標準化、権限制限、異常取得検知、対策実施と監督の分離を挙げた。",
+      "implications": [
+        "クラウド連携用認証情報を棚卸しし、権限を最小限にし異常なデータ取得を監視する。"
+      ],
+      "uncertainties": [
+        "区分をまたいだ重複除外人数、具体的侵入手法、二次被害の今後の有無は不明。"
+      ],
+      "author": {
+        "name": "サントリー",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "公式発表",
+      "published_at": null,
+      "updated_at": null,
+      "event_date": "2026-10-28",
+      "period_basis": "調査結果・再発防止策の続報が12月18日公開。",
+      "update_note": "11月2日の初報に対し、調査完了、内訳、再発防止策、確報提出を公表。",
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "従業員・パートナーだけで99,213名分の情報が漏えいしており、応募者や顧客も含む。連携アカウントとデータ取得監視の具体的な再発防止策が他組織の防御判断にも有用である。",
+          "source_ids": [
+            "s1"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "外部クラウドサービスへの不正アクセスによる個人情報漏えいに関する調査結果と今後の対応について",
+          "url": "https://www.suntory.co.jp/note/detail/261218_008214.html?ke=hd",
+          "publisher": "サントリー",
+          "author": null,
+          "role": "primary",
+          "published_at": null,
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月18日。"
+        }
+      ]
+    },
+    {
+      "id": "a015",
+      "headline": "チームスピリット、開発用サーバー侵害からクラウドへの情報流出原因を説明",
+      "category": "incident",
+      "tags": [
+        "個人情報漏えい",
+        "開発環境",
+        "クラウド"
+      ],
+      "content_type": "facts",
+      "priority": "medium",
+      "summary": "チームスピリットが11月に公表した情報漏えいの続報を公開した。開発用サーバーの設定不備、クラウド接続用認証情報の保管、監視不足が被害拡大・発見遅れにつながったという。",
+      "details": "12月18日発表では、重複を除いた流出個人情報28,824件は初報から変わらず、要配慮個人情報は精査の結果28件に訂正された。開発用サーバーの設定不備から不正ログインされ、保管していた自社クラウド接続用認証情報で被害が拡大し、外部指摘で認知したと説明。有効な流出認証情報を無効化し、外部接続システムへの多要素認証、監視開始を実施した。クラウド権限見直しとログ範囲拡大は23日完了予定とされた。",
+      "implications": [
+        "開発環境と業務環境の分離、認証情報保管・権限管理、多要素認証と監視範囲を見直す。"
+      ],
+      "uncertainties": [
+        "具体的な侵入手法は非公表。23日予定の対策完了を確認できていない。12月18日時点で二次被害の確認なし。"
+      ],
+      "author": {
+        "name": "チームスピリット",
+        "affiliation": null,
+        "expertise": null,
+        "evidence_source_ids": [
+          "s1"
+        ]
+      },
+      "speakers": [],
+      "medium": "公式発表",
+      "published_at": "2026-12-18T16:00:00+09:00",
+      "updated_at": null,
+      "event_date": null,
+      "period_basis": "12月18日16時JSTの続報で原因分析と再発防止策を新たに説明。",
+      "update_note": "11月6日初報から要配慮個人情報数を訂正し、原因と対策を公表した。",
+      "cve_ids": [],
+      "reasons": [
+        {
+          "type": "importance",
+          "explanation": "28,824件の個人情報流出があり、開発機の管理不備と認証情報保管が重なり被害が広がった実例であるため、複数の防御層を点検する具体的根拠になる。",
+          "source_ids": [
+            "s1"
+          ],
+          "metric": null
+        }
+      ],
+      "sources": [
+        {
+          "id": "s1",
+          "title": "不正アクセスによる情報漏えいに関する調査の状況と再発防止策について（続報）",
+          "url": "https://corp.teamspirit.com/news/information/2026/12/2026_1218_01/",
+          "publisher": "チームスピリット",
+          "author": null,
+          "role": "primary",
+          "published_at": "2026-12-18T16:00:00+09:00",
+          "updated_at": null,
+          "accessed_at": "2026-12-23T22:01:05Z",
+          "read_status": "page_read",
+          "notes": "資料記載の日付：12月18日16:00。"
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "source_checks": [
+      {
+        "source_id": "jpcert_alert",
+        "name": "JPCERT/CC 注意喚起",
+        "url": "https://www.jpcert.or.jp/at/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://www.jpcert.or.jp/at/",
+          "https://www.jpcert.or.jp/m/at/2026/at260042.html",
+          "https://www.jpcert.or.jp/m/at/2026.html"
+        ],
+        "notes": "注意喚起一覧とMovable Type・Cisco・Node.jsの公表状況を確認。"
+      },
+      {
+        "source_id": "jpcert_weekly",
+        "name": "JPCERT/CC Weekly Report",
+        "url": "https://www.jpcert.or.jp/wr/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://www.jpcert.or.jp/wr/",
+          "https://www.jpcert.or.jp/m/wr/2026/wr261223.html"
+        ],
+        "notes": "12月23日号の発見候補を確認。号の対象期間は本週報と一致しないため個別原典で期間を判断。"
+      },
+      {
+        "source_id": "ipa",
+        "name": "IPA 情報セキュリティ",
+        "url": "https://www.ipa.go.jp/security/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://www.ipa.go.jp/security/",
+          "https://www.ipa.go.jp/security/security-alert/",
+          "https://www.ipa.go.jp/security/anshin/heads-up/alert20261217.html"
+        ],
+        "notes": "注意喚起・年末年始の対処ガイドを確認。"
+      },
+      {
+        "source_id": "jvn",
+        "name": "JVN",
+        "url": "https://jvn.jp/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://jvn.jp/",
+          "https://jvn.jp/en/jp/JVN87281170/",
+          "https://jvn.jp/jp/JVN03446866/index.html",
+          "https://jvn.jp/vu/JVNVU99579794/index.html",
+          "https://jvn.jp/jp/JVN64740097/index.html"
+        ],
+        "notes": "公開一覧とMovable Type、EC-CUBE、OpenSSL、Airターミナルを個別確認。JVN iPedia検索画面は取得不可、全CVSS版の9以上およびページ網羅未達。EC-CUBEとAirターミナルの確認値は9未満。"
+      },
+      {
+        "source_id": "nvd",
+        "name": "NIST National Vulnerability Database",
+        "url": "https://nvd.nist.gov/vuln/search",
+        "status": "access_failed",
+        "method": "web_page",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://nvd.nist.gov/vuln/search"
+        ],
+        "notes": "検索画面は読める行なし。公開・更新期間フィルターでv2 HIGH（9以上を含む）・v3/v4 CRITICALの各検索を試行したが結果ページ全て取得不可。候補はCNA公開レコード・開発者・JVNで補完。"
+      },
+      {
+        "source_id": "cisa_kev",
+        "name": "CISA Known Exploited Vulnerabilities",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "status": "access_failed",
+        "method": "web_page",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "https://www.cisa.gov/kev",
+          "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/151xxx/CVE-2026-151754.json",
+          "https://www.cyber.gc.ca/en/alerts-advisories/barracuda-security-advisory-av26-1275",
+          "https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/138xxx/CVE-2026-138442.json",
+          "https://www.cyber.gc.ca/en/alerts-advisories/servicenow-security-advisory-av26-1285"
+        ],
+        "notes": "カタログとJSONフィード取得不可。BarracudaとServiceNowのKEV追加をCanadian Centre for Cyber SecurityおよびCVE ProgramのCISA ADPで確認。期間内追加全件ではない。"
+      },
+      {
+        "source_id": "sans",
+        "name": "SANS NewsBites",
+        "url": "https://www.sans.org/newsletters/newsbites",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://www.sans.org/newsletters/newsbites",
+          "https://www.sans.org/newsletters/newsbites/xxviii-93",
+          "https://www.sans.org/newsletters/newsbites/xxviii-94"
+        ],
+        "notes": "12月18・22日号でCiscoとBarracudaなどを発見。Barracudaの専門家コメントを確認。"
+      },
+      {
+        "source_id": "tldrsec",
+        "name": "tl;dr sec",
+        "url": "https://tldrsec.com/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://tldrsec.com/",
+          "https://tldrsec.com/p/tldr-sec-358"
+        ],
+        "notes": "12月17日号の研究・AWS講演・AIセキュリティ改善の話題を確認。候補を全件掲載する条件ではない。"
+      },
+      {
+        "source_id": "bleeping",
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://www.bleepingcomputer.com/",
+          "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/"
+        ],
+        "notes": "候補を抽出。米国時間23日午後の掲載はJST翌日となり得るため、期間境界を注意して選定。"
+      },
+      {
+        "source_id": "thehackernews",
+        "name": "The Hacker News",
+        "url": "https://thehackernews.com/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://thehackernews.com/",
+          "https://www.anthropic.com/research/oss-scanner-dec-2026"
+        ],
+        "notes": "OSS Scanner、MongoDBなどの候補を確認し一次情報を照合。記事一覧のみで全件確認ではない。"
+      },
+      {
+        "source_id": "itmedia_security",
+        "name": "ITmedia エンタープライズ セキュリティ",
+        "url": "https://www.itmedia.co.jp/enterprise/subtop/security/",
+        "status": "search_only",
+        "method": "web_search",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://www.itmedia.co.jp/enterprise/subtop/security/",
+          "https://techtarget.itmedia.co.jp/tt/article/2612/17/2000004126/",
+          "https://www.itmedia.co.jp/enterprise/series/21564/"
+        ],
+        "notes": "一覧表示の取得範囲が限られたため補足検索。期間内全記事の確認は不可。"
+      },
+      {
+        "source_id": "aws_security",
+        "name": "AWS Security Blog",
+        "url": "https://aws.amazon.com/blogs/security/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://aws.amazon.com/blogs/security/",
+          "https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-artex-ai-agent-activity-in-your-aws-environment/"
+        ],
+        "notes": "12月17〜18日付の一覧およびARTEX防御ガイド本文確認。"
+      },
+      {
+        "source_id": "google_security",
+        "name": "Google Security Blog",
+        "url": "https://blog.google/security/",
+        "status": "search_only",
+        "method": "web_search",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://blog.google/security/",
+          "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+        ],
+        "notes": "登録ページは記事一覧が表示されず、関連公式ドメインを検索してDeepMindの21日公表を確認。"
+      },
+      {
+        "source_id": "jpcert_eyes",
+        "name": "JPCERT/CC Eyes",
+        "url": "https://blogs.jpcert.or.jp/",
+        "status": "checked_no_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://blogs.jpcert.or.jp/",
+          "https://blogs.jpcert.or.jp/ja/2026/12/ai_using_nemesiis.html"
+        ],
+        "notes": "日本語版のAIエージェントを使ったNemesIIS悪用事例は本文日付12月14日で期間外。トップは記事一覧表示が限定的で、期間内全記事を確認できたわけではない。"
+      },
+      {
+        "source_id": "schneier",
+        "name": "Schneier on Security",
+        "url": "https://www.schneier.com/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://www.schneier.com/",
+          "https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html"
+        ],
+        "notes": "本人ブログの12月17日ECC暗号解析に関する見解を確認。原研究の適用範囲を確認し切れず採用見送り。"
+      },
+      {
+        "source_id": "troyhunt",
+        "name": "Troy Hunt",
+        "url": "https://www.troyhunt.com/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://www.troyhunt.com/",
+          "https://www.troyhunt.com/weekly-update-535/"
+        ],
+        "notes": "22日公開の本人記事を確認。AI開発ツールの話が中心で、独立した高重要度記事としては採用せず。"
+      },
+      {
+        "source_id": "github_advisories",
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://github.com/advisories",
+          "https://github.com/advisories?query=severity:critical",
+          "https://github.com/advisories/GHSA-x786-6gw9-p85p",
+          "https://github.com/php/php-src/security/advisories"
+        ],
+        "notes": "通常・Critical一覧の一部と個別アドバイザリを確認。公開日・更新日とCriticalを併用した絞り込み結果は取得不可、版・後続ページ・9以上の全候補確認未達。"
+      },
+      {
+        "source_id": "github_tools",
+        "name": "GitHub",
+        "url": "https://github.com/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://github.com/",
+          "https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp",
+          "https://github.com/php/php-src/security/advisories/GHSA-q3c8-9r63-7m6r",
+          "https://github.com/php/php-src/security/advisories/GHSA-72xx-jh52-448m"
+        ],
+        "notes": "個別公式リポジトリのPHP公開アドバイザリを読み、GitHubプラグインでCVE Programレコードも確認。"
+      },
+      {
+        "source_id": "openai_security",
+        "name": "OpenAI News（Security・Research・Safety）",
+        "url": "https://openai.com/news/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://openai.com/news/",
+          "https://openai.com/index/introducing-gpt-6-2-cyber/",
+          "https://deploymentsafety.openai.com/gpt-6-2-cyber"
+        ],
+        "notes": "公式ニュース一覧と追加検索、製品発表・システムカードを確認。"
+      },
+      {
+        "source_id": "anthropic_news",
+        "name": "Anthropic News",
+        "url": "https://www.anthropic.com/news",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://www.anthropic.com/news",
+          "https://www.anthropic.com/research/oss-scanner-dec-2026"
+        ],
+        "notes": "ニュース一覧・研究ページ・補足検索。セキュリティに関係しない一般製品発表は除外。"
+      },
+      {
+        "source_id": "anthropic_research",
+        "name": "Anthropic Research",
+        "url": "https://www.anthropic.com/research",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://www.anthropic.com/research",
+          "https://www.anthropic.com/research/oss-scanner-dec-2026"
+        ],
+        "notes": "研究一覧からOSS Scannerの新規成果を確認。"
+      },
+      {
+        "source_id": "extra_cert_eu",
+        "name": "CERT-EU",
+        "url": "https://cert.europa.eu/publications/security-advisories/2026-028",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+          "https://cert.europa.eu/publications/security-advisories/2026-028"
+        ],
+        "notes": "Cisco VPNの対処と悪用確認。"
+      },
+      {
+        "source_id": "extra_canada_cyber",
+        "name": "Canadian Centre for Cyber Security",
+        "url": "https://www.cyber.gc.ca/en/alerts-advisories/barracuda-security-advisory-av26-1275",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://www.cyber.gc.ca/en/alerts-advisories/barracuda-security-advisory-av26-1275",
+          "https://www.cyber.gc.ca/en/alerts-advisories/servicenow-security-advisory-av26-1285",
+          "https://www.cyber.gc.ca/en/alerts-advisories/mongodb-security-advisory-av26-1301"
+        ],
+        "notes": "KEV追加、影響版の確認。"
+      },
+      {
+        "source_id": "extra_cve_program",
+        "name": "CVE Program public records",
+        "url": "https://github.com/CVEProject/cvelistV5/releases/",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/151xxx/CVE-2026-151754.json",
+          "https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/138xxx/CVE-2026-138442.json",
+          "https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/143xxx/CVE-2026-143945.json",
+          "https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/155xxx/CVE-2026-155101.json"
+        ],
+        "notes": "GitHub連携で4件の個別CNAレコード・CISA ADPを読解。"
+      },
+      {
+        "source_id": "extra_vendors",
+        "name": "各製品・組織の一次発信",
+        "url": "https://www.sixapart.jp/press_releases/2026/12/22-1100.html",
+        "status": "checked_with_candidates",
+        "method": "web_page",
+        "checked_at": "2026-12-23T22:01:05Z",
+        "evidence_urls": [
+          "https://www.sixapart.jp/press_releases/2026/12/22-1100.html",
+          "https://jvn.jp/en/jp/JVN87281170/",
+          "https://www.jpcert.or.jp/m/at/2026/at260042.html",
+          "https://nodejs.org/id/blog/vulnerability/december-2026-json-parse-vulnerability",
+          "https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/143xxx/CVE-2026-143945.json",
+          "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+          "https://www.php.net/news/2026-12-17-1/php-8-2-37-php-8-3-38-php-8-4-29-php-8-5-14-and-php-8-6-1-released",
+          "https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp",
+          "https://github.com/php/php-src/security/advisories/GHSA-q3c8-9r63-7m6r",
+          "https://github.com/php/php-src/security/advisories/GHSA-72xx-jh52-448m",
+          "https://www.hitachi.com/products/it/software/security/info/vuls/hitachi-sec-2026-1151/index.html",
+          "https://www.suntory.co.jp/note/detail/261218_008214.html?ke=hd",
+          "https://corp.teamspirit.com/news/information/2026/12/2026_1218_01/"
+        ],
+        "notes": "個別ベンダーの修正・事故調査結果を確認。"
+      }
+    ],
+    "searches": [
+      {
+        "topic": "vulnerability",
+        "language": "ja",
+        "query": "セキュリティ 脆弱性 悪用 注意喚起 2026-12-17 2026-12-23",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.cc.uec.ac.jp/blogs/news/2026/12/current.html",
+          "https://www.ipa.go.jp/security/security-action/",
+          "https://www.jpcert.or.jp/m/",
+          "https://www.ipa.go.jp/security/anshin/heads-up/alert20261217.html",
+          "https://www.jpcert.or.jp/m/wr/2026/wr261223.html",
+          "https://www.ipa.go.jp/security/security-alert/",
+          "https://www.jpcert.or.jp/index.html",
+          "https://www.jpcert.or.jp/?08051700="
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "en",
+        "query": "security vulnerability actively exploited advisory 2026-12-17 2026-12-23",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.expresscomputer.in/news/escan-deploys-automated-mitigation-for-nemesiis-vulnerability/142609/"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "incident",
+        "language": "ja",
+        "query": "サイバー攻撃 情報漏えい 調査報告 2026-12-17 2026-12-23",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [],
+        "notes": "バッチ検索を実行したがこのクエリに紐づく結果は返らず。追加検索・一覧確認で補完。"
+      },
+      {
+        "topic": "incident",
+        "language": "en",
+        "query": "cyberattack data breach incident investigation 2026-12-17 2026-12-23",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.reuters.com/legal/litigation/ai-startup-mercor-confirms-second-cyberattack-this-year-after-anthropic-pause-2026-12-17/",
+          "https://www.techradar.com/pro/security/luxury-watch-brand-omega-hit-by-data-breach-says-customers-information-could-be-affected",
+          "https://www.itpro.com/cyber-resilience/data-breaches/eurostar-data-breach-everything-we-know-so-far-as-rail-operator-confirms-customer-data-exposed-in-cyber-attack"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "defense",
+        "language": "ja",
+        "query": "セキュリティ 脆弱性 対策 修正 緩和策 検知 インシデント対応 復旧 ガイド 2026-12-17 2026-12-23",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.ipa.go.jp/pressrelease/2026/press20261217.html",
+          "https://www.ipa.go.jp/security/anshin/heads-up/alert20261217.html",
+          "https://www.ipa.go.jp/security/security-action/mailnews/2026_12.html",
+          "https://www.ipa.go.jp/security/security-action/",
+          "https://www.cybersecurity.metro.tokyo.lg.jp/links/734/",
+          "https://corp.teamspirit.com/news/information/2026/12/2026_1218_01/",
+          "https://www.ipa.go.jp/security/economics/practices_navi/practice226.html",
+          "https://www.ipa.go.jp/security/guide/sme/ug65p90000019cbk-att/sme_guideline_v4.0.pdf#page=40"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "defense",
+        "language": "en",
+        "query": "security vulnerability remediation mitigation patch detection incident response recovery guidance 2026-12-17 2026-12-23",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.cyber.gov.au/ism/2026-12/guidelines-for-system-management",
+          "https://www.cisa.gov/sites/default/files/publications/Cybersecurity_Incident_Vulnerability_Response_Playbooks_508C.pdf#page=24",
+          "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+          "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "research_tools",
+        "language": "ja",
+        "query": "セキュリティ 研究 発表 ツール 2026-12-17 2026-12-23",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://scan.netsecurity.ne.jp/category/threat/"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "research_tools",
+        "language": "en",
+        "query": "security research paper open source tool released 2026-12-17 2026-12-23",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.ft.com/content/c3549cb4-8db3-4606-9f3b-2c1c340e25f8"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "policy",
+        "language": "ja",
+        "query": "サイバーセキュリティ 政策 標準 ガイドライン 2026-12-17 2026-12-23",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [],
+        "notes": "バッチ検索を実行したがこのクエリに紐づく結果は返らず。追加検索・一覧確認で補完。"
+      },
+      {
+        "topic": "policy",
+        "language": "en",
+        "query": "cybersecurity policy standard guidance 2026-12-17 2026-12-23",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [],
+        "notes": "バッチ検索を実行したがこのクエリに紐づく結果は返らず。追加検索・一覧確認で補完。"
+      },
+      {
+        "topic": "expert_views",
+        "language": "ja",
+        "query": "セキュリティ 研究者 見解 講演 2026-12-17 2026-12-23",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://cro.fit.ac.jp/index/cro/5388.html",
+          "https://tmiconsulting.co.jp/news/3713/",
+          "https://chiikimirai-souzou.jp/cybersecurity-seminar-20261217/",
+          "https://www.jssm.net/%E5%85%88%E7%AB%AF%E6%8A%80%E8%A1%93%E3%83%BB%E6%83%85%E5%A0%B1%E7%8A%AF%E7%BD%AA%E3%81%A8%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E7%A0%94%E7%A9%B6%E4%BC%9A-%E6%9C%80%E6%96%B0%E3%81%AE",
+          "https://checkpoint.doorkeeper.jp/events/200696",
+          "https://www.youtube.com/watch?v=1s_rx3Bmuv0",
+          "https://seminar.atengineer.com/chemical/kk94076/",
+          "https://v2.nex-pro.com/campaign/100229/apply?group=2612_FinanceCyberSecurity&np_source=site"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "expert_views",
+        "language": "en",
+        "query": "cybersecurity researcher analysis talk opinion 2026-12-17 2026-12-23",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.youtube.com/watch?v=WL6ADemWSUM",
+          "https://www.youtube.com/watch?v=AwqbYqltMbI",
+          "https://www.theverge.com/podcast/1057751/signal-meredith-whittaker-privacy-ai-cybersecurity-post-quantum-encryption"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:openai.com security cybersecurity after:2026-12-16 before:2026-12-24",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://openai.com/news/security/?display=list",
+          "https://deploymentsafety.openai.com/gpt-6-2-cyber/trusted-access-and-account-security"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:anthropic.com security cybersecurity research after:2026-12-16 before:2026-12-24",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [],
+        "notes": "バッチ検索を実行したがこのクエリに紐づく結果は返らず。追加検索・一覧確認で補完。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "Google DeepMind Google Cloud security AI defense after:2026-12-16 before:2026-12-24",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
+          "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+          "https://cloud.google.com/security/ai-threat-defense?hl=en",
+          "https://cloud.google.com/security/resources/secure-ai-innovation",
+          "https://cloud.google.com/blog/products/identity-security/cloud-ciso-perspectives-how-google-monitors-ai-threats-advances-ai-defenses",
+          "https://nypost.com/2026/12/21/us-news/google-engineer-who-quit-days-ago-warns-society-could-be-heading-for-an-ai-chernobyl/",
+          "https://cloud.google.com/solutions/security/agentic-soc",
+          "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/?amp%3Butm_campaign=&amp%3Butm_content=&amp%3Butm_medium=social"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "critical vulnerability CVSS 9 10 December 17 23 2026",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://staticfiles.acronis.com/downloads/f4ac6eeae76bb39628ca00a8a0aa0c42#page=2",
+          "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-153105",
+          "https://www.expresscomputer.in/news/escan-deploys-automated-mitigation-for-nemesiis-vulnerability/142609/"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "ja",
+        "query": "CVSS 9.0 9.8 脆弱性 2026年12月17日 23日",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://techtarget.itmedia.co.jp/tt/article/2612/17/2000004126/",
+          "https://security-nozo-style.com/vulnerability-list/",
+          "https://epla.jp/dx/news/security-weekly-20261207/",
+          "https://cyber.nexsight.co/articles/2026/12/16/cisa-kev-vcenter-onlyoffice-2026-12-16/",
+          "https://www.mhlw.go.jp/content/10808000/001560876.pdf#page=8",
+          "https://miharuquest.com/days/2026-12-16/",
+          "https://sec-alert-chan.sec-alert.workers.dev/issues/2026-12-23-hitachi-replication-manager-9-cves-cvss-9-8",
+          "https://www.security-report.info/reports/2026-12-17"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:cisa.gov known exploited vulnerabilities December 17 23 2026",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [],
+        "notes": "バッチ検索を実行したがこのクエリに紐づく結果は返らず。追加検索・一覧確認で補完。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:schneier.com December 2026 security December 17 23",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [],
+        "notes": "バッチ検索を実行したがこのクエリに紐づく結果は返らず。追加検索・一覧確認で補完。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:troyhunt.com December 2026 weekly update December 17 23",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.troyhunt.com/weekly-update-534/",
+          "https://www.troyhunt.com/tag/weekly-update%27%7C%7C%7C%27/",
+          "https://www.troyhunt.com/weekly-update-535/"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "Cisco ASA FTD CVE-2026-131524 Barracuda ESG December 2026 security advisory exploited December 17 22",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://cert.europa.eu/publications/security-advisories/2026-028",
+          "https://cert.europa.eu/publications/security-advisories/2026-028/pdf#page=1",
+          "https://www.dejavu.org/cgi-bin/get.cgi?url=https%3A%2F%2Fwww.cisa.gov%2F%2Fkev&ver=93"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "ServiceNow December 2026 AI Platform zero day December 23 CVE vendor advisory time",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [],
+        "notes": "バッチ検索を実行したがこのクエリに紐づく結果は返らず。追加検索・一覧確認で補完。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "Node.js V8 CVE-2026-143945 December 18 2026 security release Node.js",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://github.com/advisories/GHSA-x786-6gw9-p85p",
+          "https://www.cve.org/CVERecord?id=CVE-2026-143945",
+          "https://nodejs.org/id/blog/vulnerability/december-2026-json-parse-vulnerability",
+          "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+          "https://access.redhat.com/security/cve/cve-2026-143945",
+          "https://advisories.gitlab.io/npm/node/CVE-2026-143945/"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "Movable Type December 22 2026 CVE-2026-144980 JPCERT Six Apart",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.jpcert.or.jp/english/at/2026/at260042.html",
+          "https://www.sixapart.jp/press_releases/2026/12/22-1100.html",
+          "https://www.jpcert.or.jp/m/at/2026/at260042.html",
+          "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-144980",
+          "https://jvn.jp/en/jp/JVN87281170/"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:anthropic.com OSS Scanner 21337 December 22 2026",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.anthropic.com/research/oss-scanner-dec-2026"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:openai.com Introducing GPT-6.2 Cyber December 21 2026",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://openai.com/index/introducing-gpt-6-2-cyber/",
+          "https://deploymentsafety.openai.com/gpt-6-2-cyber",
+          "https://openai.com/ja-JP/products/release-notes/",
+          "https://openai.com/news/product-releases/?display=list",
+          "https://openai.com/index/introducing-gpt-6-cyber/",
+          "https://openai.com/news/safety-alignment/?display=list",
+          "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/internal-deployment-of-gpt-6.2-astra-and-gpt-6.2-sol",
+          "https://openai.com/news/security/?display=list"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:deepmind.google real time security oversight December 2026 AI agents",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+          "https://deepmind.google/documents/63/SecurityOversightAgent.pdf#page=1"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:hitachi.com hitachi-sec-2026-1151 December 23 replication manager",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.hitachi.com/products/it/software/security/info/vuls/hitachi-sec-2026-1151/index.html"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "December 2026 17 23 critical CVSS MongoDB Ops Manager OpenSSL SonicWall ServiceNow",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.cve.org/CVERecord?id=CVE-2026-155101",
+          "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-155101",
+          "https://radar.cloudflare.com/zero-wire/cves/CVE-2026-155099",
+          "https://vulnerability.circl.lu/search?apply_sort=0&assigner=&date_sort=published&ft_q=&fulltext=0&page=1&page_size=30&product=&sort_order=desc&sort_sources=avid&sort_sources=certfr_alerte&sort_sources=certfr_avis&sort_sources=csaf&sort_sources=cvelistv5&sort_sources=fkie_nvd&sort_sources=github&sort_sources=gna-1&sort_sources=gna-128&sort_sources=gna-1337&sort_sources=gna-1988&sort_sources=jvndb&sort_sources=moksha&sort_sources=nvd&sort_sources=pysec&sort_sources=variot&vendor=MongoDB",
+          "https://cve.report/CVE-2026-155099"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "December 2026 17 23 site:cisa.gov KEV Barracuda Cisco",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [],
+        "notes": "バッチ検索を実行したがこのクエリに紐づく結果は返らず。追加検索・一覧確認で補完。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:itmedia.co.jp/enterprise 2026年12月 セキュリティ 12月17日 23日",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.itmedia.co.jp/enterprise/articles/2612/16/news086.html",
+          "https://www.itmedia.co.jp/enterprise/series/45003/",
+          "https://eetimes.itmedia.co.jp/ee/kw/security.html",
+          "https://www.itmedia.co.jp/enterprise/articles/2612/25/news005.html",
+          "https://www.itmedia.co.jp/enterprise/series/45003/spv/",
+          "https://eetimes.itmedia.co.jp/ee/kw/ninshou.html",
+          "https://www.itmedia.co.jp/makoto/kw/security.html",
+          "https://www.itmedia.co.jp/enterprise/series/21564/"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:blogs.jpcert.or.jp 2026 12 AIエージェント NemesIIS",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://blogs.jpcert.or.jp/en/2026/12/ai_using_nemesiis.html",
+          "https://blogs.jpcert.or.jp/ja/2026/12/ai_using_nemesiis.html"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:github.com/advisories December 2026 critical OpenClaw December 22 2026",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://github.com/advisories?query=openclaw",
+          "https://github.com/advisories?query=published%3A2026-10-24..2026-10-25+ecosystem%3Anpm",
+          "https://github.com/advisories?query=published%3A2026-10-26&sort=published-desc",
+          "https://github.com/advisories?query=cwe%3A367",
+          "https://github.com/advisories?query=published%3A%3E%3D2026-10-31+severity%3Ahigh",
+          "https://github.com/advisories?query=type%3Areviewed+published%3A2026-12-13",
+          "https://github.com/advisories?query=ecosystem%3Anpm+sort%3Aupdated-desc",
+          "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Anpm+sort%3Aupdated-desc"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:schneier.com December 17 2026 December 21 2026 security",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [],
+        "notes": "バッチ検索を実行したがこのクエリに紐づく結果は返らず。追加検索・一覧確認で補完。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "December 2026 17 23 cyber policy G7 SME cyber capabilities government",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.cyber.go.jp/news/press_g7statement_smescybersecurity.html",
+          "https://cyber.gouv.fr/en/news/g7-cybersecurity-working-group-steps-up-its-commitment-to-strengthening-cybersecurity-among-small-and-medium-sized-enterprises/",
+          "https://cyber.gouv.fr/en/publications/jointly-led-international-publications/statement-on-strengthening-small-and-medium-sized-enterprises-cybersecurity-capabilities/",
+          "https://internet.watch.impress.co.jp/docs/news/2166663.html",
+          "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4365306",
+          "https://cyber.gouv.fr/en/news/g7-taking-stock-of-the-cybersecurity-working-group-under-the-french-presidency/",
+          "https://digital-strategy.ec.europa.eu/en/news/g7-cybersecurity-working-group-concludes-its-2026-session-paris"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:x.com Bruce Schneier Troy Hunt December 2026 security 17 23",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [],
+        "notes": "バッチ検索を実行したがこのクエリに紐づく結果は返らず。追加検索・一覧確認で補完。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "Barracuda Email Security Gateway exploited December 2026 December 18 19 CVE Barracuda security advisory",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://trust.barracuda.com/security/cve-2026-151754",
+          "https://www.cyber.gc.ca/en/alerts-advisories/barracuda-security-advisory-av26-1275",
+          "https://www.securityweek.com/barracuda-warns-of-third-exploited-esg-vulnerability-since-november/",
+          "https://www.sophos.com/en-us/vulnerability-advisories/cve-2026-151754",
+          "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/amp/",
+          "https://cirt.gy/article/adv2026_847-barracuda-security-advisory-december-18th-2026-update-1/"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "ServiceNow critical zero day exploited December 23 2026 security advisory CVE",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765",
+          "https://www.cyber.gc.ca/en/alerts-advisories/servicenow-security-advisory-av26-1285",
+          "https://www.infosecurity-magazine.com/news/cisa-christmas-deadline-servicenow/"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "MongoDB Ops Manager CVE-2026-155101 December 22 advisory MongoDB",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.cve.org/CVERecord?id=CVE-2026-155101",
+          "https://www.cyber.gc.ca/en/alerts-advisories/mongodb-security-advisory-av26-1301"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "Eurostar data breach December 2026 official customer notice",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://press.eurostar.com/information-on-data-security-incident/?country=UK&lang=eng",
+          "https://www.computerweekly.com/news/366656132/Eurostar-warns-customers-after-cyber-attack",
+          "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "December 2026 PHP security releases CVE December 17 2026 PHP.net",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://news-web.php.net/php.webmaster/34391",
+          "https://www.catalyst.net.nz/stories-and-studies/catalyst-blog/critical-php-security-release-17-december-utc",
+          "https://www.caloes.ca.gov/wp-content/uploads/CSIC_Cyber_Advisory_Command-Injection-Vulnerability-in-PHP-Shell-Escaping-Functions.pdf#page=1",
+          "https://www.php.net/",
+          "https://docs.newrelic.com/es/docs/security/new-relic-security/security-bulletins/security-bulletin-nr26-23/",
+          "https://t.co/ZcdRBhGNZE",
+          "https://spt.clara.jp/2026/12/26967/amp/",
+          "https://sra.io/wp-content/uploads/2026/12/TB20261217-PHP_December_Security_Releases.pdf#page=1"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "December 2026 DNSSEC BIND Knot PowerDNS forged NXDOMAIN advisory December 22",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [],
+        "notes": "バッチ検索を実行したがこのクエリに紐づく結果は返らず。追加検索・一覧確認で補完。"
+      },
+      {
+        "topic": "incident",
+        "language": "ja",
+        "query": "サイバー攻撃 情報漏えい 2026年12月18日 12月23日 企業",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.suntory.co.jp/softdrink/note/detail/pdf/20261218_j.pdf#page=1",
+          "https://www.mhlw.go.jp/stf/newpage_78189.html",
+          "https://guardian.jpn.com/scsc-lineup/scan-dog-scsc-dog/case/hitomile-kakuyasu/",
+          "https://japanhacked.jp/incidents?from=2026-12-01&method=intrusion&to=2026-12-31"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "policy",
+        "language": "ja",
+        "query": "サイバーセキュリティ 政策 2026年12月17日 23日 国家サイバー統括室",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.cyber.go.jp/about/overview/index.html",
+          "https://www.ipa.go.jp/security/anshin/heads-up/alert20261217.html",
+          "https://www.cyber.go.jp/news/press/tyuuikanki.html",
+          "https://www.cyber.go.jp/"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "policy",
+        "language": "en",
+        "query": "cybersecurity policy guidance December 17 23 2026 G7 SME",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.cyber.go.jp/news/press_g7statement_smescybersecurity.html",
+          "https://cyber.gouv.fr/en/news/g7-cybersecurity-working-group-steps-up-its-commitment-to-strengthening-cybersecurity-among-small-and-medium-sized-enterprises/",
+          "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/4365306",
+          "https://internet.watch.impress.co.jp/docs/news/2166663.html"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "x",
+        "language": "en",
+        "query": "site:x.com cybersecurity December 2026 Barracuda Cisco December 17 23",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://business.x.com/en/resources/x-marketing-calendar",
+          "https://x.com/TalosSecurity/with_replies",
+          "https://x.com/i/trending/2080693697881244029",
+          "https://x.com/LearningatCisco/with_replies"
+        ],
+        "notes": "公開検索結果には期間内の対象投稿の原文・日時を照合できるものがなく採用なし。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "CVE-2026-138442 CVSS ServiceNow vulnerability unauthenticated 2026",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.cve.org/CVERecord?id=2026-138442",
+          "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765",
+          "https://trust.servicenow.com/notifications/99cabd23-2770-47ad-9145-bbe85dac7aa4",
+          "https://trust.servicenow.com/notifications/?date=2026-12"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "CVE-2026-151754 CVSS Barracuda 9.2 CNA",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://nvd.nist.gov/vuln/detail/cve-2026-151754",
+          "https://cve.report/CVE-2026-151754"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:schneier.com December 2026 December 17 security",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html",
+          "https://www.schneier.com/crypto-gram/",
+          "https://www.schneier.com/crypto-gram/archives/2026/1215.html",
+          "https://www.schneier.com/crypto-gram/2026/?post_type=crypto-gram"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:github.com/advisories critical published Dec 2026 Node PHP December 17 23",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://github.com/php/php-src/security/advisories?direction=desc&sort=published",
+          "https://github.com/php/php-src/security/advisories?state=Redacted",
+          "https://github.com/php/php-src/security/advisories?state=a215e18f",
+          "https://github.com/php/php-src/security/advisories?query=severity%3Acritical++"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "ja",
+        "query": "site:suntory.co.jp 2026 12月18日 個人情報漏えい サントリー 外部クラウド",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.suntory.co.jp/note/detail/261218_008214.html?ke=hd",
+          "https://www.suntory.co.jp/softdrink/note/detail/pdf/20261218_j.pdf#page=1"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "ja",
+        "query": "site:jreast.co.jp 2026 12月18日 JRE ID 不正アクセス マルチエキューブ",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [],
+        "notes": "バッチ検索を実行したがこのクエリに紐づく結果は返らず。追加検索・一覧確認で補完。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "ja",
+        "query": "site:hitomile.co.jp 2026 12月 カクヤス 不正アクセス 1291116",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.hitomile.co.jp/"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "CVE-2026-138442 ServiceNow NVD 9.8 December 2026",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.cve.org/CVERecord?id=2026-138442",
+          "https://www.cyber.gc.ca/en/alerts-advisories/servicenow-security-advisory-av26-1285",
+          "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765",
+          "https://trust.servicenow.com/notifications/99cabd23-2770-47ad-9145-bbe85dac7aa4",
+          "https://breachnews.com/cyber-attacks/servicenow-ai-platform-cve-2026-138442-exploited/",
+          "https://trust.servicenow.com/notifications/?date=2026-12",
+          "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-servicenow-ai-platform-could-allow-for-arbitrary-code-execution_2026-164"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:github.com/CVEProject/cvelistV5 CVE-2026-138442",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://github.com/CVEProject/cvelistV5/releases/"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "CVE-2026-138442 ServiceNow CVSS 2026 December 22 CNA advisory",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.cve.org/CVERecord?id=2026-138442",
+          "https://www.cyber.gc.ca/en/alerts-advisories/servicenow-security-advisory-av26-1285",
+          "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:php.net 2026 December 17 PHP 8.5 8.4 8.3 security release",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://www.php.net/news/2026-12-17-1/php-8-2-37-php-8-3-38-php-8-4-29-php-8-5-14-and-php-8-6-1-released",
+          "https://www.php.net/news/2026-12-16-1/upcoming-critical-php-security-release"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:github.com/php/php-src/security/advisories December 17 2026 php CVSS",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp",
+          "https://github.com/php/php-src/security/advisories/GHSA-626f-5vcj-8h2p",
+          "https://github.com/php/php-src/security/advisories/GHSA-2cjx-4p9f-p5vq",
+          "https://github.com/php/php-src/security/advisories",
+          "https://github.com/php/php-src/security/advisories/GHSA-q3c8-9r63-7m6r",
+          "https://github.com/php/php-src/security/advisories?direction=desc&sort=published",
+          "https://github.com/php/php-src/security/advisories/GHSA-72xx-jh52-448m",
+          "https://github.com/php/php-src/security/advisories/GHSA-8mvj-9vcm-2r68"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "follow_up",
+        "language": "en",
+        "query": "site:github.com/advisories December 17 2026 PHP CVSS 9.3 9.2",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [
+          "https://github.com/php/php-src/security/advisories?state=Redacted"
+        ],
+        "notes": "検索結果の見出し・抜粋を候補発見に使用。採用記事は別途原典を確認。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "mixed",
+        "query": "一覧・検索機能への直接アクセス: https://nvd.nist.gov/vuln/search/results?form_type=Advanced&results_type=overview&cvssV2Severity=HIGH&pub_start_date=12%2F16%2F2026&pub_end_date=12%2F23%2F2026&search_type=all",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [],
+        "notes": "取得不可。NVDの公開／更新期間・CVSS各版、JVN iPedia、GitHub Advisory DatabaseのCriticalと日付、CISA KEVフィードの全件確認を実施できなかった。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "mixed",
+        "query": "一覧・検索機能への直接アクセス: https://nvd.nist.gov/vuln/search/results?form_type=Advanced&results_type=overview&cvssV2Severity=HIGH&mod_start_date=12%2F16%2F2026&mod_end_date=12%2F23%2F2026&search_type=all",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [],
+        "notes": "取得不可。NVDの公開／更新期間・CVSS各版、JVN iPedia、GitHub Advisory DatabaseのCriticalと日付、CISA KEVフィードの全件確認を実施できなかった。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "mixed",
+        "query": "一覧・検索機能への直接アクセス: https://nvd.nist.gov/vuln/search/results?form_type=Advanced&results_type=overview&cvssV3Severity=CRITICAL&pub_start_date=12%2F16%2F2026&pub_end_date=12%2F23%2F2026&search_type=all",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [],
+        "notes": "取得不可。NVDの公開／更新期間・CVSS各版、JVN iPedia、GitHub Advisory DatabaseのCriticalと日付、CISA KEVフィードの全件確認を実施できなかった。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "mixed",
+        "query": "一覧・検索機能への直接アクセス: https://nvd.nist.gov/vuln/search/results?form_type=Advanced&results_type=overview&cvssV3Severity=CRITICAL&mod_start_date=12%2F16%2F2026&mod_end_date=12%2F23%2F2026&search_type=all",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [],
+        "notes": "取得不可。NVDの公開／更新期間・CVSS各版、JVN iPedia、GitHub Advisory DatabaseのCriticalと日付、CISA KEVフィードの全件確認を実施できなかった。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "mixed",
+        "query": "一覧・検索機能への直接アクセス: https://nvd.nist.gov/vuln/search/results?form_type=Advanced&results_type=overview&cvssV4Severity=CRITICAL&pub_start_date=12%2F16%2F2026&pub_end_date=12%2F23%2F2026&search_type=all",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [],
+        "notes": "取得不可。NVDの公開／更新期間・CVSS各版、JVN iPedia、GitHub Advisory DatabaseのCriticalと日付、CISA KEVフィードの全件確認を実施できなかった。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "mixed",
+        "query": "一覧・検索機能への直接アクセス: https://nvd.nist.gov/vuln/search/results?form_type=Advanced&results_type=overview&cvssV4Severity=CRITICAL&mod_start_date=12%2F16%2F2026&mod_end_date=12%2F23%2F2026&search_type=all",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [],
+        "notes": "取得不可。NVDの公開／更新期間・CVSS各版、JVN iPedia、GitHub Advisory DatabaseのCriticalと日付、CISA KEVフィードの全件確認を実施できなかった。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "mixed",
+        "query": "一覧・検索機能への直接アクセス: https://jvndb.jvn.jp/ja/search/index.php",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [],
+        "notes": "取得不可。NVDの公開／更新期間・CVSS各版、JVN iPedia、GitHub Advisory DatabaseのCriticalと日付、CISA KEVフィードの全件確認を実施できなかった。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "mixed",
+        "query": "一覧・検索機能への直接アクセス: https://github.com/advisories?query=severity%3Acritical+published%3A2026-12-16..2026-12-23",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [],
+        "notes": "取得不可。NVDの公開／更新期間・CVSS各版、JVN iPedia、GitHub Advisory DatabaseのCriticalと日付、CISA KEVフィードの全件確認を実施できなかった。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "mixed",
+        "query": "一覧・検索機能への直接アクセス: https://github.com/advisories?query=severity%3Acritical+updated%3A2026-12-16..2026-12-23",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [],
+        "notes": "取得不可。NVDの公開／更新期間・CVSS各版、JVN iPedia、GitHub Advisory DatabaseのCriticalと日付、CISA KEVフィードの全件確認を実施できなかった。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "mixed",
+        "query": "一覧・検索機能への直接アクセス: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [],
+        "notes": "取得不可。NVDの公開／更新期間・CVSS各版、JVN iPedia、GitHub Advisory DatabaseのCriticalと日付、CISA KEVフィードの全件確認を実施できなかった。"
+      },
+      {
+        "topic": "vulnerability",
+        "language": "mixed",
+        "query": "一覧・検索機能への直接アクセス: https://www.cisa.gov/kev",
+        "searched_at": "2026-12-23T22:01:05Z",
+        "reviewed_urls": [],
+        "notes": "取得不可。NVDの公開／更新期間・CVSS各版、JVN iPedia、GitHub Advisory DatabaseのCriticalと日付、CISA KEVフィードの全件確認を実施できなかった。"
+      }
+    ],
+    "limitations": [
+      "NVDの検索画面、公開・更新期間とCVSS v2 HIGH/v3・v4 CRITICALの各結果ページを取得できなかった。9.0以上の全候補、版・ページ網羅は未達。CNAの個別レコードとベンダー原典で補完した。",
+      "JVNトップ一覧、個別告知を確認したがJVN iPedia検索は取得不可。GitHub Advisory DatabaseのCritical一覧は一部確認できたが公開・更新期間を指定した一覧は取得不可。全版・全ページの網羅を保証しない。",
+      "CISA KEV本体・JSONフィードが取得不可。今回掲載のBarracuda、ServiceNowはカナダ政府の注意喚起とCISA ADPで追加を確認したが、全追加・更新は未確認。",
+      "ServiceNow公式サポートサイト本文とMongoDB Jiraの該当チケットを取得できず、詳細な修正ビルドや手順は確定せず。PHPでは全修正中の重大な候補すべてを個別照合できていない。",
+      "全coreにアクセスまたは関連検索を試みたが、Google Security Blog・ITmedia等の一覧は表示が限られた。報道・研究の全件調査ではない。JPCERT/CC Eyesの日本語版AI悪用記事は12月14日で期間外、英語版は同件の訳として重複回避。",
+      "日英6群の検索と追加検索を実施。一部バッチではクエリ別の結果が返らず、追加検索や一次発信一覧で補完した。X公開検索では期間内の対象投稿の原文・時刻を確実に照合できず、X投稿や反応指標を採用しなかった。",
+      "日付のみ記載の資料は掲載日をperiod_basis・source notesに記録。発信元の時刻・タイムゾーン不明な境界近傍の候補は慎重に扱った。検索・アクセス記録の時刻は調査中に取得した記録時刻であり、各操作の秒単位の厳密な時刻ではない。"
+    ]
+  },
+  "validation": {
+    "editorial_review": "completed",
+    "notes": [
+      "4仕様ファイルをmainの同じSHAから新規取得し、政策版、情報源版、スキーマ版、サンプルの形式を読み合わせた。",
+      "対象期間、記事の公開・更新日、根拠資料、記事ID・ピックアップID、出典ID、掲載理由を目視で照合。実悪用と実証・可能性を区別し、不明事項をuncertainties/coverageに記載した。",
+      "実在の取得資料を要約し、架空サンプルの内容・SHAを流用していない。テスト・検証プログラムの作成・実行なし。AIによる編集確認であり人間の監修ではない。"
+    ]
+  }
+}
